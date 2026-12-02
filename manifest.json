@@ -1,0 +1,319 @@
+{
+ "version": 1,
+ "units": "metres, Y up",
+ "notes": "Models carry no embedded pictures. Apply the listed pictures to the material whose name ends in _body, _head or _opacity. Pictures are authored for glTF: do not flip them vertically.",
+ "characters": [
+  {
+   "id": "business_male_01",
+   "sex": "m",
+   "dress": "business",
+   "model": "characters/business_male_01/business_male_01.glb",
+   "model_bytes": 291164,
+   "triangles": 7435,
+   "bones": 80,
+   "materials": [
+    "m005_body",
+    "m005_head",
+    "m005_opacity"
+   ],
+   "textures": {
+    "body_color": "characters/business_male_01/body_color.webp",
+    "body_normal": "characters/business_male_01/body_normal.webp",
+    "body_specular": "characters/business_male_01/body_specular.webp",
+    "head_color": "characters/business_male_01/head_color.webp",
+    "head_normal": "characters/business_male_01/head_normal.webp",
+    "head_specular": "characters/business_male_01/head_specular.webp",
+    "opacity_color": "characters/business_male_01/opacity_color.webp"
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "business_female_01",
+   "sex": "f",
+   "dress": "business",
+   "model": "characters/business_female_01/business_female_01.glb",
+   "model_bytes": 463348,
+   "triangles": 8966,
+   "bones": 80,
+   "materials": [
+    "f014_body",
+    "f014_head",
+    "f014_opacity"
+   ],
+   "textures": {
+    "body_color": "characters/business_female_01/body_color.webp",
+    "body_normal": "characters/business_female_01/body_normal.webp",
+    "body_specular": "characters/business_female_01/body_specular.webp",
+    "head_color": "characters/business_female_01/head_color.webp",
+    "head_normal": "characters/business_female_01/head_normal.webp",
+    "head_specular": "characters/business_female_01/head_specular.webp",
+    "opacity_color": "characters/business_female_01/opacity_color.webp"
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_01",
+   "sex": "m",
+   "dress": "everyday",
+   "model": "characters/male_adult_01/male_adult_01.glb",
+   "model_bytes": 294496,
+   "triangles": 7440,
+   "bones": 80,
+   "materials": [
+    "m002_body",
+    "m002_head",
+    "m002_opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_01/body_color.webp",
+    "body_normal": "characters/male_adult_01/body_normal.webp",
+    "body_specular": "characters/male_adult_01/body_specular.webp",
+    "head_color": "characters/male_adult_01/head_color.webp",
+    "head_normal": "characters/male_adult_01/head_normal.webp",
+    "head_specular": "characters/male_adult_01/head_specular.webp",
+    "opacity_color": "characters/male_adult_01/opacity_color.webp"
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_01",
+   "sex": "f",
+   "dress": "everyday",
+   "model": "characters/female_adult_01/female_adult_01.glb",
+   "model_bytes": 425204,
+   "triangles": 8732,
+   "bones": 80,
+   "materials": [
+    "f001_body",
+    "f001_head",
+    "f001_opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_01/body_color.webp",
+    "body_normal": "characters/female_adult_01/body_normal.webp",
+    "body_specular": "characters/female_adult_01/body_specular.webp",
+    "head_color": "characters/female_adult_01/head_color.webp",
+    "head_normal": "characters/female_adult_01/head_normal.webp",
+    "head_normal_wrinkle": "characters/female_adult_01/head_normal_wrinkle.webp",
+    "head_specular": "characters/female_adult_01/head_specular.webp",
+    "opacity_color": "characters/female_adult_01/opacity_color.webp"
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  }
+ ],
+ "animations": [
+  {
+   "id": "f_gestic_talk_neutral_01",
+   "sex": "f",
+   "kind": "talk",
+   "file": "animations/f_gestic_talk_neutral_01.glb",
+   "bytes": 687528,
+   "seconds": 27.33,
+   "loop": false,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_idle_neutral_01",
+   "sex": "f",
+   "kind": "idle",
+   "file": "animations/f_idle_neutral_01.glb",
+   "bytes": 160684,
+   "seconds": 15.5,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_gestic_talk_neutral_01",
+   "sex": "m",
+   "kind": "talk",
+   "file": "animations/m_gestic_talk_neutral_01.glb",
+   "bytes": 867328,
+   "seconds": 35.54,
+   "loop": false,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_idle_neutral_01",
+   "sex": "m",
+   "kind": "idle",
+   "file": "animations/m_idle_neutral_01.glb",
+   "bytes": 158068,
+   "seconds": 11.67,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_run_neutral",
+   "sex": "f",
+   "kind": "run",
+   "file": "animations/f_run_neutral.glb",
+   "bytes": 58452,
+   "seconds": 0.83,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_run_neutral_01",
+   "sex": "f",
+   "kind": "run",
+   "file": "animations/f_run_neutral_01.glb",
+   "bytes": 72480,
+   "seconds": 0.75,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_run_neutral_02",
+   "sex": "f",
+   "kind": "run",
+   "file": "animations/f_run_neutral_02.glb",
+   "bytes": 58500,
+   "seconds": 0.83,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_walk_neutral",
+   "sex": "f",
+   "kind": "walk",
+   "file": "animations/f_walk_neutral.glb",
+   "bytes": 77524,
+   "seconds": 1.21,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_walk_neutral_01",
+   "sex": "f",
+   "kind": "walk",
+   "file": "animations/f_walk_neutral_01.glb",
+   "bytes": 64844,
+   "seconds": 1.17,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_walk_neutral_02",
+   "sex": "f",
+   "kind": "walk",
+   "file": "animations/f_walk_neutral_02.glb",
+   "bytes": 61988,
+   "seconds": 1.21,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_walk_neutral_03",
+   "sex": "f",
+   "kind": "walk",
+   "file": "animations/f_walk_neutral_03.glb",
+   "bytes": 66384,
+   "seconds": 1.33,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_walk_neutral_04",
+   "sex": "f",
+   "kind": "walk",
+   "file": "animations/f_walk_neutral_04.glb",
+   "bytes": 77524,
+   "seconds": 1.21,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_run_neutral",
+   "sex": "m",
+   "kind": "run",
+   "file": "animations/m_run_neutral.glb",
+   "bytes": 59652,
+   "seconds": 0.75,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_run_neutral_01",
+   "sex": "m",
+   "kind": "run",
+   "file": "animations/m_run_neutral_01.glb",
+   "bytes": 69304,
+   "seconds": 0.71,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_run_neutral_02",
+   "sex": "m",
+   "kind": "run",
+   "file": "animations/m_run_neutral_02.glb",
+   "bytes": 59648,
+   "seconds": 0.75,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_walk_neutral",
+   "sex": "m",
+   "kind": "walk",
+   "file": "animations/m_walk_neutral.glb",
+   "bytes": 78212,
+   "seconds": 1.04,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_walk_neutral_01",
+   "sex": "m",
+   "kind": "walk",
+   "file": "animations/m_walk_neutral_01.glb",
+   "bytes": 62136,
+   "seconds": 1.17,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_walk_neutral_02",
+   "sex": "m",
+   "kind": "walk",
+   "file": "animations/m_walk_neutral_02.glb",
+   "bytes": 60428,
+   "seconds": 1.04,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_walk_neutral_03",
+   "sex": "m",
+   "kind": "walk",
+   "file": "animations/m_walk_neutral_03.glb",
+   "bytes": 77860,
+   "seconds": 1.04,
+   "loop": true,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  }
+ ]
+}
