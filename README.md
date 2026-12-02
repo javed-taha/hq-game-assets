@@ -4,12 +4,16 @@ Open-licence 3D characters, animations and pictures, converted to web formats (g
 
 ## What is here
 
-- `characters/<id>/` : one rigged character per folder: the model (`.glb`, no embedded pictures) and its pictures (`.webp`).
-- `animations/` : motion clips that fit every character's skeleton.
-- `manifest.json` : the list of characters and animations, with sizes and which picture goes with which material.
-- `viewer/` : a small page for checking how a character looks and moves. Live copy: https://javed-taha.github.io/hq-game-assets/viewer/ (pick a character and an animation at the top left).
+- `characters/<id>/` : one rigged character per folder: the model (`.glb`, no embedded pictures), a PNG-wrapped copy of the model, and its pictures (`.webp`) in three sizes (1,024 pixels in the folder, full detail in `2k/`, small in `512/`).
+- `animations/` : motion clips that play on every character, as PNG-wrapped files (see below).
+- `manifest.json` and `manifest.json.png` : the list of characters and clips, with sizes, checksums, which pictures belong to which part, and how fast each walk and run travels.
+- `viewer/` : a small page for checking how a character looks and moves. Live copy: https://javed-taha.github.io/hq-game-assets/viewer/ (pick a character, an animation, a picture size and a look at the top left).
 - `tools/` : the scripts that produced these files.
 - `CREDITS.md`, `LICENSES/` : where the art comes from and its licence terms.
+
+## How a character is put together
+
+Each mesh in a model has a material whose name ends in the part it belongs to: `body`, `head`, `opacity` (hair cards and eyelashes), and on some characters `equipment` or `glasses`. A part's pictures are `<part>_color`, `<part>_normal` and `<part>_rough`. Parts listed under `alpha_parts` in the manifest are see-through, and their colour picture carries the transparency. `manifest.json` explains the rest in its `notes`.
 
 ## Rules for this repository
 
@@ -25,8 +29,8 @@ Put the full 40-character commit id in place of `<commit>` rather than `main`, s
 
 ## Rebuilding
 
-`tools/build.sh` converts the source files again from a local copy of the Microsoft Rocketbox library. The header of that script lists what it needs.
+`tools/build.sh` converts the source files again from a local copy of the Microsoft Rocketbox library and rebuilds the list of files. The header of that script lists what it needs.
 
 ## For pages that may load pictures but not data files
 
-Some pages run under a rule that lets them load pictures from other sites but not fetch data. For those, every model and animation, and the list of files itself, also exists as a `.png` copy that holds the same bytes (`manifest.json.png`, `<model>.glb.png`, `<animation>.glb.png`). `tools/pack_png.py` explains the layout in its header. A page loads the PNG as a picture with cross-origin access switched on, draws it to a canvas, reads the pixels, and has the original file. `manifest.json.png` must be rebuilt whenever `manifest.json` changes.
+Some pages run under a rule that lets them load pictures from other sites but not fetch data. For those, every model and the list of files also exist as a `.png` copy that holds the same bytes (`manifest.json.png`, `<model>.glb.png`), and animation clips exist only in that form (`<animation>.glb.png`), to keep the library under the 50 MB limit of the content network. `tools/pack_png.py` explains the layout in its header. A page loads the PNG as a picture with cross-origin access switched on, draws it to a canvas, reads the pixels, and has the original file. `manifest.json.png` must be rebuilt whenever `manifest.json` changes.

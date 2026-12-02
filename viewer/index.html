@@ -46,23 +46,38 @@ const loader = new GLTFLoader(), texLoader = new THREE.TextureLoader(), aniso = 
 const sets = { '1k': ch.textures, '2k': ch.textures_2k || {}, '512': ch.textures_512 || {} };
 const pathOf = key => (sets[size] && sets[size][key]) || ch.textures[key];
 const tex = (key, srgb) => { const p = pathOf(key); if (!p) return null; const t = texLoader.load(base + p); t.flipY = false; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
-const gltf = await loader.loadAsync(base + ch.model);
+// Models and clips are read from their PNG copies: the same route the game has to use, so this page proves it.
+async function fromPng(path, sha) {
+  const img = new Image(); img.crossOrigin = 'anonymous'; img.src = base + path; await img.decode();
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+  const px = g.getImageData(0, 0, c.width, c.height).data, raw = new Uint8Array(px.length / 4 * 3);
+  for (let i = 0, j = 0; i < px.length; i += 4) { raw[j++] = px[i]; raw[j++] = px[i + 1]; raw[j++] = px[i + 2]; }
+  if (String.fromCharCode(raw[0], raw[1], raw[2], raw[3]) !== 'HQB1') throw new Error('Not a wrapped file: ' + path);
+  const len = (raw[4] | raw[5] << 8 | raw[6] << 16 | raw[7] << 24) >>> 0, buf = raw.slice(8, 8 + len).buffer;
+  if (sha && crypto.subtle) { const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (h !== sha) throw new Error('Checksum mismatch: ' + path); }
+  return buf;
+}
+const parseGlb = buf => new Promise((ok, bad) => loader.parse(buf, '', ok, bad));
+const gltf = await parseGlb(await fromPng(ch.model_png, ch.model_sha256));
+const alphaParts = ch.alpha_parts || ['opacity'];
 gltf.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = full; o.frustumCulled = false;
-  const part = /_head$/.test(o.material.name) ? 'head' : /_opacity$/.test(o.material.name) ? 'opacity' : 'body';
+  const part = o.material.name.split('_').pop();           // body, head, opacity, equipment, glasses ...
   const m = new THREE.MeshStandardMaterial({ name: o.material.name, roughness: 0.72, metalness: 0 });
-  if (part === 'opacity') {              // hair cards, eyelashes
-    m.map = tex('opacity_color', true); m.side = THREE.DoubleSide; m.transparent = true; m.alphaTest = 0.25;
-    m.roughness = full ? 0.9 : 0.6;                 // hair is matte; a shiny setting turns the hair cards into grey plastic bands
+  m.map = tex(part + '_color', true);
+  if (alphaParts.includes(part)) {                          // hair cards, eyelashes, glasses
+    m.side = THREE.DoubleSide; m.transparent = true; m.alphaTest = 0.25;
+    m.roughness = full ? 0.9 : 0.6;                         // hair is matte; a shiny setting turns the hair cards into grey plastic bands
     if (full) m.envMapIntensity = 0.4;
-  } else {
-    m.map = tex(part + '_color', true); m.normalMap = tex(part + '_normal', false);
-    if (full) { const r = tex(part + '_rough', false); if (r) { m.roughnessMap = r; m.roughness = 1; } }
   }
+  if (part !== 'opacity') { m.normalMap = tex(part + '_normal', false);
+    if (full) { const r = tex(part + '_rough', false); if (r) { m.roughnessMap = r; m.roughness = 1; if (alphaParts.includes(part)) m.envMapIntensity = 1; } } }
   o.material = m; });
 scene.add(gltf.scene);
 const an = man.animations.find(a => a.id === aid), mixer = new THREE.AnimationMixer(gltf.scene);
-if (an) { const ag = await loader.loadAsync(base + an.file); const clip = ag.animations[0];
-  if (q.get('inplace') !== '0') clip.tracks = clip.tracks.filter(t => !(/Bip01\.position$/.test(t.name) && an.kind !== 'idle' && an.kind !== 'talk') );
+if (an) { const ag = await parseGlb(await fromPng(an.file_png, an.sha256)); const clip = ag.animations[0];
+  if (q.get('inplace') !== '0') clip.tracks = clip.tracks.filter(t => !(/Bip01\.position$/.test(t.name) && (an.kind === 'walk' || an.kind === 'run')));
   mixer.clipAction(clip).play(); }
 let tris = 0; gltf.scene.traverse(o => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
 const hud = document.getElementById('hud'); hud.textContent = '';

@@ -1,7 +1,7 @@
 {
- "version": 4,
- "units": "metres, Y up",
- "notes": "Models carry no embedded pictures. Apply the listed pictures to the material whose name ends in _body, _head or _opacity. Pictures are authored for glTF: do not flip them vertically. Colour and opacity pictures are sRGB; normal and rough pictures are plain data. A rough picture is a roughness map (use it as roughnessMap with roughness 1 and metalness 0). textures is the 1024-pixel default set; textures_2k is full detail for the nearest characters on strong computers; textures_512 is colour only, for far characters and weak computers. Each model and animation lists its size and SHA-256 so a loader can check what it received. model_png and file_png are the same files wrapped byte for byte in a PNG picture, for pages that may load pictures but not data files: read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length (little-endian), and the file follows. Check the result against the SHA-256.",
+ "version": 5,
+ "units": "metres, Y up, characters face +Z, feet at the origin",
+ "notes": "Models carry no embedded pictures. The part of a mesh is the last word of its material name (body, head, opacity, and on some characters equipment or glasses). A part's pictures are <part>_color, <part>_normal and <part>_rough in textures; a part named in alpha_parts is see-through (hair cards, lashes, glasses) and its colour picture carries the transparency. Do not flip pictures vertically. Colour pictures are sRGB; normal and rough pictures are plain data. A rough picture is a roughness map (roughnessMap with roughness 1, metalness 0). textures is the 1024-pixel set; textures_2k holds full-detail versions of some of them (fall back to textures for the rest); textures_512 is colour only, for far characters and weak computers. model_png and file_png hold the original file byte for byte inside a PNG picture, for pages that may load pictures but not data files: read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length (little-endian), and the file follows. sha256 and bytes describe the file you get back. Animation clips exist only in this wrapped form. Each holds one clip that plays on every character; use clips of the character's own sex. travel_m is how far a walk or run moves the root bone (Bip01) forward per loop and speed_mps its natural speed: remove the Bip01 position track to walk on the spot and scale playback by real speed / speed_mps.",
  "characters": [
   {
    "id": "business_male_01",
@@ -9,12 +9,23 @@
    "dress": "business",
    "model": "characters/business_male_01/business_male_01.glb",
    "model_bytes": 328648,
+   "model_sha256": "a023edc79376ebe50aeaf0ba6c924cbea30fa27422abf37d1742ab7548366798",
+   "model_png": "characters/business_male_01/business_male_01.glb.png",
+   "model_png_bytes": 184954,
    "triangles": 7435,
    "bones": 80,
    "materials": [
     "m005_body",
     "m005_head",
     "m005_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
    ],
    "textures": {
     "body_color": "characters/business_male_01/body_color.webp",
@@ -25,15 +36,10 @@
     "head_rough": "characters/business_male_01/head_rough.webp",
     "opacity_color": "characters/business_male_01/opacity_color.webp"
    },
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "model_sha256": "a023edc79376ebe50aeaf0ba6c924cbea30fa27422abf37d1742ab7548366798",
    "textures_2k": {
     "body_color": "characters/business_male_01/2k/body_color.webp",
-    "body_normal": "characters/business_male_01/2k/body_normal.webp",
     "head_color": "characters/business_male_01/2k/head_color.webp",
-    "head_normal": "characters/business_male_01/2k/head_normal.webp",
-    "opacity_color": "characters/business_male_01/2k/opacity_color.webp"
+    "head_normal": "characters/business_male_01/2k/head_normal.webp"
    },
    "textures_512": {
     "body_color": "characters/business_male_01/512/body_color.webp",
@@ -41,12 +47,12 @@
     "opacity_color": "characters/business_male_01/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 674046,
-    "2k": 1451028,
+    "1k": 653596,
+    "2k": 862032,
     "512": 127596
    },
-   "model_png": "characters/business_male_01/business_male_01.glb.png",
-   "model_png_bytes": 184954
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "business_female_01",
@@ -54,12 +60,23 @@
    "dress": "business",
    "model": "characters/business_female_01/business_female_01.glb",
    "model_bytes": 415408,
+   "model_sha256": "a4b21d8827edc339698c43c01feb620217182df174331ce932b3afa4596c0de3",
+   "model_png": "characters/business_female_01/business_female_01.glb.png",
+   "model_png_bytes": 235295,
    "triangles": 8966,
    "bones": 80,
    "materials": [
     "f014_body",
     "f014_head",
     "f014_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
    ],
    "textures": {
     "body_color": "characters/business_female_01/body_color.webp",
@@ -70,15 +87,10 @@
     "head_rough": "characters/business_female_01/head_rough.webp",
     "opacity_color": "characters/business_female_01/opacity_color.webp"
    },
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "model_sha256": "a4b21d8827edc339698c43c01feb620217182df174331ce932b3afa4596c0de3",
    "textures_2k": {
     "body_color": "characters/business_female_01/2k/body_color.webp",
-    "body_normal": "characters/business_female_01/2k/body_normal.webp",
     "head_color": "characters/business_female_01/2k/head_color.webp",
-    "head_normal": "characters/business_female_01/2k/head_normal.webp",
-    "opacity_color": "characters/business_female_01/2k/opacity_color.webp"
+    "head_normal": "characters/business_female_01/2k/head_normal.webp"
    },
    "textures_512": {
     "body_color": "characters/business_female_01/512/body_color.webp",
@@ -86,57 +98,223 @@
     "opacity_color": "characters/business_female_01/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 806752,
-    "2k": 2610992,
+    "1k": 776936,
+    "2k": 1169108,
     "512": 123534
    },
-   "model_png": "characters/business_female_01/business_female_01.glb.png",
-   "model_png_bytes": 235295
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
-   "id": "male_adult_01",
-   "sex": "m",
-   "dress": "everyday",
-   "model": "characters/male_adult_01/male_adult_01.glb",
-   "model_bytes": 332512,
-   "triangles": 7440,
+   "id": "business_female_02",
+   "sex": "f",
+   "dress": "business",
+   "model": "characters/business_female_02/business_female_02.glb",
+   "model_bytes": 395952,
+   "model_sha256": "c93e08a82efa4d6bafaafe95e49ec6a1a97193dbb1078b73f9bd521446874e2c",
+   "model_png": "characters/business_female_02/business_female_02.glb.png",
+   "model_png_bytes": 219058,
+   "triangles": 8640,
    "bones": 80,
    "materials": [
-    "m002_body",
-    "m002_head",
-    "m002_opacity"
+    "f015_body",
+    "f015_head",
+    "f015_opacity",
+    "f015_glasses"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity",
+    "glasses"
+   ],
+   "alpha_parts": [
+    "opacity",
+    "glasses"
    ],
    "textures": {
-    "body_color": "characters/male_adult_01/body_color.webp",
-    "body_normal": "characters/male_adult_01/body_normal.webp",
-    "body_rough": "characters/male_adult_01/body_rough.webp",
-    "head_color": "characters/male_adult_01/head_color.webp",
-    "head_normal": "characters/male_adult_01/head_normal.webp",
-    "head_rough": "characters/male_adult_01/head_rough.webp",
-    "opacity_color": "characters/male_adult_01/opacity_color.webp"
+    "body_color": "characters/business_female_02/body_color.webp",
+    "body_normal": "characters/business_female_02/body_normal.webp",
+    "body_rough": "characters/business_female_02/body_rough.webp",
+    "glasses_color": "characters/business_female_02/glasses_color.webp",
+    "glasses_normal": "characters/business_female_02/glasses_normal.webp",
+    "glasses_rough": "characters/business_female_02/glasses_rough.webp",
+    "head_color": "characters/business_female_02/head_color.webp",
+    "head_normal": "characters/business_female_02/head_normal.webp",
+    "head_rough": "characters/business_female_02/head_rough.webp",
+    "opacity_color": "characters/business_female_02/opacity_color.webp"
    },
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "model_sha256": "c293d00821fb45103d4471c1bb1afba706bccca3d6443cff0fbeccb5db9cfd29",
    "textures_2k": {
-    "body_color": "characters/male_adult_01/2k/body_color.webp",
-    "body_normal": "characters/male_adult_01/2k/body_normal.webp",
-    "head_color": "characters/male_adult_01/2k/head_color.webp",
-    "head_normal": "characters/male_adult_01/2k/head_normal.webp",
-    "opacity_color": "characters/male_adult_01/2k/opacity_color.webp"
+    "body_color": "characters/business_female_02/2k/body_color.webp",
+    "head_color": "characters/business_female_02/2k/head_color.webp",
+    "head_normal": "characters/business_female_02/2k/head_normal.webp"
    },
    "textures_512": {
-    "body_color": "characters/male_adult_01/512/body_color.webp",
-    "head_color": "characters/male_adult_01/512/head_color.webp",
-    "opacity_color": "characters/male_adult_01/512/opacity_color.webp"
+    "body_color": "characters/business_female_02/512/body_color.webp",
+    "glasses_color": "characters/business_female_02/512/glasses_color.webp",
+    "head_color": "characters/business_female_02/512/head_color.webp",
+    "opacity_color": "characters/business_female_02/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 780966,
-    "2k": 2460484,
-    "512": 158712
+    "1k": 1210504,
+    "2k": 1731804,
+    "512": 234632
    },
-   "model_png": "characters/male_adult_01/male_adult_01.glb.png",
-   "model_png_bytes": 187284
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "business_female_03",
+   "sex": "f",
+   "dress": "business",
+   "model": "characters/business_female_03/business_female_03.glb",
+   "model_bytes": 394344,
+   "model_sha256": "d3ccffe46beb03072e09ac90dc7d9714a6c217dc2f9556aa0f5028dcb4558a12",
+   "model_png": "characters/business_female_03/business_female_03.glb.png",
+   "model_png_bytes": 222698,
+   "triangles": 8438,
+   "bones": 80,
+   "materials": [
+    "f016_body",
+    "f016_head",
+    "f016_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/business_female_03/body_color.webp",
+    "body_normal": "characters/business_female_03/body_normal.webp",
+    "body_rough": "characters/business_female_03/body_rough.webp",
+    "head_color": "characters/business_female_03/head_color.webp",
+    "head_normal": "characters/business_female_03/head_normal.webp",
+    "head_rough": "characters/business_female_03/head_rough.webp",
+    "opacity_color": "characters/business_female_03/opacity_color.webp"
+   },
+   "textures_2k": {
+    "body_color": "characters/business_female_03/2k/body_color.webp",
+    "head_color": "characters/business_female_03/2k/head_color.webp",
+    "head_normal": "characters/business_female_03/2k/head_normal.webp"
+   },
+   "textures_512": {
+    "body_color": "characters/business_female_03/512/body_color.webp",
+    "head_color": "characters/business_female_03/512/head_color.webp",
+    "opacity_color": "characters/business_female_03/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 694288,
+    "2k": 939640,
+    "512": 124946
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "business_male_02",
+   "sex": "m",
+   "dress": "business",
+   "model": "characters/business_male_02/business_male_02.glb",
+   "model_bytes": 327184,
+   "model_sha256": "296c22268d69175551bca7af6f754b88d9232d1148b1f7962227b933afbc4be5",
+   "model_png": "characters/business_male_02/business_male_02.glb.png",
+   "model_png_bytes": 185224,
+   "triangles": 7448,
+   "bones": 80,
+   "materials": [
+    "m008_body",
+    "m008_head",
+    "m008_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/business_male_02/body_color.webp",
+    "body_normal": "characters/business_male_02/body_normal.webp",
+    "body_rough": "characters/business_male_02/body_rough.webp",
+    "head_color": "characters/business_male_02/head_color.webp",
+    "head_normal": "characters/business_male_02/head_normal.webp",
+    "head_rough": "characters/business_male_02/head_rough.webp",
+    "opacity_color": "characters/business_male_02/opacity_color.webp"
+   },
+   "textures_2k": {
+    "body_color": "characters/business_male_02/2k/body_color.webp",
+    "head_color": "characters/business_male_02/2k/head_color.webp",
+    "head_normal": "characters/business_male_02/2k/head_normal.webp"
+   },
+   "textures_512": {
+    "body_color": "characters/business_male_02/512/body_color.webp",
+    "head_color": "characters/business_male_02/512/head_color.webp",
+    "opacity_color": "characters/business_male_02/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 614684,
+    "2k": 1131670,
+    "512": 94408
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "business_male_03",
+   "sex": "m",
+   "dress": "business",
+   "model": "characters/business_male_03/business_male_03.glb",
+   "model_bytes": 343392,
+   "model_sha256": "7524c8dabb4b3e0a825e54048b7e8b64c9cdb4c51b6f1476b36069a26e0537d7",
+   "model_png": "characters/business_male_03/business_male_03.glb.png",
+   "model_png_bytes": 188895,
+   "triangles": 7810,
+   "bones": 80,
+   "materials": [
+    "m020_body",
+    "m020_head",
+    "m020_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/business_male_03/body_color.webp",
+    "body_normal": "characters/business_male_03/body_normal.webp",
+    "body_rough": "characters/business_male_03/body_rough.webp",
+    "head_color": "characters/business_male_03/head_color.webp",
+    "head_normal": "characters/business_male_03/head_normal.webp",
+    "head_rough": "characters/business_male_03/head_rough.webp",
+    "opacity_color": "characters/business_male_03/opacity_color.webp"
+   },
+   "textures_2k": {
+    "body_color": "characters/business_male_03/2k/body_color.webp",
+    "head_color": "characters/business_male_03/2k/head_color.webp",
+    "head_normal": "characters/business_male_03/2k/head_normal.webp"
+   },
+   "textures_512": {
+    "body_color": "characters/business_male_03/512/body_color.webp",
+    "head_color": "characters/business_male_03/512/head_color.webp",
+    "opacity_color": "characters/business_male_03/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 715454,
+    "2k": 1294036,
+    "512": 131928
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "female_adult_01",
@@ -144,12 +322,23 @@
    "dress": "everyday",
    "model": "characters/female_adult_01/female_adult_01.glb",
    "model_bytes": 381864,
+   "model_sha256": "05df1b0f1b942a48a1b342b3520bab178d558f3085287ac7833156d003582d10",
+   "model_png": "characters/female_adult_01/female_adult_01.glb.png",
+   "model_png_bytes": 218479,
    "triangles": 8732,
    "bones": 80,
    "materials": [
     "f001_body",
     "f001_head",
     "f001_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
    ],
    "textures": {
     "body_color": "characters/female_adult_01/body_color.webp",
@@ -161,16 +350,11 @@
     "head_rough": "characters/female_adult_01/head_rough.webp",
     "opacity_color": "characters/female_adult_01/opacity_color.webp"
    },
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "model_sha256": "05df1b0f1b942a48a1b342b3520bab178d558f3085287ac7833156d003582d10",
    "textures_2k": {
     "body_color": "characters/female_adult_01/2k/body_color.webp",
-    "body_normal": "characters/female_adult_01/2k/body_normal.webp",
     "head_color": "characters/female_adult_01/2k/head_color.webp",
     "head_normal": "characters/female_adult_01/2k/head_normal.webp",
-    "head_normal_wrinkle": "characters/female_adult_01/2k/head_normal_wrinkle.webp",
-    "opacity_color": "characters/female_adult_01/2k/opacity_color.webp"
+    "head_normal_wrinkle": "characters/female_adult_01/2k/head_normal_wrinkle.webp"
    },
    "textures_512": {
     "body_color": "characters/female_adult_01/512/body_color.webp",
@@ -178,280 +362,860 @@
     "opacity_color": "characters/female_adult_01/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 990262,
-    "2k": 3488328,
+    "1k": 970410,
+    "2k": 2214086,
     "512": 152002
    },
-   "model_png": "characters/female_adult_01/female_adult_01.glb.png",
-   "model_png_bytes": 218479
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_02",
+   "sex": "f",
+   "dress": "everyday",
+   "model": "characters/female_adult_02/female_adult_02.glb",
+   "model_bytes": 392140,
+   "model_sha256": "526f8aa14c25a56a49ab982822aa4f7ee0aa37df86aa549521ea68fb74dd705f",
+   "model_png": "characters/female_adult_02/female_adult_02.glb.png",
+   "model_png_bytes": 224995,
+   "triangles": 8940,
+   "bones": 80,
+   "materials": [
+    "f002_body",
+    "f002_head",
+    "f002_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_02/body_color.webp",
+    "body_normal": "characters/female_adult_02/body_normal.webp",
+    "body_rough": "characters/female_adult_02/body_rough.webp",
+    "head_color": "characters/female_adult_02/head_color.webp",
+    "head_normal": "characters/female_adult_02/head_normal.webp",
+    "head_rough": "characters/female_adult_02/head_rough.webp",
+    "opacity_color": "characters/female_adult_02/opacity_color.webp"
+   },
+   "textures_2k": {
+    "body_color": "characters/female_adult_02/2k/body_color.webp",
+    "head_color": "characters/female_adult_02/2k/head_color.webp",
+    "head_normal": "characters/female_adult_02/2k/head_normal.webp"
+   },
+   "textures_512": {
+    "body_color": "characters/female_adult_02/512/body_color.webp",
+    "head_color": "characters/female_adult_02/512/head_color.webp",
+    "opacity_color": "characters/female_adult_02/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 820646,
+    "2k": 1856010,
+    "512": 134346
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_01",
+   "sex": "m",
+   "dress": "everyday",
+   "model": "characters/male_adult_01/male_adult_01.glb",
+   "model_bytes": 332512,
+   "model_sha256": "c293d00821fb45103d4471c1bb1afba706bccca3d6443cff0fbeccb5db9cfd29",
+   "model_png": "characters/male_adult_01/male_adult_01.glb.png",
+   "model_png_bytes": 187284,
+   "triangles": 7440,
+   "bones": 80,
+   "materials": [
+    "m002_body",
+    "m002_head",
+    "m002_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_01/body_color.webp",
+    "body_normal": "characters/male_adult_01/body_normal.webp",
+    "body_rough": "characters/male_adult_01/body_rough.webp",
+    "head_color": "characters/male_adult_01/head_color.webp",
+    "head_normal": "characters/male_adult_01/head_normal.webp",
+    "head_rough": "characters/male_adult_01/head_rough.webp",
+    "opacity_color": "characters/male_adult_01/opacity_color.webp"
+   },
+   "textures_2k": {
+    "body_color": "characters/male_adult_01/2k/body_color.webp",
+    "head_color": "characters/male_adult_01/2k/head_color.webp",
+    "head_normal": "characters/male_adult_01/2k/head_normal.webp"
+   },
+   "textures_512": {
+    "body_color": "characters/male_adult_01/512/body_color.webp",
+    "head_color": "characters/male_adult_01/512/head_color.webp",
+    "opacity_color": "characters/male_adult_01/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 757108,
+    "2k": 1123650,
+    "512": 158712
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_02",
+   "sex": "m",
+   "dress": "everyday",
+   "model": "characters/male_adult_02/male_adult_02.glb",
+   "model_bytes": 317548,
+   "model_sha256": "8c3a94e63b5e5f9ef52f015c81ff5ef8b2e88f522f482fabb69682b2b14bb034",
+   "model_png": "characters/male_adult_02/male_adult_02.glb.png",
+   "model_png_bytes": 177068,
+   "triangles": 7312,
+   "bones": 80,
+   "materials": [
+    "m003_body",
+    "m003_head",
+    "m003_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_02/body_color.webp",
+    "body_normal": "characters/male_adult_02/body_normal.webp",
+    "body_rough": "characters/male_adult_02/body_rough.webp",
+    "head_color": "characters/male_adult_02/head_color.webp",
+    "head_normal - wr": "characters/male_adult_02/head_normal - wr.webp",
+    "head_normal": "characters/male_adult_02/head_normal.webp",
+    "head_rough": "characters/male_adult_02/head_rough.webp",
+    "opacity_color": "characters/male_adult_02/opacity_color.webp"
+   },
+   "textures_2k": {
+    "body_color": "characters/male_adult_02/2k/body_color.webp",
+    "head_color": "characters/male_adult_02/2k/head_color.webp",
+    "head_normal": "characters/male_adult_02/2k/head_normal.webp"
+   },
+   "textures_512": {
+    "body_color": "characters/male_adult_02/512/body_color.webp",
+    "head_color": "characters/male_adult_02/512/head_color.webp",
+    "opacity_color": "characters/male_adult_02/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 842124,
+    "2k": 1170682,
+    "512": 126630
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "security_male_01",
+   "sex": "m",
+   "dress": "security",
+   "model": "characters/security_male_01/security_male_01.glb",
+   "model_bytes": 451900,
+   "model_sha256": "5f80bfe809f72ab805e8cd677e56a094033670aeccca36d07e4f80e5a3466e4d",
+   "model_png": "characters/security_male_01/security_male_01.glb.png",
+   "model_png_bytes": 231200,
+   "triangles": 9515,
+   "bones": 80,
+   "materials": [
+    "m171_body",
+    "m171_head",
+    "m171_equipment"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "equipment"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/security_male_01/body_color.webp",
+    "body_normal": "characters/security_male_01/body_normal.webp",
+    "body_rough": "characters/security_male_01/body_rough.webp",
+    "equipment_color": "characters/security_male_01/equipment_color.webp",
+    "equipment_normal": "characters/security_male_01/equipment_normal.webp",
+    "equipment_rough": "characters/security_male_01/equipment_rough.webp",
+    "head_color": "characters/security_male_01/head_color.webp",
+    "head_normal": "characters/security_male_01/head_normal.webp",
+    "head_rough": "characters/security_male_01/head_rough.webp"
+   },
+   "textures_2k": {
+    "body_color": "characters/security_male_01/2k/body_color.webp",
+    "head_color": "characters/security_male_01/2k/head_color.webp",
+    "head_normal": "characters/security_male_01/2k/head_normal.webp"
+   },
+   "textures_512": {
+    "body_color": "characters/security_male_01/512/body_color.webp",
+    "equipment_color": "characters/security_male_01/512/equipment_color.webp",
+    "head_color": "characters/security_male_01/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 1048088,
+    "2k": 1685124,
+    "512": 73612
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   }
  ],
  "animations": [
   {
+   "id": "f_documents_check",
+   "sex": "f",
+   "kind": "read",
+   "loop": true,
+   "seconds": 12.13,
+   "file_png": "animations/f_documents_check.glb.png",
+   "file_png_bytes": 167604,
+   "bytes": 217340,
+   "sha256": "7c999979c03448b6edbd8b496c041c2fbdbfc28001ac262fb762f3ac5897f823",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_gestic_listen_neutral_01",
+   "sex": "f",
+   "kind": "listen",
+   "loop": true,
+   "seconds": 21.42,
+   "file_png": "animations/f_gestic_listen_neutral_01.glb.png",
+   "file_png_bytes": 279837,
+   "bytes": 337904,
+   "sha256": "78769246ad1fe3e44cf2779e92597a9bb52fb1d83063c187411e9fa51cc8a3af",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_gestic_presentation_right_01",
+   "sex": "f",
+   "kind": "present",
+   "loop": true,
+   "seconds": 14.17,
+   "file_png": "animations/f_gestic_presentation_right_01.glb.png",
+   "file_png_bytes": 397469,
+   "bytes": 486032,
+   "sha256": "f0f073c2a2ae5331b9f20cd466f458019f1112640832ef43a0bb29ed4f53ed04",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
    "id": "f_gestic_talk_neutral_01",
    "sex": "f",
    "kind": "talk",
-   "file": "animations/f_gestic_talk_neutral_01.glb",
-   "bytes": 687528,
+   "loop": true,
    "seconds": 27.33,
-   "loop": false,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "a84abdff67bfd998f19adaaf166668ac5b02fc75735c8977d80cbf5a181d0689",
    "file_png": "animations/f_gestic_talk_neutral_01.glb.png",
-   "file_png_bytes": 613804
+   "file_png_bytes": 613804,
+   "bytes": 687528,
+   "sha256": "a84abdff67bfd998f19adaaf166668ac5b02fc75735c8977d80cbf5a181d0689",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_gestic_talk_relaxed_01",
+   "sex": "f",
+   "kind": "talk",
+   "loop": true,
+   "seconds": 27.5,
+   "file_png": "animations/f_gestic_talk_relaxed_01.glb.png",
+   "file_png_bytes": 673867,
+   "bytes": 774248,
+   "sha256": "f940ee99cb931dc48a0c4111fccfffaff4c8d271c807b10e8b92e5c87e5571a1",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_idle_breathe_01",
+   "sex": "f",
+   "kind": "idle",
+   "loop": true,
+   "seconds": 2.67,
+   "file_png": "animations/f_idle_breathe_01.glb.png",
+   "file_png_bytes": 33400,
+   "bytes": 58436,
+   "sha256": "f45fc461e55ea42d72295f37b85a2b02c37427ce0e6dec2bbe3f51d96b6c2dec",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_idle_look_around_01",
+   "sex": "f",
+   "kind": "idle",
+   "loop": true,
+   "seconds": 4.46,
+   "file_png": "animations/f_idle_look_around_01.glb.png",
+   "file_png_bytes": 87727,
+   "bytes": 123340,
+   "sha256": "52792746d838ae53238be4e3d23a5e97290c0a36875c33c8d02957f3a8aba9f8",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "f_idle_neutral_01",
    "sex": "f",
    "kind": "idle",
-   "file": "animations/f_idle_neutral_01.glb",
-   "bytes": 160684,
+   "loop": true,
    "seconds": 15.5,
-   "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "9462937e6f318c22a9a97206112823d5870f9086dd7d60249f4012d38c341400",
    "file_png": "animations/f_idle_neutral_01.glb.png",
-   "file_png_bytes": 124891
-  },
-  {
-   "id": "m_gestic_talk_neutral_01",
-   "sex": "m",
-   "kind": "talk",
-   "file": "animations/m_gestic_talk_neutral_01.glb",
-   "bytes": 867328,
-   "seconds": 35.54,
-   "loop": false,
+   "file_png_bytes": 124891,
+   "bytes": 160684,
+   "sha256": "9462937e6f318c22a9a97206112823d5870f9086dd7d60249f4012d38c341400",
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "ecc51431337770b9be328ca1ed9ec14fa20b397908f9f2fc9c01ee95074150dd",
-   "file_png": "animations/m_gestic_talk_neutral_01.glb.png",
-   "file_png_bytes": 721902
+   "licence": "MIT"
   },
   {
-   "id": "m_idle_neutral_01",
-   "sex": "m",
+   "id": "f_idle_waiting_01",
+   "sex": "f",
    "kind": "idle",
-   "file": "animations/m_idle_neutral_01.glb",
-   "bytes": 158068,
-   "seconds": 11.67,
    "loop": true,
+   "seconds": 47.5,
+   "file_png": "animations/f_idle_waiting_01.glb.png",
+   "file_png_bytes": 573942,
+   "bytes": 651624,
+   "sha256": "40000ca1b4b99b0a74a25963b1792222d2c4aa90532b1d8fef810422caa6fe5d",
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "9e09e081425302488977d039362a675d4393c55125423783fbcd2aa3f27272ce",
-   "file_png": "animations/m_idle_neutral_01.glb.png",
-   "file_png_bytes": 114721
+   "licence": "MIT"
   },
   {
    "id": "f_run_neutral",
    "sex": "f",
    "kind": "run",
-   "file": "animations/f_run_neutral.glb",
-   "bytes": 58452,
-   "seconds": 0.83,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "5c8343dedb8afeecbdbe2f79dfc942abc54b6b80f14003fc4ba10cbb726d78ac",
+   "seconds": 0.83,
    "file_png": "animations/f_run_neutral.glb.png",
-   "file_png_bytes": 34270
+   "file_png_bytes": 34270,
+   "bytes": 58452,
+   "sha256": "5c8343dedb8afeecbdbe2f79dfc942abc54b6b80f14003fc4ba10cbb726d78ac",
+   "travel_m": 2.631,
+   "speed_mps": 3.17,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "f_run_neutral_01",
    "sex": "f",
    "kind": "run",
-   "file": "animations/f_run_neutral_01.glb",
-   "bytes": 72480,
-   "seconds": 0.75,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "438d3423aaa57aeaf8ea2e196b7802f19f56cee93aebcff2a11d9fdcdf5d8dc8",
+   "seconds": 0.75,
    "file_png": "animations/f_run_neutral_01.glb.png",
-   "file_png_bytes": 42392
+   "file_png_bytes": 42392,
+   "bytes": 72480,
+   "sha256": "438d3423aaa57aeaf8ea2e196b7802f19f56cee93aebcff2a11d9fdcdf5d8dc8",
+   "travel_m": 2.072,
+   "speed_mps": 2.76,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "f_run_neutral_02",
    "sex": "f",
    "kind": "run",
-   "file": "animations/f_run_neutral_02.glb",
-   "bytes": 58500,
-   "seconds": 0.83,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "434a56a74e85fbe4a12b479bb9f8349ec92f4b25fc552714b9f8cda3873b50fb",
+   "seconds": 0.83,
    "file_png": "animations/f_run_neutral_02.glb.png",
-   "file_png_bytes": 33701
+   "file_png_bytes": 33701,
+   "bytes": 58500,
+   "sha256": "434a56a74e85fbe4a12b479bb9f8349ec92f4b25fc552714b9f8cda3873b50fb",
+   "travel_m": 2.283,
+   "speed_mps": 2.75,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_sit_chair_idle_neutral_01",
+   "sex": "f",
+   "kind": "sit",
+   "loop": true,
+   "seconds": 33.21,
+   "file_png": "animations/f_sit_chair_idle_neutral_01.glb.png",
+   "file_png_bytes": 258905,
+   "bytes": 307588,
+   "sha256": "cc203429ac35f0a5f173f84b01ee2afe975412e6aa14571cee309c5e9f3dc81c",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_sit_down_chair_01",
+   "sex": "f",
+   "kind": "sit_down",
+   "loop": false,
+   "seconds": 4.88,
+   "file_png": "animations/f_sit_down_chair_01.glb.png",
+   "file_png_bytes": 125542,
+   "bytes": 164444,
+   "sha256": "80d21398bd0e0b1c331ab5efb558e13d84d97626b9b826beda68fc508f42c136",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_sit_stand_up_chair_01",
+   "sex": "f",
+   "kind": "stand_up",
+   "loop": false,
+   "seconds": 3.33,
+   "file_png": "animations/f_sit_stand_up_chair_01.glb.png",
+   "file_png_bytes": 82213,
+   "bytes": 119180,
+   "sha256": "eaef306238030596fedfc2f1be3e8e84b666dd697fcebbc40d686754e5ac2fcc",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_sit_table_idle_neutral_01",
+   "sex": "f",
+   "kind": "sit_table",
+   "loop": true,
+   "seconds": 26.21,
+   "file_png": "animations/f_sit_table_idle_neutral_01.glb.png",
+   "file_png_bytes": 198395,
+   "bytes": 237532,
+   "sha256": "32877898a4ddf59ac5ba71a25e91c676f0133545ac5b5230ee18105eb2d48506",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "f_walk_neutral",
    "sex": "f",
    "kind": "walk",
-   "file": "animations/f_walk_neutral.glb",
-   "bytes": 77524,
-   "seconds": 1.21,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e",
+   "seconds": 1.21,
    "file_png": "animations/f_walk_neutral.glb.png",
-   "file_png_bytes": 48161
+   "file_png_bytes": 48161,
+   "bytes": 77524,
+   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e",
+   "travel_m": 1.563,
+   "speed_mps": 1.29,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "f_walk_neutral_01",
    "sex": "f",
    "kind": "walk",
-   "file": "animations/f_walk_neutral_01.glb",
-   "bytes": 64844,
-   "seconds": 1.17,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "c341ff0b3ef8bdff85e3e2181de4a8e5118acddfda3d4d6e4e3cc203caa566bc",
+   "seconds": 1.17,
    "file_png": "animations/f_walk_neutral_01.glb.png",
-   "file_png_bytes": 37839
+   "file_png_bytes": 37839,
+   "bytes": 64844,
+   "sha256": "c341ff0b3ef8bdff85e3e2181de4a8e5118acddfda3d4d6e4e3cc203caa566bc",
+   "travel_m": 1.412,
+   "speed_mps": 1.21,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "f_walk_neutral_02",
    "sex": "f",
    "kind": "walk",
-   "file": "animations/f_walk_neutral_02.glb",
-   "bytes": 61988,
-   "seconds": 1.21,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "106a2c14b403d7dec8d1347d7aa67ef058ee7b7dac003f3d66c384d073c1796c",
+   "seconds": 1.21,
    "file_png": "animations/f_walk_neutral_02.glb.png",
-   "file_png_bytes": 36033
+   "file_png_bytes": 36033,
+   "bytes": 61988,
+   "sha256": "106a2c14b403d7dec8d1347d7aa67ef058ee7b7dac003f3d66c384d073c1796c",
+   "travel_m": 1.602,
+   "speed_mps": 1.32,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "f_walk_neutral_03",
    "sex": "f",
    "kind": "walk",
-   "file": "animations/f_walk_neutral_03.glb",
-   "bytes": 66384,
-   "seconds": 1.33,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "795f9552f4a5708d9e6dc9ac8e8a24fe8453d491e5bad811ea785c62fb16b8ac",
+   "seconds": 1.33,
    "file_png": "animations/f_walk_neutral_03.glb.png",
-   "file_png_bytes": 39251
+   "file_png_bytes": 39251,
+   "bytes": 66384,
+   "sha256": "795f9552f4a5708d9e6dc9ac8e8a24fe8453d491e5bad811ea785c62fb16b8ac",
+   "travel_m": 1.244,
+   "speed_mps": 0.94,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "f_walk_neutral_04",
    "sex": "f",
    "kind": "walk",
-   "file": "animations/f_walk_neutral_04.glb",
-   "bytes": 77524,
-   "seconds": 1.21,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e",
+   "seconds": 1.21,
    "file_png": "animations/f_walk_neutral_04.glb.png",
-   "file_png_bytes": 48161
+   "file_png_bytes": 48161,
+   "bytes": 77524,
+   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e",
+   "travel_m": 1.563,
+   "speed_mps": 1.29,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_wave_01",
+   "sex": "f",
+   "kind": "wave",
+   "loop": false,
+   "seconds": 5.5,
+   "file_png": "animations/f_wave_01.glb.png",
+   "file_png_bytes": 110671,
+   "bytes": 146952,
+   "sha256": "64fb15b35a906039be4d7ff0f89e8062ee322e7fb44867a525fdfeb808e44fbc",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_work_mid",
+   "sex": "f",
+   "kind": "work_stand",
+   "loop": true,
+   "seconds": 22.5,
+   "file_png": "animations/f_work_mid.glb.png",
+   "file_png_bytes": 380561,
+   "bytes": 444408,
+   "sha256": "2accd89dca9860717c6164599c4c0878137325a432421f800e3f852c10ca2668",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "f_work_table",
+   "sex": "f",
+   "kind": "work_table",
+   "loop": true,
+   "seconds": 28.29,
+   "file_png": "animations/f_work_table.glb.png",
+   "file_png_bytes": 474254,
+   "bytes": 528648,
+   "sha256": "8e359e37529f9e977f0dd935e0ca100cb99711c62b0c20a9bc9425bec03a582b",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_documents_check",
+   "sex": "m",
+   "kind": "read",
+   "loop": true,
+   "seconds": 16.08,
+   "file_png": "animations/m_documents_check.glb.png",
+   "file_png_bytes": 190500,
+   "bytes": 227124,
+   "sha256": "6d1d299bf72114e3d9ba96e6a89ae9bf29b72823e42b981dfa194cb0f0b73f48",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_gestic_listen_neutral_01",
+   "sex": "m",
+   "kind": "listen",
+   "loop": true,
+   "seconds": 32.5,
+   "file_png": "animations/m_gestic_listen_neutral_01.glb.png",
+   "file_png_bytes": 408789,
+   "bytes": 480480,
+   "sha256": "61577eee9c27bba3a227245cd3f29dad071ded706b77ec32341887dede048dde",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_gestic_presentation_right_01",
+   "sex": "m",
+   "kind": "present",
+   "loop": true,
+   "seconds": 25.08,
+   "file_png": "animations/m_gestic_presentation_right_01.glb.png",
+   "file_png_bytes": 572191,
+   "bytes": 648612,
+   "sha256": "9c3d1fabfc983579dc366ae867bb1a59ccd3c27bd1ae716a239f3ddcda49620b",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_gestic_talk_neutral_01",
+   "sex": "m",
+   "kind": "talk",
+   "loop": true,
+   "seconds": 35.54,
+   "file_png": "animations/m_gestic_talk_neutral_01.glb.png",
+   "file_png_bytes": 721902,
+   "bytes": 867328,
+   "sha256": "ecc51431337770b9be328ca1ed9ec14fa20b397908f9f2fc9c01ee95074150dd",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_gestic_talk_relaxed_01",
+   "sex": "m",
+   "kind": "talk",
+   "loop": true,
+   "seconds": 32.33,
+   "file_png": "animations/m_gestic_talk_relaxed_01.glb.png",
+   "file_png_bytes": 739412,
+   "bytes": 851116,
+   "sha256": "dd6a04b9e4dcc54d9157a4886fc0fe52fbad1663a5b32c6c9f5101d7411df998",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_idle_breathe_01",
+   "sex": "m",
+   "kind": "idle",
+   "loop": true,
+   "seconds": 2.71,
+   "file_png": "animations/m_idle_breathe_01.glb.png",
+   "file_png_bytes": 40717,
+   "bytes": 72272,
+   "sha256": "8f16bb749583d4b9dae7793e434f185f784981381489fbdd5c7b44a0e6b66f5c",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_idle_look_around_01",
+   "sex": "m",
+   "kind": "idle",
+   "loop": true,
+   "seconds": 4.63,
+   "file_png": "animations/m_idle_look_around_01.glb.png",
+   "file_png_bytes": 94130,
+   "bytes": 131384,
+   "sha256": "02f89b3bfa2fb1970d5c5e6dd493da8a1d7fce73878fe7f11c0937434a71dc73",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_idle_neutral_01",
+   "sex": "m",
+   "kind": "idle",
+   "loop": true,
+   "seconds": 11.67,
+   "file_png": "animations/m_idle_neutral_01.glb.png",
+   "file_png_bytes": 114721,
+   "bytes": 158068,
+   "sha256": "9e09e081425302488977d039362a675d4393c55125423783fbcd2aa3f27272ce",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_idle_waiting_01",
+   "sex": "m",
+   "kind": "idle",
+   "loop": true,
+   "seconds": 47,
+   "file_png": "animations/m_idle_waiting_01.glb.png",
+   "file_png_bytes": 550359,
+   "bytes": 649384,
+   "sha256": "69dfadd6b31cbdb8fdb1d369a2929ffc6126cd0ee6e7d8b4df23cf55e4081f2a",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "m_run_neutral",
    "sex": "m",
    "kind": "run",
-   "file": "animations/m_run_neutral.glb",
-   "bytes": 59652,
-   "seconds": 0.75,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "4182e79afb92b50697f320578d9a82bfef124669139bd47230755cd4d0df6a13",
+   "seconds": 0.75,
    "file_png": "animations/m_run_neutral.glb.png",
-   "file_png_bytes": 33554
+   "file_png_bytes": 33554,
+   "bytes": 59652,
+   "sha256": "4182e79afb92b50697f320578d9a82bfef124669139bd47230755cd4d0df6a13",
+   "travel_m": 2.301,
+   "speed_mps": 3.07,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "m_run_neutral_01",
    "sex": "m",
    "kind": "run",
-   "file": "animations/m_run_neutral_01.glb",
-   "bytes": 69304,
-   "seconds": 0.71,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "92f61a1fd0c50014968ba401e55c5ccc66fa6ddaf10544e2807b52aee253c02a",
+   "seconds": 0.71,
    "file_png": "animations/m_run_neutral_01.glb.png",
-   "file_png_bytes": 39152
+   "file_png_bytes": 39152,
+   "bytes": 69304,
+   "sha256": "92f61a1fd0c50014968ba401e55c5ccc66fa6ddaf10544e2807b52aee253c02a",
+   "travel_m": 2.033,
+   "speed_mps": 2.86,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "m_run_neutral_02",
    "sex": "m",
    "kind": "run",
-   "file": "animations/m_run_neutral_02.glb",
-   "bytes": 59648,
-   "seconds": 0.75,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "4dee16bd01e2d4a8b5d14a5f7a5e2eeafd7a085e12f3b7edb3aa79d360291814",
+   "seconds": 0.75,
    "file_png": "animations/m_run_neutral_02.glb.png",
-   "file_png_bytes": 33649
+   "file_png_bytes": 33649,
+   "bytes": 59648,
+   "sha256": "4dee16bd01e2d4a8b5d14a5f7a5e2eeafd7a085e12f3b7edb3aa79d360291814",
+   "travel_m": 2.301,
+   "speed_mps": 3.07,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_sit_chair_idle_neutral_01",
+   "sex": "m",
+   "kind": "sit",
+   "loop": true,
+   "seconds": 36.08,
+   "file_png": "animations/m_sit_chair_idle_neutral_01.glb.png",
+   "file_png_bytes": 272846,
+   "bytes": 312996,
+   "sha256": "9bc37d42d5fd66268f3a2dbbf94184a5aee3d94e378b28fd5414f4b7a1506b32",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_sit_down_chair_01",
+   "sex": "m",
+   "kind": "sit_down",
+   "loop": false,
+   "seconds": 2.88,
+   "file_png": "animations/m_sit_down_chair_01.glb.png",
+   "file_png_bytes": 71761,
+   "bytes": 105952,
+   "sha256": "08af7de2faf0b3994784dafb49da0959f4d107d67be01ac5ebf28cabc8bb0003",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_sit_stand_up_chair_01",
+   "sex": "m",
+   "kind": "stand_up",
+   "loop": false,
+   "seconds": 2.5,
+   "file_png": "animations/m_sit_stand_up_chair_01.glb.png",
+   "file_png_bytes": 64031,
+   "bytes": 98444,
+   "sha256": "ff6303616d618bc3ae1d917ea50e62958dad6197536abc52d839623ecc392776",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_sit_table_idle_neutral_01",
+   "sex": "m",
+   "kind": "sit_table",
+   "loop": true,
+   "seconds": 45.67,
+   "file_png": "animations/m_sit_table_idle_neutral_01.glb.png",
+   "file_png_bytes": 333224,
+   "bytes": 400008,
+   "sha256": "997388bc99d37ef3b1ca3e7bd20a8ba798d451256f1f37d497734be65c69861c",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "m_walk_neutral",
    "sex": "m",
    "kind": "walk",
-   "file": "animations/m_walk_neutral.glb",
-   "bytes": 78212,
-   "seconds": 1.04,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "74dfdba4c86da56b218310407d2d89f35851262269896b12aca99e5d9f44a266",
+   "seconds": 1.04,
    "file_png": "animations/m_walk_neutral.glb.png",
-   "file_png_bytes": 48555
+   "file_png_bytes": 48555,
+   "bytes": 78212,
+   "sha256": "74dfdba4c86da56b218310407d2d89f35851262269896b12aca99e5d9f44a266",
+   "travel_m": 1.465,
+   "speed_mps": 1.41,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "m_walk_neutral_01",
    "sex": "m",
    "kind": "walk",
-   "file": "animations/m_walk_neutral_01.glb",
-   "bytes": 62136,
-   "seconds": 1.17,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "8da8367064463a7ba3954e35b2c7948742a260f190a427ca783f90b39c1b4ff1",
+   "seconds": 1.17,
    "file_png": "animations/m_walk_neutral_01.glb.png",
-   "file_png_bytes": 36257
+   "file_png_bytes": 36257,
+   "bytes": 62136,
+   "sha256": "8da8367064463a7ba3954e35b2c7948742a260f190a427ca783f90b39c1b4ff1",
+   "travel_m": 1.187,
+   "speed_mps": 1.01,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "m_walk_neutral_02",
    "sex": "m",
    "kind": "walk",
-   "file": "animations/m_walk_neutral_02.glb",
-   "bytes": 60428,
-   "seconds": 1.04,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "60a3f3719b428009f5dc4d0f0c776f97d613b69ff8e56149fa01cdce74b338f5",
+   "seconds": 1.04,
    "file_png": "animations/m_walk_neutral_02.glb.png",
-   "file_png_bytes": 35026
+   "file_png_bytes": 35026,
+   "bytes": 60428,
+   "sha256": "60a3f3719b428009f5dc4d0f0c776f97d613b69ff8e56149fa01cdce74b338f5",
+   "travel_m": 1.403,
+   "speed_mps": 1.35,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   },
   {
    "id": "m_walk_neutral_03",
    "sex": "m",
    "kind": "walk",
-   "file": "animations/m_walk_neutral_03.glb",
-   "bytes": 77860,
-   "seconds": 1.04,
    "loop": true,
-   "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT",
-   "sha256": "a58a85d155f319306f00f53b1693709b3f8d5815655ad5b2640aa62fde0e3209",
+   "seconds": 1.04,
    "file_png": "animations/m_walk_neutral_03.glb.png",
-   "file_png_bytes": 48260
+   "file_png_bytes": 48260,
+   "bytes": 77860,
+   "sha256": "a58a85d155f319306f00f53b1693709b3f8d5815655ad5b2640aa62fde0e3209",
+   "travel_m": 1.465,
+   "speed_mps": 1.41,
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_wave_01",
+   "sex": "m",
+   "kind": "wave",
+   "loop": false,
+   "seconds": 2.83,
+   "file_png": "animations/m_wave_01.glb.png",
+   "file_png_bytes": 88022,
+   "bytes": 126756,
+   "sha256": "39965e1e527f86feedf5101e14a73f5f9930ed83d5aa2fceea6ede765b671bde",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_work_mid",
+   "sex": "m",
+   "kind": "work_stand",
+   "loop": true,
+   "seconds": 11.63,
+   "file_png": "animations/m_work_mid.glb.png",
+   "file_png_bytes": 263267,
+   "bytes": 313908,
+   "sha256": "42f843f2a46455f8f7839309cd5b08c753ee65d236c9694d44a4707ede75a08b",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "m_work_table",
+   "sex": "m",
+   "kind": "work_table",
+   "loop": true,
+   "seconds": 11.29,
+   "file_png": "animations/m_work_table.glb.png",
+   "file_png_bytes": 257772,
+   "bytes": 322988,
+   "sha256": "f91e05d25c8a5264a95e7144f344436dff6d9f9b427b151a6c0be01f5a04138a",
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
   }
  ]
 }
