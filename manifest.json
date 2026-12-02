@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "units": "metres, Y up, characters face +Z, feet at the origin",
  "notes": "Models carry no embedded pictures. The part of a mesh is the last word of its material name (body, head, opacity, and on some characters equipment or glasses). A part's pictures are <part>_color, <part>_normal and <part>_rough in textures; a part named in alpha_parts is see-through (hair cards, lashes, glasses) and its colour picture carries the transparency. Do not flip pictures vertically. Colour pictures are sRGB; normal and rough pictures are plain data. A rough picture is a roughness map (roughnessMap with roughness 1, metalness 0). textures is the 1024-pixel set; textures_2k holds full-detail versions of some of them (fall back to textures for the rest); textures_512 is colour only, for far characters and weak computers. model_png and file_png hold the original file byte for byte inside a PNG picture, for pages that may load pictures but not data files: read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length (little-endian), and the file follows. sha256 and bytes describe the file you get back. Animation clips exist only in this wrapped form. Each holds one clip that plays on every character; use clips of the character's own sex. travel_m is how far a walk or run moves the root bone (Bip01) forward per loop and speed_mps its natural speed: remove the Bip01 position track to walk on the spot and scale playback by real speed / speed_mps.",
  "characters": [
@@ -1216,6 +1216,201 @@
    "sha256": "f91e05d25c8a5264a95e7144f344436dff6d9f9b427b151a6c0be01f5a04138a",
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT"
+  }
+ ],
+ "surfaces_note": "Detail pictures made by tools/surfaces.py; no third-party art. Multiply <id>_color with the surface's own base colour and divide that base colour by mean_linear to keep its brightness. tile_m is the size in metres of one repeat. Normal pictures use the ordinary OpenGL convention; load all three the default way (flipped), unlike the character pictures.",
+ "surfaces": [
+  {
+   "id": "asphalt",
+   "tile_m": [
+    4,
+    4
+   ],
+   "use": "roads, car park",
+   "mean_linear": [
+    0.617,
+    0.621,
+    0.624
+   ],
+   "color": "surfaces/asphalt_color.webp",
+   "normal": "surfaces/asphalt_normal.webp",
+   "rough": "surfaces/asphalt_rough.webp"
+  },
+  {
+   "id": "paving",
+   "tile_m": [
+    1.6,
+    1.6
+   ],
+   "use": "plaza paths, pavements",
+   "mean_linear": [
+    0.617,
+    0.617,
+    0.617
+   ],
+   "color": "surfaces/paving_color.webp",
+   "normal": "surfaces/paving_normal.webp",
+   "rough": "surfaces/paving_rough.webp"
+  },
+  {
+   "id": "concrete",
+   "tile_m": [
+    3,
+    3
+   ],
+   "use": "kerbs, steps, plain outdoor walls, factory floors",
+   "mean_linear": [
+    0.788,
+    0.789,
+    0.79
+   ],
+   "color": "surfaces/concrete_color.webp",
+   "normal": "surfaces/concrete_normal.webp",
+   "rough": "surfaces/concrete_rough.webp"
+  },
+  {
+   "id": "grass",
+   "tile_m": [
+    3,
+    3
+   ],
+   "use": "lawns",
+   "mean_linear": [
+    0.4,
+    0.482,
+    0.331
+   ],
+   "color": "surfaces/grass_color.webp",
+   "normal": "surfaces/grass_normal.webp",
+   "rough": "surfaces/grass_rough.webp"
+  },
+  {
+   "id": "plaster",
+   "tile_m": [
+    3,
+    3
+   ],
+   "use": "indoor walls, ceilings",
+   "mean_linear": [
+    0.924,
+    0.924,
+    0.924
+   ],
+   "color": "surfaces/plaster_color.webp",
+   "normal": "surfaces/plaster_normal.webp",
+   "rough": "surfaces/plaster_rough.webp"
+  },
+  {
+   "id": "tile",
+   "tile_m": [
+    2.4,
+    2.4
+   ],
+   "use": "lobby and hallway floors",
+   "mean_linear": [
+    0.844,
+    0.846,
+    0.848
+   ],
+   "color": "surfaces/tile_color.webp",
+   "normal": "surfaces/tile_normal.webp",
+   "rough": "surfaces/tile_rough.webp"
+  },
+  {
+   "id": "carpet",
+   "tile_m": [
+    2,
+    2
+   ],
+   "use": "office and meeting room floors",
+   "mean_linear": [
+    0.757,
+    0.757,
+    0.757
+   ],
+   "color": "surfaces/carpet_color.webp",
+   "normal": "surfaces/carpet_normal.webp",
+   "rough": "surfaces/carpet_rough.webp"
+  },
+  {
+   "id": "wood",
+   "tile_m": [
+    1.2,
+    1.2
+   ],
+   "use": "benches, desks, doors, shelves",
+   "mean_linear": [
+    0.6,
+    0.607,
+    0.614
+   ],
+   "color": "surfaces/wood_color.webp",
+   "normal": "surfaces/wood_normal.webp",
+   "rough": "surfaces/wood_rough.webp"
+  },
+  {
+   "id": "metal",
+   "tile_m": [
+    1,
+    1
+   ],
+   "use": "railings, lamp posts, machines, frames",
+   "mean_linear": [
+    0.826,
+    0.826,
+    0.826
+   ],
+   "color": "surfaces/metal_color.webp",
+   "normal": "surfaces/metal_normal.webp",
+   "rough": "surfaces/metal_rough.webp"
+  },
+  {
+   "id": "panel",
+   "tile_m": [
+    2.4,
+    2.4
+   ],
+   "use": "building fronts, factory walls",
+   "mean_linear": [
+    0.831,
+    0.831,
+    0.831
+   ],
+   "color": "surfaces/panel_color.webp",
+   "normal": "surfaces/panel_normal.webp",
+   "rough": "surfaces/panel_rough.webp"
+  },
+  {
+   "id": "foliage",
+   "tile_m": [
+    1.5,
+    1.5
+   ],
+   "use": "hedges, bushes, tree crowns",
+   "mean_linear": [
+    0.319,
+    0.384,
+    0.228
+   ],
+   "color": "surfaces/foliage_color.webp",
+   "normal": "surfaces/foliage_normal.webp",
+   "rough": "surfaces/foliage_rough.webp"
+  },
+  {
+   "id": "bark",
+   "tile_m": [
+    1,
+    1
+   ],
+   "use": "tree trunks",
+   "mean_linear": [
+    0.601,
+    0.601,
+    0.601
+   ],
+   "color": "surfaces/bark_color.webp",
+   "normal": "surfaces/bark_normal.webp",
+   "rough": "surfaces/bark_rough.webp"
   }
  ]
 }

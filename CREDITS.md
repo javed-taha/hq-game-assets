@@ -1,6 +1,6 @@
 # Credits
 
-Everything in this repository is third-party art under an open licence, converted for use on the web.
+Characters and animations are third-party art under an open licence, converted for use on the web. The pictures in `surfaces/` are made by `tools/surfaces.py` from arithmetic alone and use no third-party art.
 
 | Asset | Source | Licence | Changes made |
 | --- | --- | --- | --- |

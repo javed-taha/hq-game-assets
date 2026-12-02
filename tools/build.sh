@@ -32,6 +32,9 @@ find "$RB/Animations" -name "*.fbx" | sort | while read -r f; do
   node "$HERE/proc.mjs" anim "$TMP/a_$n.glb" "$CLIPS/$n.glb" >/dev/null
 done
 
+# Surface pictures (made from arithmetic, no source files needed).
+(cd "$OUT" && python3 "$HERE/surfaces.py")
+
 # PNG-wrapped copies, the list of files, and the wrapped list.
 python3 -I "$HERE/pack_png.py" "$OUT"/characters/*/*.glb "$CLIPS"/*.glb
 mv "$CLIPS"/*.glb.png "$OUT/animations/"
