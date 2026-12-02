@@ -19,9 +19,9 @@ Only third-party art under an open licence belongs here, together with its licen
 
 Every file is also served by the jsDelivr content network, which sends the headers a browser needs to use pictures in WebGL:
 
-    https://cdn.jsdelivr.net/gh/javed-taha/hq-game-assets@<tag>/<path>
+    https://cdn.jsdelivr.net/gh/javed-taha/hq-game-assets@<commit>/<path>
 
-Use a tag (for example `v1`) rather than `main`, so a page keeps getting exactly the files it was tested with.
+Put the full 40-character commit id in place of `<commit>` rather than `main`, so a page keeps getting exactly the files it was tested with. A commit id never changes; `main` does.
 
 ## Rebuilding
 
