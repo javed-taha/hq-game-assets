@@ -1,18 +1,29 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Character check</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>html{color-scheme:light}html,body{margin:0;height:100%;background:#cfd6dd;color:#16202a;font:14px system-ui,sans-serif}#hud{position:fixed;left:12px;top:10px;background:#fff;color:#16202a;padding:8px 10px;border-radius:6px;line-height:1.9}#hud select{font:inherit;margin-right:6px}canvas{display:block}</style>
+<style>html{color-scheme:light}html,body{margin:0;height:100%;background:#cfd6dd;color:#16202a;font:14px system-ui,sans-serif}
+#hud{position:fixed;left:12px;top:10px;background:#fff;color:#16202a;padding:8px 10px;border-radius:6px;line-height:1.9}
+#hud select{font:inherit;margin-right:6px}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head><body><div id="hud">Loading…</div>
 <script type="module">
+// A small page for judging a character by eye. Address options:
+//   ?c=<character id>  ?a=<animation id>
+//   ?look=full (default) | basic   full = roughness pictures, sky-like fill light, smooth hair edges; basic = colour and bumps only
+//   ?size=1k (default) | 2k | 512  which picture size to load
+//   ?zoom=1                        close-up of the face
+//   ?inplace=0                     let walks and runs travel instead of staying on the spot
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const q = new URLSearchParams(location.search), base = '../';
 const man = await (await fetch(base + 'manifest.json')).json();
 const cid = q.get('c') || man.characters[0].id;
 const ch = man.characters.find(c => c.id === cid);
 const aid = q.get('a') || (ch.sex + '_walk_neutral');
+const full = q.get('look') !== 'basic';
+const size = q.get('size') || '1k';
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -21,19 +32,32 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0xcfd6dd);
 const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
 const z = Number(q.get('zoom') || 0); cam.position.set(z ? 0.25 : 1.6, z ? 1.62 : 1.3, z ? 0.9 : 3.4);
 const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, z ? 1.6 : 0.95, 0); ctl.update();
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 1.1));
-const sun = new THREE.DirectionalLight(0xfff4e6, 2.6); sun.position.set(2.5, 4, 3); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 3, bottom: -1 }); scene.add(sun);
+const sun = new THREE.DirectionalLight(0xfff4e6, full ? 2.2 : 2.6); sun.position.set(2.5, 4, 3); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 3, bottom: -1 }); scene.add(sun);
+if (full) {
+  // Light from all around, the way a sky or a room lights a person. This is what stops faces looking flat or dark on the shaded side.
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.75;
+} else scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 1.1));
 const ground = new THREE.Mesh(new THREE.CircleGeometry(4, 48), new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.9 }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-const loader = new GLTFLoader(), texLoader = new THREE.TextureLoader();
-const tex = (path, srgb) => { const t = texLoader.load(base + path); t.flipY = false; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+const loader = new GLTFLoader(), texLoader = new THREE.TextureLoader(), aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+const sets = { '1k': ch.textures, '2k': ch.textures_2k || {}, '512': ch.textures_512 || {} };
+const pathOf = key => (sets[size] && sets[size][key]) || ch.textures[key];
+const tex = (key, srgb) => { const p = pathOf(key); if (!p) return null; const t = texLoader.load(base + p); t.flipY = false; t.anisotropy = aniso; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 const gltf = await loader.loadAsync(base + ch.model);
-gltf.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = true; o.frustumCulled = false;
-  const part = /_head$/.test(o.material.name) ? 'head' : /_opacity$/.test(o.material.name) ? 'opacity' : 'body', T = ch.textures;
+gltf.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = full; o.frustumCulled = false;
+  const part = /_head$/.test(o.material.name) ? 'head' : /_opacity$/.test(o.material.name) ? 'opacity' : 'body';
   const m = new THREE.MeshStandardMaterial({ name: o.material.name, roughness: 0.72, metalness: 0 });
-  if (part === 'opacity') { m.map = tex(T.opacity_color, true); m.transparent = true; m.alphaTest = 0.25; m.side = THREE.DoubleSide; m.roughness = 0.6; }
-  else { m.map = tex(T[part + '_color'], true); if (T[part + '_normal']) m.normalMap = tex(T[part + '_normal'], false); }
+  if (part === 'opacity') {              // hair cards, eyelashes
+    m.map = tex('opacity_color', true); m.side = THREE.DoubleSide; m.roughness = 0.6;
+    if (full) { m.alphaToCoverage = true; m.alphaTest = 0.35; }   // edges smoothed by the antialiasing samples; no sorting faults
+    else { m.transparent = true; m.alphaTest = 0.25; }
+  } else {
+    m.map = tex(part + '_color', true); m.normalMap = tex(part + '_normal', false);
+    if (full) { const r = tex(part + '_rough', false); if (r) { m.roughnessMap = r; m.roughness = 1; } }
+  }
   o.material = m; });
 scene.add(gltf.scene);
 const an = man.animations.find(a => a.id === aid), mixer = new THREE.AnimationMixer(gltf.scene);
@@ -47,6 +71,8 @@ const pick = (label, items, cur, key) => { const s = document.createElement('sel
   s.onchange = () => { q.set(key, s.value); if (key === 'c') q.delete('a'); location.search = q.toString(); }; hud.appendChild(s); };
 pick('Character', man.characters.map(c => c.id), ch.id, 'c');
 pick('Animation', man.animations.filter(a => a.id[0] === ch.sex).map(a => a.id), an ? an.id : '', 'a');
+pick('Picture size', ['512', '1k', '2k'], size, 'size');
+pick('Look', ['full', 'basic'], full ? 'full' : 'basic', 'look');
 hud.appendChild(document.createElement('br'));
 hud.appendChild(document.createTextNode(`${Math.round(tris).toLocaleString()} triangles · three r${THREE.REVISION} · drag to turn, wheel to zoom`));
 const clock = new THREE.Clock();
