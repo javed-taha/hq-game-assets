@@ -9,7 +9,7 @@
 <script type="module">
 // A small page for judging a character by eye. Address options:
 //   ?c=<character id>  ?a=<animation id>
-//   ?look=full (default) | basic   full = roughness pictures, sky-like fill light, smooth hair edges; basic = colour and bumps only
+//   ?look=full (default) | basic   full = roughness pictures and light from all around; basic = colour and bumps only
 //   ?size=1k (default) | 2k | 512  which picture size to load
 //   ?zoom=1                        close-up of the face
 //   ?inplace=0                     let walks and runs travel instead of staying on the spot
@@ -51,9 +51,9 @@ gltf.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = true; o.receive
   const part = /_head$/.test(o.material.name) ? 'head' : /_opacity$/.test(o.material.name) ? 'opacity' : 'body';
   const m = new THREE.MeshStandardMaterial({ name: o.material.name, roughness: 0.72, metalness: 0 });
   if (part === 'opacity') {              // hair cards, eyelashes
-    m.map = tex('opacity_color', true); m.side = THREE.DoubleSide; m.roughness = 0.6;
-    if (full) { m.alphaToCoverage = true; m.alphaTest = 0.35; }   // edges smoothed by the antialiasing samples; no sorting faults
-    else { m.transparent = true; m.alphaTest = 0.25; }
+    m.map = tex('opacity_color', true); m.side = THREE.DoubleSide; m.transparent = true; m.alphaTest = 0.25;
+    m.roughness = full ? 0.9 : 0.6;                 // hair is matte; a shiny setting turns the hair cards into grey plastic bands
+    if (full) m.envMapIntensity = 0.4;
   } else {
     m.map = tex(part + '_color', true); m.normalMap = tex(part + '_normal', false);
     if (full) { const r = tex(part + '_rough', false); if (r) { m.roughnessMap = r; m.roughness = 1; } }

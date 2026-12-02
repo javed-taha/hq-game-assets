@@ -32,8 +32,8 @@ for f in sorted(glob.glob(os.path.join(src, "*.tga"))):
     if kind.endswith("specular"):
         part = kind[: -len("_specular")]
         shine = sized(im.convert("L"), 1024)
-        # shine 0..255 -> roughness: skin (about 50) lands near 0.55, lips and eyes near 0.25, cloth and hair near 0.85
-        rough = shine.point(lambda s: int(round(255 * min(0.92, max(0.22, 0.92 - 1.9 * (s / 255.0))))))
+        # shine 0..255 -> roughness: skin (about 50) lands near 0.65, a forehead near 0.5, lips and eyes near 0.28, cloth and hair near 0.9
+        rough = shine.point(lambda s: int(round(255 * min(0.95, max(0.28, 0.95 - 1.5 * (s / 255.0))))))
         save(rough.convert("RGB"), os.path.join(dst, part + "_rough.webp"), 84)
         continue
     alpha = im.mode == "RGBA" and kind.startswith("opacity")
