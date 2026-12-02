@@ -1,7 +1,7 @@
 {
- "version": 3,
+ "version": 4,
  "units": "metres, Y up",
- "notes": "Models carry no embedded pictures. Apply the listed pictures to the material whose name ends in _body, _head or _opacity. Pictures are authored for glTF: do not flip them vertically. Colour and opacity pictures are sRGB; normal and rough pictures are plain data. A rough picture is a roughness map (use it as roughnessMap with roughness 1 and metalness 0). textures is the 1024-pixel default set; textures_2k is full detail for the nearest characters on strong computers; textures_512 is colour only, for far characters and weak computers. Each model and animation lists its size and SHA-256 so a loader can check what it received.",
+ "notes": "Models carry no embedded pictures. Apply the listed pictures to the material whose name ends in _body, _head or _opacity. Pictures are authored for glTF: do not flip them vertically. Colour and opacity pictures are sRGB; normal and rough pictures are plain data. A rough picture is a roughness map (use it as roughnessMap with roughness 1 and metalness 0). textures is the 1024-pixel default set; textures_2k is full detail for the nearest characters on strong computers; textures_512 is colour only, for far characters and weak computers. Each model and animation lists its size and SHA-256 so a loader can check what it received. model_png and file_png are the same files wrapped byte for byte in a PNG picture, for pages that may load pictures but not data files: read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length (little-endian), and the file follows. Check the result against the SHA-256.",
  "characters": [
   {
    "id": "business_male_01",
@@ -44,7 +44,9 @@
     "1k": 674046,
     "2k": 1451028,
     "512": 127596
-   }
+   },
+   "model_png": "characters/business_male_01/business_male_01.glb.png",
+   "model_png_bytes": 184954
   },
   {
    "id": "business_female_01",
@@ -87,7 +89,9 @@
     "1k": 806752,
     "2k": 2610992,
     "512": 123534
-   }
+   },
+   "model_png": "characters/business_female_01/business_female_01.glb.png",
+   "model_png_bytes": 235295
   },
   {
    "id": "male_adult_01",
@@ -130,7 +134,9 @@
     "1k": 780966,
     "2k": 2460484,
     "512": 158712
-   }
+   },
+   "model_png": "characters/male_adult_01/male_adult_01.glb.png",
+   "model_png_bytes": 187284
   },
   {
    "id": "female_adult_01",
@@ -175,7 +181,9 @@
     "1k": 990262,
     "2k": 3488328,
     "512": 152002
-   }
+   },
+   "model_png": "characters/female_adult_01/female_adult_01.glb.png",
+   "model_png_bytes": 218479
   }
  ],
  "animations": [
@@ -189,7 +197,9 @@
    "loop": false,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "a84abdff67bfd998f19adaaf166668ac5b02fc75735c8977d80cbf5a181d0689"
+   "sha256": "a84abdff67bfd998f19adaaf166668ac5b02fc75735c8977d80cbf5a181d0689",
+   "file_png": "animations/f_gestic_talk_neutral_01.glb.png",
+   "file_png_bytes": 613804
   },
   {
    "id": "f_idle_neutral_01",
@@ -201,7 +211,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "9462937e6f318c22a9a97206112823d5870f9086dd7d60249f4012d38c341400"
+   "sha256": "9462937e6f318c22a9a97206112823d5870f9086dd7d60249f4012d38c341400",
+   "file_png": "animations/f_idle_neutral_01.glb.png",
+   "file_png_bytes": 124891
   },
   {
    "id": "m_gestic_talk_neutral_01",
@@ -213,7 +225,9 @@
    "loop": false,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "ecc51431337770b9be328ca1ed9ec14fa20b397908f9f2fc9c01ee95074150dd"
+   "sha256": "ecc51431337770b9be328ca1ed9ec14fa20b397908f9f2fc9c01ee95074150dd",
+   "file_png": "animations/m_gestic_talk_neutral_01.glb.png",
+   "file_png_bytes": 721902
   },
   {
    "id": "m_idle_neutral_01",
@@ -225,7 +239,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "9e09e081425302488977d039362a675d4393c55125423783fbcd2aa3f27272ce"
+   "sha256": "9e09e081425302488977d039362a675d4393c55125423783fbcd2aa3f27272ce",
+   "file_png": "animations/m_idle_neutral_01.glb.png",
+   "file_png_bytes": 114721
   },
   {
    "id": "f_run_neutral",
@@ -237,7 +253,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "5c8343dedb8afeecbdbe2f79dfc942abc54b6b80f14003fc4ba10cbb726d78ac"
+   "sha256": "5c8343dedb8afeecbdbe2f79dfc942abc54b6b80f14003fc4ba10cbb726d78ac",
+   "file_png": "animations/f_run_neutral.glb.png",
+   "file_png_bytes": 34270
   },
   {
    "id": "f_run_neutral_01",
@@ -249,7 +267,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "438d3423aaa57aeaf8ea2e196b7802f19f56cee93aebcff2a11d9fdcdf5d8dc8"
+   "sha256": "438d3423aaa57aeaf8ea2e196b7802f19f56cee93aebcff2a11d9fdcdf5d8dc8",
+   "file_png": "animations/f_run_neutral_01.glb.png",
+   "file_png_bytes": 42392
   },
   {
    "id": "f_run_neutral_02",
@@ -261,7 +281,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "434a56a74e85fbe4a12b479bb9f8349ec92f4b25fc552714b9f8cda3873b50fb"
+   "sha256": "434a56a74e85fbe4a12b479bb9f8349ec92f4b25fc552714b9f8cda3873b50fb",
+   "file_png": "animations/f_run_neutral_02.glb.png",
+   "file_png_bytes": 33701
   },
   {
    "id": "f_walk_neutral",
@@ -273,7 +295,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e"
+   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e",
+   "file_png": "animations/f_walk_neutral.glb.png",
+   "file_png_bytes": 48161
   },
   {
    "id": "f_walk_neutral_01",
@@ -285,7 +309,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "c341ff0b3ef8bdff85e3e2181de4a8e5118acddfda3d4d6e4e3cc203caa566bc"
+   "sha256": "c341ff0b3ef8bdff85e3e2181de4a8e5118acddfda3d4d6e4e3cc203caa566bc",
+   "file_png": "animations/f_walk_neutral_01.glb.png",
+   "file_png_bytes": 37839
   },
   {
    "id": "f_walk_neutral_02",
@@ -297,7 +323,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "106a2c14b403d7dec8d1347d7aa67ef058ee7b7dac003f3d66c384d073c1796c"
+   "sha256": "106a2c14b403d7dec8d1347d7aa67ef058ee7b7dac003f3d66c384d073c1796c",
+   "file_png": "animations/f_walk_neutral_02.glb.png",
+   "file_png_bytes": 36033
   },
   {
    "id": "f_walk_neutral_03",
@@ -309,7 +337,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "795f9552f4a5708d9e6dc9ac8e8a24fe8453d491e5bad811ea785c62fb16b8ac"
+   "sha256": "795f9552f4a5708d9e6dc9ac8e8a24fe8453d491e5bad811ea785c62fb16b8ac",
+   "file_png": "animations/f_walk_neutral_03.glb.png",
+   "file_png_bytes": 39251
   },
   {
    "id": "f_walk_neutral_04",
@@ -321,7 +351,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e"
+   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e",
+   "file_png": "animations/f_walk_neutral_04.glb.png",
+   "file_png_bytes": 48161
   },
   {
    "id": "m_run_neutral",
@@ -333,7 +365,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "4182e79afb92b50697f320578d9a82bfef124669139bd47230755cd4d0df6a13"
+   "sha256": "4182e79afb92b50697f320578d9a82bfef124669139bd47230755cd4d0df6a13",
+   "file_png": "animations/m_run_neutral.glb.png",
+   "file_png_bytes": 33554
   },
   {
    "id": "m_run_neutral_01",
@@ -345,7 +379,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "92f61a1fd0c50014968ba401e55c5ccc66fa6ddaf10544e2807b52aee253c02a"
+   "sha256": "92f61a1fd0c50014968ba401e55c5ccc66fa6ddaf10544e2807b52aee253c02a",
+   "file_png": "animations/m_run_neutral_01.glb.png",
+   "file_png_bytes": 39152
   },
   {
    "id": "m_run_neutral_02",
@@ -357,7 +393,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "4dee16bd01e2d4a8b5d14a5f7a5e2eeafd7a085e12f3b7edb3aa79d360291814"
+   "sha256": "4dee16bd01e2d4a8b5d14a5f7a5e2eeafd7a085e12f3b7edb3aa79d360291814",
+   "file_png": "animations/m_run_neutral_02.glb.png",
+   "file_png_bytes": 33649
   },
   {
    "id": "m_walk_neutral",
@@ -369,7 +407,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "74dfdba4c86da56b218310407d2d89f35851262269896b12aca99e5d9f44a266"
+   "sha256": "74dfdba4c86da56b218310407d2d89f35851262269896b12aca99e5d9f44a266",
+   "file_png": "animations/m_walk_neutral.glb.png",
+   "file_png_bytes": 48555
   },
   {
    "id": "m_walk_neutral_01",
@@ -381,7 +421,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "8da8367064463a7ba3954e35b2c7948742a260f190a427ca783f90b39c1b4ff1"
+   "sha256": "8da8367064463a7ba3954e35b2c7948742a260f190a427ca783f90b39c1b4ff1",
+   "file_png": "animations/m_walk_neutral_01.glb.png",
+   "file_png_bytes": 36257
   },
   {
    "id": "m_walk_neutral_02",
@@ -393,7 +435,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "60a3f3719b428009f5dc4d0f0c776f97d613b69ff8e56149fa01cdce74b338f5"
+   "sha256": "60a3f3719b428009f5dc4d0f0c776f97d613b69ff8e56149fa01cdce74b338f5",
+   "file_png": "animations/m_walk_neutral_02.glb.png",
+   "file_png_bytes": 35026
   },
   {
    "id": "m_walk_neutral_03",
@@ -405,7 +449,9 @@
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
-   "sha256": "a58a85d155f319306f00f53b1693709b3f8d5815655ad5b2640aa62fde0e3209"
+   "sha256": "a58a85d155f319306f00f53b1693709b3f8d5815655ad5b2640aa62fde0e3209",
+   "file_png": "animations/m_walk_neutral_03.glb.png",
+   "file_png_bytes": 48260
   }
  ]
 }
