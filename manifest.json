@@ -1,7 +1,7 @@
 {
- "version": 1,
+ "version": 2,
  "units": "metres, Y up",
- "notes": "Models carry no embedded pictures. Apply the listed pictures to the material whose name ends in _body, _head or _opacity. Pictures are authored for glTF: do not flip them vertically.",
+ "notes": "Models carry no embedded pictures. Apply the listed pictures to the material whose name ends in _body, _head or _opacity. Pictures are authored for glTF: do not flip them vertically. Each model and animation lists its size and SHA-256 so a loader can check what it received.",
  "characters": [
   {
    "id": "business_male_01",
@@ -26,7 +26,8 @@
     "opacity_color": "characters/business_male_01/opacity_color.webp"
    },
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "model_sha256": "a023edc79376ebe50aeaf0ba6c924cbea30fa27422abf37d1742ab7548366798"
   },
   {
    "id": "business_female_01",
@@ -51,7 +52,8 @@
     "opacity_color": "characters/business_female_01/opacity_color.webp"
    },
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "model_sha256": "a4b21d8827edc339698c43c01feb620217182df174331ce932b3afa4596c0de3"
   },
   {
    "id": "male_adult_01",
@@ -76,7 +78,8 @@
     "opacity_color": "characters/male_adult_01/opacity_color.webp"
    },
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "model_sha256": "c293d00821fb45103d4471c1bb1afba706bccca3d6443cff0fbeccb5db9cfd29"
   },
   {
    "id": "female_adult_01",
@@ -102,7 +105,8 @@
     "opacity_color": "characters/female_adult_01/opacity_color.webp"
    },
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "model_sha256": "05df1b0f1b942a48a1b342b3520bab178d558f3085287ac7833156d003582d10"
   }
  ],
  "animations": [
@@ -115,7 +119,8 @@
    "seconds": 27.33,
    "loop": false,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "a84abdff67bfd998f19adaaf166668ac5b02fc75735c8977d80cbf5a181d0689"
   },
   {
    "id": "f_idle_neutral_01",
@@ -126,7 +131,8 @@
    "seconds": 15.5,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "9462937e6f318c22a9a97206112823d5870f9086dd7d60249f4012d38c341400"
   },
   {
    "id": "m_gestic_talk_neutral_01",
@@ -137,7 +143,8 @@
    "seconds": 35.54,
    "loop": false,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "ecc51431337770b9be328ca1ed9ec14fa20b397908f9f2fc9c01ee95074150dd"
   },
   {
    "id": "m_idle_neutral_01",
@@ -148,7 +155,8 @@
    "seconds": 11.67,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "9e09e081425302488977d039362a675d4393c55125423783fbcd2aa3f27272ce"
   },
   {
    "id": "f_run_neutral",
@@ -159,7 +167,8 @@
    "seconds": 0.83,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "5c8343dedb8afeecbdbe2f79dfc942abc54b6b80f14003fc4ba10cbb726d78ac"
   },
   {
    "id": "f_run_neutral_01",
@@ -170,7 +179,8 @@
    "seconds": 0.75,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "438d3423aaa57aeaf8ea2e196b7802f19f56cee93aebcff2a11d9fdcdf5d8dc8"
   },
   {
    "id": "f_run_neutral_02",
@@ -181,7 +191,8 @@
    "seconds": 0.83,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "434a56a74e85fbe4a12b479bb9f8349ec92f4b25fc552714b9f8cda3873b50fb"
   },
   {
    "id": "f_walk_neutral",
@@ -192,7 +203,8 @@
    "seconds": 1.21,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e"
   },
   {
    "id": "f_walk_neutral_01",
@@ -203,7 +215,8 @@
    "seconds": 1.17,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "c341ff0b3ef8bdff85e3e2181de4a8e5118acddfda3d4d6e4e3cc203caa566bc"
   },
   {
    "id": "f_walk_neutral_02",
@@ -214,7 +227,8 @@
    "seconds": 1.21,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "106a2c14b403d7dec8d1347d7aa67ef058ee7b7dac003f3d66c384d073c1796c"
   },
   {
    "id": "f_walk_neutral_03",
@@ -225,7 +239,8 @@
    "seconds": 1.33,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "795f9552f4a5708d9e6dc9ac8e8a24fe8453d491e5bad811ea785c62fb16b8ac"
   },
   {
    "id": "f_walk_neutral_04",
@@ -236,7 +251,8 @@
    "seconds": 1.21,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "1138953391b6542c89cb9a9e54e5f935bd6b1c33dd37e7c28e708066d418a83e"
   },
   {
    "id": "m_run_neutral",
@@ -247,7 +263,8 @@
    "seconds": 0.75,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "4182e79afb92b50697f320578d9a82bfef124669139bd47230755cd4d0df6a13"
   },
   {
    "id": "m_run_neutral_01",
@@ -258,7 +275,8 @@
    "seconds": 0.71,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "92f61a1fd0c50014968ba401e55c5ccc66fa6ddaf10544e2807b52aee253c02a"
   },
   {
    "id": "m_run_neutral_02",
@@ -269,7 +287,8 @@
    "seconds": 0.75,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "4dee16bd01e2d4a8b5d14a5f7a5e2eeafd7a085e12f3b7edb3aa79d360291814"
   },
   {
    "id": "m_walk_neutral",
@@ -280,7 +299,8 @@
    "seconds": 1.04,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "74dfdba4c86da56b218310407d2d89f35851262269896b12aca99e5d9f44a266"
   },
   {
    "id": "m_walk_neutral_01",
@@ -291,7 +311,8 @@
    "seconds": 1.17,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "8da8367064463a7ba3954e35b2c7948742a260f190a427ca783f90b39c1b4ff1"
   },
   {
    "id": "m_walk_neutral_02",
@@ -302,7 +323,8 @@
    "seconds": 1.04,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "60a3f3719b428009f5dc4d0f0c776f97d613b69ff8e56149fa01cdce74b338f5"
   },
   {
    "id": "m_walk_neutral_03",
@@ -313,7 +335,8 @@
    "seconds": 1.04,
    "loop": true,
    "source": "Microsoft Rocketbox Avatar Library",
-   "licence": "MIT"
+   "licence": "MIT",
+   "sha256": "a58a85d155f319306f00f53b1693709b3f8d5815655ad5b2640aa62fde0e3209"
   }
  ]
 }
