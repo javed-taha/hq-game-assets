@@ -165,11 +165,11 @@ emit("tile", [2.4, 2.4], grey(l, per_cell(row, col, 22, -0.6, 0.6)), np.clip(edg
 # --- carpet: office carpet squares, pile direction alternating ------------------------------------------------
 row, col, edge = grid(256, 256)
 w = white(23)
-pile_a, pile_b = norm(blur(w, 0.6, 2.2)), norm(blur(w, 2.2, 0.6))
+pile_a, pile_b = norm(blur(w, 0.8, 1.6)), norm(blur(w, 1.6, 0.8))
 alt = ((row + col) % 2).astype(np.float32)
 pile = pile_a * alt + pile_b * (1 - alt)
 seam = (edge < 1.0).astype(np.float32)
-l = (0.80 + 0.20 * pile) * (0.97 + 0.03 * alt) - 0.07 * seam
+l = (0.80 + 0.20 * pile) * (0.985 + 0.015 * fbm(3, 3, 37)) - 0.04 * seam   # no light/dark alternation: from afar it read as a checkerboard
 emit("carpet", [2, 2], grey(l), pile, 1.0, 3.0, "office and meeting room floors")
 
 # --- wood: planks with grain along their length ---------------------------------------------------------------

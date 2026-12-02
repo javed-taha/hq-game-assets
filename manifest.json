@@ -1383,9 +1383,9 @@
    ],
    "use": "office and meeting room floors",
    "mean_linear": [
-    0.757,
-    0.757,
-    0.757
+    0.772,
+    0.772,
+    0.772
    ],
    "color": "surfaces/carpet_color.webp",
    "normal": "surfaces/carpet_normal.webp",
