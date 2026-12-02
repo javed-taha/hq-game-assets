@@ -8,7 +8,7 @@
    "sex": "m",
    "dress": "business",
    "model": "characters/business_male_01/business_male_01.glb",
-   "model_bytes": 291164,
+   "model_bytes": 328648,
    "triangles": 7435,
    "bones": 80,
    "materials": [
@@ -33,7 +33,7 @@
    "sex": "f",
    "dress": "business",
    "model": "characters/business_female_01/business_female_01.glb",
-   "model_bytes": 463348,
+   "model_bytes": 415408,
    "triangles": 8966,
    "bones": 80,
    "materials": [
@@ -58,7 +58,7 @@
    "sex": "m",
    "dress": "everyday",
    "model": "characters/male_adult_01/male_adult_01.glb",
-   "model_bytes": 294496,
+   "model_bytes": 332512,
    "triangles": 7440,
    "bones": 80,
    "materials": [
@@ -83,7 +83,7 @@
    "sex": "f",
    "dress": "everyday",
    "model": "characters/female_adult_01/female_adult_01.glb",
-   "model_bytes": 425204,
+   "model_bytes": 381864,
    "triangles": 8732,
    "bones": 80,
    "materials": [
