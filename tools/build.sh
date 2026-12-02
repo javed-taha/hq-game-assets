@@ -21,4 +21,6 @@ find "$RB/Animations" -name "*.fbx" | sort | while read -r f; do
   n=$(basename "$f" .max.fbx); "$BIN" --binary --input "$f" --output "$TMP/a_$n" >/dev/null 2>&1
   node "$HERE/proc.mjs" anim "$TMP/a_$n.glb" "$OUT/animations/$n.glb" >> "$TMP/info.jsonl"
 done
-echo "Done. Conversion log: $TMP/info.jsonl"
+# PNG-wrapped copies, for pages that may load pictures but not data files. Rebuild manifest.json first, then wrap it too.
+python3 -I "$HERE/pack_png.py" "$OUT"/characters/*/*.glb "$OUT"/animations/*.glb
+echo "Done. Conversion log: $TMP/info.jsonl. Now update manifest.json, then run: python3 tools/pack_png.py manifest.json"

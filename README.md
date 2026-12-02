@@ -26,3 +26,7 @@ Put the full 40-character commit id in place of `<commit>` rather than `main`, s
 ## Rebuilding
 
 `tools/build.sh` converts the source files again from a local copy of the Microsoft Rocketbox library. The header of that script lists what it needs.
+
+## For pages that may load pictures but not data files
+
+Some pages run under a rule that lets them load pictures from other sites but not fetch data. For those, every model and animation, and the list of files itself, also exists as a `.png` copy that holds the same bytes (`manifest.json.png`, `<model>.glb.png`, `<animation>.glb.png`). `tools/pack_png.py` explains the layout in its header. A page loads the PNG as a picture with cross-origin access switched on, draws it to a canvas, reads the pixels, and has the original file. `manifest.json.png` must be rebuilt whenever `manifest.json` changes.
