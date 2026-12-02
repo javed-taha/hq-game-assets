@@ -23,6 +23,17 @@ KINDS = [  # first match wins: (text in the clip id, kind, plays in a loop)
     ("documents_", "read", True), ("wave_", "wave", False), ("idle_", "idle", True),
 ]
 
+# Checked by eye in the viewer: the two "work" clips are STANDING (hands at a bench at waist height, or at chest height).
+# Only the "sit" clips are seated; sit_down ends seated and stand_up starts seated.
+POSE = {"sit": "seated", "sit_table": "seated", "sit_down": "standing to seated", "stand_up": "seated to standing"}
+KIND_NOTES = {
+    "sit": "seated on a chair, hands in the lap", "sit_table": "seated at a table, hands on it",
+    "work_table": "STANDING, working with the hands at waist height, looking down (a bench or counter)",
+    "work_stand": "standing, working with the hands at chest height",
+    "listen": "standing, listening", "talk": "standing, talking with gestures", "present": "standing, presenting to one side",
+    "read": "standing, looking through a document", "wave": "standing, one wave", "idle": "standing still, several variants",
+}
+
 chars = []
 for d in sorted(glob.glob("characters/*/")):
     cid = os.path.basename(d.rstrip("/")); model = f"characters/{cid}/{cid}.glb"; i = info[cid + ".glb"]
@@ -47,7 +58,7 @@ anims = []
 for f in sorted(glob.glob("animations/*.glb.png")):
     aid = os.path.basename(f)[:-8]; i = info[aid + ".glb"]; orig = os.path.join(clip_dir, aid + ".glb")
     kind, loop = next((k, l) for key, k, l in KINDS if key in aid)
-    a = {"id": aid, "sex": aid[0], "kind": kind, "loop": loop, "seconds": i["seconds"],
+    a = {"id": aid, "sex": aid[0], "kind": kind, "pose": POSE.get(kind, "standing"), "loop": loop, "seconds": i["seconds"],
          "file_png": f.replace(os.sep, "/"), "file_png_bytes": os.path.getsize(f),
          "bytes": os.path.getsize(orig), "sha256": sha(orig)}
     t = i.get("travel")
@@ -71,7 +82,7 @@ manifest = {
         "Animation clips exist only in this wrapped form. Each holds one clip that plays on every character; use clips of the "
         "character's own sex. travel_m is how far a walk or run moves the root bone (Bip01) forward per loop and speed_mps "
         "its natural speed: remove the Bip01 position track to walk on the spot and scale playback by real speed / speed_mps."),
-    "characters": chars, "animations": anims}
+    "kind_notes": KIND_NOTES, "characters": chars, "animations": anims}
 if os.path.exists("surfaces/surfaces.json"):
     sf = json.load(open("surfaces/surfaces.json"))
     manifest["surfaces_note"] = sf["note"]; manifest["surfaces"] = sf["surfaces"]
