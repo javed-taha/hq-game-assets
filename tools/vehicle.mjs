@@ -50,13 +50,13 @@ const CLASS = (n) => /^Paint 1/.test(n) ? 'paint1' : /^Paint 2/.test(n) ? 'paint
 // Plain-coloured materials share one "palette" material: a strip of colour squares, and the first UV set of those
 // faces points at their square. Colours are linear RGB. Pure black is lifted a little so parts keep their shape.
 const PALETTE = [
-  { id: 'black_plastic', from: '', color: [0.022, 0.022, 0.024], rough: 0.75, metal: 0 },
+  { id: 'black_plastic', from: '', color: [0.03, 0.03, 0.033], rough: 0.75, metal: 0 },
   { id: 'mechanical', from: 'Mechanical', color: [0.05, 0.05, 0.055], rough: 0.65, metal: 0.6 },
-  { id: 'interior_dark', from: 'Interior 1', color: [0.018, 0.018, 0.02], rough: 0.55, metal: 0 },
-  { id: 'floor_mat', from: 'Floormat', color: [0.02, 0.02, 0.022], rough: 0.9, metal: 0 },
+  { id: 'interior_dark', from: 'Interior 1', color: [0.04, 0.04, 0.043], rough: 0.55, metal: 0 },
+  { id: 'floor_mat', from: 'Floormat', color: [0.03, 0.03, 0.032], rough: 0.9, metal: 0 },
   { id: 'hardware', from: 'Hardware', color: [0.27, 0.27, 0.27], rough: 0.45, metal: 1 },
-  { id: 'seat_trim', from: 'Interior 3 Carmine', color: [0.09, 0.065, 0.05], rough: 0.5, metal: 0 },
-  { id: 'seat_main', from: 'Interior 2', color: [0.03, 0.03, 0.033], rough: 0.6, metal: 0 },
+  { id: 'seat_trim', from: 'Interior 3 Carmine', color: [0.16, 0.11, 0.08], rough: 0.5, metal: 0 },
+  { id: 'seat_main', from: 'Interior 2', color: [0.06, 0.06, 0.065], rough: 0.6, metal: 0 },
   { id: 'plate', from: 'License', color: [0.8, 0.8, 0.78], rough: 0.6, metal: 0 },
   { id: 'mirror', from: 'Mirror', color: [0.9, 0.9, 0.9], rough: 0.05, metal: 1 },
   { id: 'caliper', from: 'Brake', color: [0.65, 0.0, 0.0], rough: 0.3, metal: 0.6 },
@@ -65,7 +65,7 @@ const PALETTE = [
   { id: 'tyre_tread', from: 'Tiretread', color: [0.015, 0.015, 0.015], rough: 0.95, metal: 0 },
   { id: 'rim_bright', from: 'Rim2', color: [0.85, 0.85, 0.86], rough: 0.15, metal: 1 },
   { id: 'rim_dark', from: 'Rim1', color: [0.02, 0.02, 0.022], rough: 0.45, metal: 0.3 },
-  { id: 'panel', from: 'Panel Sides', color: [0.025, 0.025, 0.028], rough: 0.5, metal: 0 },
+  { id: 'panel', from: 'Panel Sides', color: [0.045, 0.045, 0.05], rough: 0.5, metal: 0 },
   // used only by the far level of detail, where glass and lamps are plain colours in the same material
   { id: 'far_glass', from: '#glass', color: [0.02, 0.025, 0.03], rough: 0.05, metal: 0 },
   { id: 'far_headlight', from: '#headlight', color: [0.75, 0.8, 0.85], rough: 0.2, metal: 0 },

@@ -541,9 +541,9 @@
      "index": 0,
      "id": "black_plastic",
      "color_linear": [
-      0.022,
-      0.022,
-      0.024
+      0.03,
+      0.03,
+      0.033
      ],
      "roughness": 0.75,
      "metalness": 0,
@@ -565,9 +565,9 @@
      "index": 2,
      "id": "interior_dark",
      "color_linear": [
-      0.018,
-      0.018,
-      0.02
+      0.04,
+      0.04,
+      0.043
      ],
      "roughness": 0.55,
      "metalness": 0,
@@ -577,9 +577,9 @@
      "index": 3,
      "id": "floor_mat",
      "color_linear": [
-      0.02,
-      0.02,
-      0.022
+      0.03,
+      0.03,
+      0.032
      ],
      "roughness": 0.9,
      "metalness": 0,
@@ -601,9 +601,9 @@
      "index": 5,
      "id": "seat_trim",
      "color_linear": [
-      0.09,
-      0.065,
-      0.05
+      0.16,
+      0.11,
+      0.08
      ],
      "roughness": 0.5,
      "metalness": 0,
@@ -613,9 +613,9 @@
      "index": 6,
      "id": "seat_main",
      "color_linear": [
-      0.03,
-      0.03,
-      0.033
+      0.06,
+      0.06,
+      0.065
      ],
      "roughness": 0.6,
      "metalness": 0,
@@ -721,9 +721,9 @@
      "index": 15,
      "id": "panel",
      "color_linear": [
-      0.025,
-      0.025,
-      0.028
+      0.045,
+      0.045,
+      0.05
      ],
      "roughness": 0.5,
      "metalness": 0,

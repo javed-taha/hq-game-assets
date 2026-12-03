@@ -25,10 +25,10 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 renderer.toneMapping = THREE.NeutralToneMapping; document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xcfd6dd);
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.9;
-const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 200);
-const views = { side: [7.5, 1.5, 0.3], front: [3.2, 1.4, 7], rear: [-3.4, 1.6, -7], top: [0.01, 9, 0.2], inside: [0, 1.0, -0.55], three: [5.2, 2.2, 6.2] };
+const cam = new THREE.PerspectiveCamera(new URLSearchParams(location.search).get('view') === 'inside' ? 70 : 35, innerWidth / innerHeight, 0.05, 200);
+const views = { side: [7.5, 1.5, 0.3], front: [3.2, 1.4, 7], rear: [-3.4, 1.6, -7], top: [0.01, 9, 0.2], inside: [0, 0.93, 0.28], three: [5.2, 2.2, 6.2] };
 const view = q.get('view') || 'three'; cam.position.set(...(views[view] || views.three));
-const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, view === 'inside' ? 0.75 : 0.55, view === 'inside' ? 1.0 : 0.2); ctl.update();
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, view === 'inside' ? 0.72 : 0.55, view === 'inside' ? 1.2 : 0.2); ctl.update();
 const sun = new THREE.DirectionalLight(0xfff4e6, 2.4); sun.position.set(4, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); scene.add(sun);
 const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 64), new THREE.MeshStandardMaterial({ color: 0x8f969d, roughness: 0.92 }));
