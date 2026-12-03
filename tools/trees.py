@@ -292,6 +292,15 @@ def build_spruce(P, seed, lod):
                 p0, p1 = P_at(0.08), P_at(0.98); drop = Lk * 0.34
                 nrm = unit(sd * (1 if k % 2 else -1) * 0.5 + out * 0.5 + UP * 0.3)
                 side.quad(p0, p1, p0 - UP * drop, p1 - UP * drop, nrm, (0, 0), (1, 0), (0, 1), (1, 1))
+        if lod == 0 and 0.04 < t < 0.9:                                    # short inner fans between the whorls hide the trunk
+            for k in range(per - 2):
+                az = (k + 0.5 + rng.uniform(-0.25, 0.25)) * 2 * math.pi / (per - 2) + w * 0.9
+                out = np.array([math.cos(az), 0, math.sin(az)]); sd = np.array([-math.sin(az), 0, math.cos(az)])
+                Lk = L * rng.uniform(0.45, 0.62); b0 = np.array([0, h + gap * 0.5 + rng.uniform(-0.06, 0.06), 0])
+                p0, p1 = b0, b0 + out * Lk + UP * (Lk * (math.tan(pitch0) - droop * 0.9))
+                al = unit(p1 - p0); nn = unit(np.cross(sd, al)); nn = nn if nn[1] > 0 else -nn
+                wk = Lk * 0.7
+                fans.quad(p0 - sd * wk / 2, p0 + sd * wk / 2, p1 - sd * wk / 2, p1 + sd * wk / 2, unit(nn * 0.55 + UP * 0.25 + out * 0.35), (0, 1), (1, 1), (0, 0), (1, 0))
         h += gap * (1 - 0.35 * t) * rng.uniform(0.9, 1.1); w += 1
     top = np.array([0, H - 0.9, 0])                                        # the leader: two crossed cards so the tip is never bare
     for az in (0.3, 0.3 + math.pi / 2):
@@ -345,20 +354,20 @@ def bounds(parts):
 BROAD = {
     # American elm: a clear trunk, then a few great limbs rising and arching out into a vase. The boulevard tree of Edmonton.
     "elm":    dict(trunk=4.2, radius=0.30, levels=3, segs=[4, 6, 5, 4], wobble=[0.03, 0.10, 0.14, 0.18], lift=[0.0, 0.10, 0.02, -0.10],
-                   taper=[0.78, 0.45, 0.40, 0.35], children=[4, 4, 4, 0], start=[0.86, 0.35, 0.30, 0], angle=[30, 34, 42, 0], angle_j=[5, 8, 10, 0],
-                   ratio=[1.55, 0.52, 0.55, 0], shorten=[0.0, 0.35, 0.3, 0], rratio=[0.62, 0.55, 0.50, 0], twig=1.9, twig_lift=-0.25, bark="bark_furrowed", bark_base="#5b5148"),
+                   taper=[0.78, 0.45, 0.40, 0.35], children=[5, 5, 4, 0], start=[0.86, 0.30, 0.25, 0], angle=[30, 34, 42, 0], angle_j=[5, 8, 10, 0],
+                   ratio=[1.55, 0.52, 0.55, 0], shorten=[0.0, 0.35, 0.3, 0], rratio=[0.60, 0.55, 0.50, 0], twig=2.3, twig_lift=-0.25, bark="bark_furrowed", bark_base="#5b5148"),
     # Balsam poplar / aspen: one straight trunk to the top, short rising branches, a narrow crown, pale smooth bark.
     "poplar": dict(trunk=13.5, radius=0.21, levels=2, segs=[10, 4, 3], wobble=[0.012, 0.10, 0.16], lift=[0.0, 0.16, 0.10],
                    taper=[0.12, 0.40, 0.35], children=[22, 3, 0], start=[0.30, 0.35, 0], angle=[52, 40, 0], angle_j=[8, 10, 0],
-                   ratio=[0.24, 0.50, 0], shorten=[0.55, 0.3, 0], rratio=[0.34, 0.50, 0], twig=1.4, twig_lift=0.25, leader=True, bark="bark_smooth", bark_base="#b9b7a6"),
+                   ratio=[0.24, 0.50, 0], shorten=[0.55, 0.3, 0], rratio=[0.34, 0.50, 0], twig=1.7, twig_lift=0.25, leader=True, bark="bark_smooth", bark_base="#b9b7a6"),
     # Paper birch: slender white trunk, fine branches whose ends hang.
     "birch":  dict(trunk=9.5, radius=0.13, levels=2, segs=[9, 5, 4], wobble=[0.03, 0.12, 0.16], lift=[0.0, 0.06, -0.16],
                    taper=[0.14, 0.40, 0.35], children=[16, 4, 0], start=[0.32, 0.30, 0], angle=[46, 44, 0], angle_j=[8, 12, 0],
-                   ratio=[0.30, 0.55, 0], shorten=[0.45, 0.3, 0], rratio=[0.36, 0.50, 0], twig=1.5, twig_lift=-0.55, leader=True, bark="bark_smooth", bark_base="#dedbd0"),
+                   ratio=[0.30, 0.55, 0], shorten=[0.45, 0.3, 0], rratio=[0.36, 0.50, 0], twig=1.8, twig_lift=-0.55, leader=True, bark="bark_smooth", bark_base="#dedbd0"),
 }
 SPRUCE = {
-    "spruce_tall":  dict(height=13.0, radius=0.19, clear=1.3, reach=2.9, whorl=0.50, per=6),
-    "spruce_young": dict(height=6.0,  radius=0.10, clear=0.5, reach=1.75, whorl=0.42, per=6),
+    "spruce_tall":  dict(height=13.0, radius=0.19, clear=1.0, reach=3.0, whorl=0.46, per=7),
+    "spruce_young": dict(height=6.0,  radius=0.10, clear=0.35, reach=1.8, whorl=0.38, per=7),
 }
 
 if __name__ == "__main__":

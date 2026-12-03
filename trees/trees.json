@@ -5,36 +5,36 @@
    "id": "elm_a",
    "species": "elm",
    "variant": "a",
-   "height_m": 13.23,
-   "spread_m": 12.9,
+   "height_m": 15.36,
+   "spread_m": 14.63,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/elm_a/elm_a_lod0.glb.png",
-     "triangles": 4966,
+     "triangles": 7630,
      "triangles_by_part": {
-      "trunk": 4004,
-      "cards": 512,
-      "snow": 450
+      "trunk": 6080,
+      "cards": 800,
+      "snow": 750
      }
     },
     {
      "lod": 1,
      "glb_png": "trees/elm_a/elm_a_lod1.glb.png",
-     "triangles": 3112,
+     "triangles": 4780,
      "triangles_by_part": {
-      "trunk": 2534,
-      "cards": 128,
-      "snow": 450
+      "trunk": 3830,
+      "cards": 200,
+      "snow": 750
      }
     },
     {
      "lod": 2,
      "glb_png": "trees/elm_a/elm_a_lod2.glb.png",
-     "triangles": 478,
+     "triangles": 700,
      "triangles_by_part": {
-      "trunk": 414,
-      "cards": 64
+      "trunk": 600,
+      "cards": 100
      }
     }
    ],
@@ -66,36 +66,36 @@
    "id": "elm_b",
    "species": "elm",
    "variant": "b",
-   "height_m": 14.03,
-   "spread_m": 13.63,
+   "height_m": 14.72,
+   "spread_m": 16.01,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/elm_b/elm_b_lod0.glb.png",
-     "triangles": 4966,
+     "triangles": 7636,
      "triangles_by_part": {
-      "trunk": 4004,
-      "cards": 512,
-      "snow": 450
+      "trunk": 6080,
+      "cards": 800,
+      "snow": 756
      }
     },
     {
      "lod": 1,
      "glb_png": "trees/elm_b/elm_b_lod1.glb.png",
-     "triangles": 3112,
+     "triangles": 4786,
      "triangles_by_part": {
-      "trunk": 2534,
-      "cards": 128,
-      "snow": 450
+      "trunk": 3830,
+      "cards": 200,
+      "snow": 756
      }
     },
     {
      "lod": 2,
      "glb_png": "trees/elm_b/elm_b_lod2.glb.png",
-     "triangles": 478,
+     "triangles": 700,
      "triangles_by_part": {
-      "trunk": 414,
-      "cards": 64
+      "trunk": 600,
+      "cards": 100
      }
     }
    ],
@@ -127,8 +127,8 @@
    "id": "poplar_a",
    "species": "poplar",
    "variant": "a",
-   "height_m": 16.56,
-   "spread_m": 6.65,
+   "height_m": 16.91,
+   "spread_m": 7.27,
    "lods": [
     {
      "lod": 0,
@@ -188,8 +188,8 @@
    "id": "poplar_b",
    "species": "poplar",
    "variant": "b",
-   "height_m": 16.61,
-   "spread_m": 6.63,
+   "height_m": 16.99,
+   "spread_m": 7.25,
    "lods": [
     {
      "lod": 0,
@@ -249,8 +249,8 @@
    "id": "birch_a",
    "species": "birch",
    "variant": "a",
-   "height_m": 12.72,
-   "spread_m": 7.17,
+   "height_m": 13.06,
+   "spread_m": 7.82,
    "lods": [
     {
      "lod": 0,
@@ -310,8 +310,8 @@
    "id": "birch_b",
    "species": "birch",
    "variant": "b",
-   "height_m": 12.49,
-   "spread_m": 6.97,
+   "height_m": 12.88,
+   "spread_m": 7.63,
    "lods": [
     {
      "lod": 0,
@@ -372,37 +372,37 @@
    "species": "spruce",
    "variant": "a",
    "height_m": 13.1,
-   "spread_m": 6.99,
+   "spread_m": 7.23,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod0.glb.png",
-     "triangles": 2556,
+     "triangles": 3436,
      "triangles_by_part": {
       "trunk": 260,
-      "cards": 1012,
-      "cards_side": 312,
-      "snow": 972
+      "cards": 1566,
+      "cards_side": 392,
+      "snow": 1218
      }
     },
     {
      "lod": 1,
      "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod1.glb.png",
-     "triangles": 998,
+     "triangles": 1300,
      "triangles_by_part": {
       "trunk": 84,
-      "cards": 384,
-      "cards_side": 170,
-      "snow": 360
+      "cards": 508,
+      "cards_side": 228,
+      "snow": 480
      }
     },
     {
      "lod": 2,
      "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod2.glb.png",
-     "triangles": 124,
+     "triangles": 140,
      "triangles_by_part": {
       "trunk": 32,
-      "cards": 92
+      "cards": 108
      }
     }
    ],
@@ -439,37 +439,37 @@
    "species": "spruce",
    "variant": "b",
    "height_m": 13.1,
-   "spread_m": 7.04,
+   "spread_m": 7.3,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod0.glb.png",
-     "triangles": 2556,
+     "triangles": 3446,
      "triangles_by_part": {
       "trunk": 260,
-      "cards": 1012,
-      "cards_side": 312,
-      "snow": 972
+      "cards": 1576,
+      "cards_side": 392,
+      "snow": 1218
      }
     },
     {
      "lod": 1,
      "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod1.glb.png",
-     "triangles": 1008,
+     "triangles": 1300,
      "triangles_by_part": {
       "trunk": 84,
-      "cards": 384,
-      "cards_side": 180,
-      "snow": 360
+      "cards": 508,
+      "cards_side": 228,
+      "snow": 480
      }
     },
     {
      "lod": 2,
      "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod2.glb.png",
-     "triangles": 124,
+     "triangles": 132,
      "triangles_by_part": {
       "trunk": 32,
-      "cards": 92
+      "cards": 100
      }
     }
    ],
@@ -506,37 +506,37 @@
    "species": "spruce",
    "variant": "a",
    "height_m": 6.1,
-   "spread_m": 4.33,
+   "spread_m": 4.51,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/spruce_young_a/spruce_young_a_lod0.glb.png",
-     "triangles": 1512,
+     "triangles": 2066,
      "triangles_by_part": {
       "trunk": 260,
-      "cards": 544,
-      "cards_side": 168,
-      "snow": 540
+      "cards": 868,
+      "cards_side": 224,
+      "snow": 714
      }
     },
     {
      "lod": 1,
      "glb_png": "trees/spruce_young_a/spruce_young_a_lod1.glb.png",
-     "triangles": 608,
+     "triangles": 796,
      "triangles_by_part": {
       "trunk": 84,
-      "cards": 224,
-      "cards_side": 100,
-      "snow": 200
+      "cards": 292,
+      "cards_side": 132,
+      "snow": 288
      }
     },
     {
      "lod": 2,
      "glb_png": "trees/spruce_young_a/spruce_young_a_lod2.glb.png",
-     "triangles": 84,
+     "triangles": 92,
      "triangles_by_part": {
       "trunk": 32,
-      "cards": 52
+      "cards": 60
      }
     }
    ],
@@ -573,37 +573,37 @@
    "species": "spruce",
    "variant": "b",
    "height_m": 6.1,
-   "spread_m": 4.38,
+   "spread_m": 4.55,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/spruce_young_b/spruce_young_b_lod0.glb.png",
-     "triangles": 1560,
+     "triangles": 2066,
      "triangles_by_part": {
       "trunk": 260,
-      "cards": 580,
-      "cards_side": 180,
-      "snow": 540
+      "cards": 868,
+      "cards_side": 224,
+      "snow": 714
      }
     },
     {
      "lod": 1,
      "glb_png": "trees/spruce_young_b/spruce_young_b_lod1.glb.png",
-     "triangles": 608,
+     "triangles": 772,
      "triangles_by_part": {
       "trunk": 84,
-      "cards": 224,
-      "cards_side": 100,
-      "snow": 200
+      "cards": 292,
+      "cards_side": 132,
+      "snow": 264
      }
     },
     {
      "lod": 2,
      "glb_png": "trees/spruce_young_b/spruce_young_b_lod2.glb.png",
-     "triangles": 84,
+     "triangles": 92,
      "triangles_by_part": {
       "trunk": 32,
-      "cards": 52
+      "cards": 60
      }
     }
    ],

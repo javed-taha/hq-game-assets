@@ -530,46 +530,46 @@
    "id": "elm_a",
    "species": "elm",
    "variant": "a",
-   "height_m": 13.23,
-   "spread_m": 12.9,
+   "height_m": 15.36,
+   "spread_m": 14.63,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/elm_a/elm_a_lod0.glb.png",
-     "triangles": 4966,
+     "triangles": 7630,
      "triangles_by_part": {
-      "trunk": 4004,
-      "cards": 512,
-      "snow": 450
+      "trunk": 6080,
+      "cards": 800,
+      "snow": 750
      },
-     "png_bytes": 102267,
-     "sha256": "3b041d527c8a5a3a97302454ceb2f90b1404f4d52cf2a81833090ef3a6356f57",
-     "bytes": 187948
+     "png_bytes": 158201,
+     "sha256": "7c9e92634a744c272c816d60904c8931db407277a79f4abe08215ad74f00cb02",
+     "bytes": 290244
     },
     {
      "lod": 1,
      "glb_png": "trees/elm_a/elm_a_lod1.glb.png",
-     "triangles": 3112,
+     "triangles": 4780,
      "triangles_by_part": {
-      "trunk": 2534,
-      "cards": 128,
-      "snow": 450
+      "trunk": 3830,
+      "cards": 200,
+      "snow": 750
      },
-     "png_bytes": 65588,
-     "sha256": "507e2ddcf27dad8c06b659c859a2d49990cad6a3e991b488727f4eb4c4f03af7",
-     "bytes": 123240
+     "png_bytes": 101023,
+     "sha256": "03a19f13d6d93f30a6b278df953c2c6d3946363cd6a9bec868511abd762dea5f",
+     "bytes": 190316
     },
     {
      "lod": 2,
      "glb_png": "trees/elm_a/elm_a_lod2.glb.png",
-     "triangles": 478,
+     "triangles": 700,
      "triangles_by_part": {
-      "trunk": 414,
-      "cards": 64
+      "trunk": 600,
+      "cards": 100
      },
-     "png_bytes": 12514,
-     "sha256": "8ddefcc6fefdbca2882502be9cea53045288c398175ff8f9f203e7e1fb81e71c",
-     "bytes": 20876
+     "png_bytes": 17855,
+     "sha256": "abc69fa8a8084393990231c2e826c9b4f3dc2fcc686db4911c89eb7ad035bd20",
+     "bytes": 29756
     }
    ],
    "collider": {
@@ -600,46 +600,46 @@
    "id": "elm_b",
    "species": "elm",
    "variant": "b",
-   "height_m": 14.03,
-   "spread_m": 13.63,
+   "height_m": 14.72,
+   "spread_m": 16.01,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/elm_b/elm_b_lod0.glb.png",
-     "triangles": 4966,
+     "triangles": 7636,
      "triangles_by_part": {
-      "trunk": 4004,
-      "cards": 512,
-      "snow": 450
+      "trunk": 6080,
+      "cards": 800,
+      "snow": 756
      },
-     "png_bytes": 102157,
-     "sha256": "ab239a2953efd3fabe0c161f3020dd163187da234460e02fbbe6735ecd8ee5dc",
-     "bytes": 187944
+     "png_bytes": 158025,
+     "sha256": "7c132f9ade3b16474b92b9326370362173218b4133f5d4556ed7cc75e7b51b84",
+     "bytes": 290660
     },
     {
      "lod": 1,
      "glb_png": "trees/elm_b/elm_b_lod1.glb.png",
-     "triangles": 3112,
+     "triangles": 4786,
      "triangles_by_part": {
-      "trunk": 2534,
-      "cards": 128,
-      "snow": 450
+      "trunk": 3830,
+      "cards": 200,
+      "snow": 756
      },
-     "png_bytes": 65646,
-     "sha256": "6203ee9dab8f8d94d465246583ca4ea1fbc6722e83d94d55e0c7f28e466e5c82",
-     "bytes": 123240
+     "png_bytes": 101049,
+     "sha256": "08beb1b8aede3426b1544d125db6312d06271d5a85e791b8f82a8e5062f14069",
+     "bytes": 190736
     },
     {
      "lod": 2,
      "glb_png": "trees/elm_b/elm_b_lod2.glb.png",
-     "triangles": 478,
+     "triangles": 700,
      "triangles_by_part": {
-      "trunk": 414,
-      "cards": 64
+      "trunk": 600,
+      "cards": 100
      },
-     "png_bytes": 12493,
-     "sha256": "49998e36784d6fb7a9357006a5980564f04d22897b77ea7f98493402e9fd2f7b",
-     "bytes": 20868
+     "png_bytes": 17838,
+     "sha256": "3764f5f8eda848e00505f8795df08c0778c2760f3baa103b8c377944d46fb49a",
+     "bytes": 29752
     }
    ],
    "collider": {
@@ -670,8 +670,8 @@
    "id": "poplar_a",
    "species": "poplar",
    "variant": "a",
-   "height_m": 16.56,
-   "spread_m": 6.65,
+   "height_m": 16.91,
+   "spread_m": 7.27,
    "lods": [
     {
      "lod": 0,
@@ -682,8 +682,8 @@
       "cards": 620,
       "snow": 216
      },
-     "png_bytes": 96716,
-     "sha256": "87a580ba0d1a2206ad05bae2b852e61015d52392333b8fc6fac310660836e444",
+     "png_bytes": 96714,
+     "sha256": "d26dc8a3c2825a252dc03befe8575c34a9b246b940f13fd82e907ff1a110b18e",
      "bytes": 181052
     },
     {
@@ -695,8 +695,8 @@
       "cards": 156,
       "snow": 216
      },
-     "png_bytes": 63541,
-     "sha256": "cd1aeab96cd8642f8b9074a118a3a70b5dd1c4ccf58789d2aed836ad74c3bab4",
+     "png_bytes": 63561,
+     "sha256": "0377914fdf59b3951ce5a7c05a204bf7bad5427ed7ade786a9105a71259ed616",
      "bytes": 116212
     },
     {
@@ -707,9 +707,9 @@
       "trunk": 1204,
       "cards": 78
      },
-     "png_bytes": 32110,
-     "sha256": "0b020b09b7f087f631f2ccfdb8917adedfe963b1e5860792208da8533626b0f3",
-     "bytes": 52336
+     "png_bytes": 32133,
+     "sha256": "3cb78ec688a0ebffe4a22e8cf39d2693681ce1e1c0def5a7f112f653c6f774f7",
+     "bytes": 52332
     }
    ],
    "collider": {
@@ -740,8 +740,8 @@
    "id": "poplar_b",
    "species": "poplar",
    "variant": "b",
-   "height_m": 16.61,
-   "spread_m": 6.63,
+   "height_m": 16.99,
+   "spread_m": 7.25,
    "lods": [
     {
      "lod": 0,
@@ -752,9 +752,9 @@
       "cards": 620,
       "snow": 210
      },
-     "png_bytes": 96114,
-     "sha256": "029c613d86c5d6d50fd40d0bdaeeed0f85b1f0b935142894ffa3089d35d662db",
-     "bytes": 180636
+     "png_bytes": 96156,
+     "sha256": "23d79d80b88431292a1a5a1f07d53f27c705411afe207ac9cc8c5cd970f6cef7",
+     "bytes": 180632
     },
     {
      "lod": 1,
@@ -765,9 +765,9 @@
       "cards": 156,
       "snow": 210
      },
-     "png_bytes": 63255,
-     "sha256": "5d2075211980d16fd38f6be395a69c52cf46a200c5b3ba6cc7a3ecd132865cfa",
-     "bytes": 115792
+     "png_bytes": 63270,
+     "sha256": "21beee705a6780087cec9dbb9d114cf10d76263da5e510346fbf1b1f4be0c6bd",
+     "bytes": 115788
     },
     {
      "lod": 2,
@@ -777,8 +777,8 @@
       "trunk": 1204,
       "cards": 78
      },
-     "png_bytes": 32052,
-     "sha256": "9504cd654a0c7a5be663c5121bfba25b0914751822afdc49396b82c63769e5f1",
+     "png_bytes": 32053,
+     "sha256": "ece76836ef150106ac634aebacf849d5add9eede20a4527b8f7d075846d594b8",
      "bytes": 52332
     }
    ],
@@ -810,8 +810,8 @@
    "id": "birch_a",
    "species": "birch",
    "variant": "a",
-   "height_m": 12.72,
-   "spread_m": 7.17,
+   "height_m": 13.06,
+   "spread_m": 7.82,
    "lods": [
     {
      "lod": 0,
@@ -822,8 +822,8 @@
       "cards": 580,
       "snow": 78
      },
-     "png_bytes": 98794,
-     "sha256": "b019f26e9e7173ea40b9e8a3c407b196489e5d0ea1dd58029a83e22cf4609b4a",
+     "png_bytes": 98782,
+     "sha256": "278d3420274c228f65c17b1ea14b483731559f53f1ddb550776f56a17f0c6b45",
      "bytes": 180036
     },
     {
@@ -835,9 +835,9 @@
       "cards": 146,
       "snow": 78
      },
-     "png_bytes": 64505,
-     "sha256": "a30f9e5313dcbf84ce85fa0bb1300d7a72168ec77d7205983827aadd3e481c37",
-     "bytes": 113512
+     "png_bytes": 64519,
+     "sha256": "be7e43667b59fbbfde1ac9918176a23b278c385642bc1accd1d28e1b2a919a63",
+     "bytes": 113508
     },
     {
      "lod": 2,
@@ -847,8 +847,8 @@
       "trunk": 1212,
       "cards": 74
      },
-     "png_bytes": 31294,
-     "sha256": "6e769d541f3d44f6d379103e1cbd2a40cbe1a1e2b3608014cfc8db94bd0aa45d",
+     "png_bytes": 31289,
+     "sha256": "8da2a594c50cbd5fc8671ff2fc1174aa3ed37682e7e42c3c1c966c19108e3662",
      "bytes": 51012
     }
    ],
@@ -880,8 +880,8 @@
    "id": "birch_b",
    "species": "birch",
    "variant": "b",
-   "height_m": 12.49,
-   "spread_m": 6.97,
+   "height_m": 12.88,
+   "spread_m": 7.63,
    "lods": [
     {
      "lod": 0,
@@ -892,9 +892,9 @@
       "cards": 580,
       "snow": 84
      },
-     "png_bytes": 98869,
-     "sha256": "779bf1b2ea55aa677576f860002acaa552852c4e44d154b49e9b8577297d8a0e",
-     "bytes": 180460
+     "png_bytes": 98888,
+     "sha256": "e2a6fc2a5bb6a52e6fda4bb8dd68085bf1b43abd941fb4241200fef2a836fe58",
+     "bytes": 180456
     },
     {
      "lod": 1,
@@ -905,8 +905,8 @@
       "cards": 146,
       "snow": 84
      },
-     "png_bytes": 64682,
-     "sha256": "4b660580ebb5e603b55073b48088283e9d3cb987f323592b4bdb6d78f20027a5",
+     "png_bytes": 64676,
+     "sha256": "9cc0c457df20ca828a27ee16cb9cea36dc9822b5ab35dc60c3d5ec5ace9d2aa9",
      "bytes": 113964
     },
     {
@@ -917,9 +917,9 @@
       "trunk": 1212,
       "cards": 74
      },
-     "png_bytes": 31323,
-     "sha256": "2350001378765f590ff8a95828337492c7c78522abab4ada6b0a2a45cf010861",
-     "bytes": 51016
+     "png_bytes": 31335,
+     "sha256": "a0f2f792dc9425ac98684a75006b17174f90b8f7da1afe3abf71fcdf8ee8ce96",
+     "bytes": 51012
     }
    ],
    "collider": {
@@ -951,47 +951,47 @@
    "species": "spruce",
    "variant": "a",
    "height_m": 13.1,
-   "spread_m": 6.99,
+   "spread_m": 7.23,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod0.glb.png",
-     "triangles": 2556,
+     "triangles": 3436,
      "triangles_by_part": {
       "trunk": 260,
-      "cards": 1012,
-      "cards_side": 312,
-      "snow": 972
+      "cards": 1566,
+      "cards_side": 392,
+      "snow": 1218
      },
-     "png_bytes": 59654,
-     "sha256": "35205918919b7b8254640e743f02e5c1228525418f62df5caaaf991415c79a05",
-     "bytes": 171864
+     "png_bytes": 82866,
+     "sha256": "427feb105864c2e04e2e5e7e91a074316a659de97c4604c870b008a7e05ed5bb",
+     "bytes": 233472
     },
     {
      "lod": 1,
      "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod1.glb.png",
-     "triangles": 998,
+     "triangles": 1300,
      "triangles_by_part": {
       "trunk": 84,
-      "cards": 384,
-      "cards_side": 170,
-      "snow": 360
+      "cards": 508,
+      "cards_side": 228,
+      "snow": 480
      },
-     "png_bytes": 25565,
-     "sha256": "69e3c52dd4c17ecfd582d7caec23f5d5f822ecf59306fb335825ccdb992cd393",
-     "bytes": 70900
+     "png_bytes": 32720,
+     "sha256": "c79b84c185abfdb2eeca3d585784f07faa1ffddac4b8b1dfc96c1bc9d9fd2ea4",
+     "bytes": 92052
     },
     {
      "lod": 2,
      "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod2.glb.png",
-     "triangles": 124,
+     "triangles": 140,
      "triangles_by_part": {
       "trunk": 32,
-      "cards": 92
+      "cards": 108
      },
-     "png_bytes": 4568,
-     "sha256": "1d8dfd4d11ae73572d76dbdc5248b75514426c7187be3c0423390398135e1863",
-     "bytes": 9828
+     "png_bytes": 5046,
+     "sha256": "1ddf176cf9ddb13cc3b34b041b99678ed8fd217063ef8a97e8075d09114143fe",
+     "bytes": 10944
     }
    ],
    "collider": {
@@ -1027,47 +1027,47 @@
    "species": "spruce",
    "variant": "b",
    "height_m": 13.1,
-   "spread_m": 7.04,
+   "spread_m": 7.3,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod0.glb.png",
-     "triangles": 2556,
+     "triangles": 3446,
      "triangles_by_part": {
       "trunk": 260,
-      "cards": 1012,
-      "cards_side": 312,
-      "snow": 972
+      "cards": 1576,
+      "cards_side": 392,
+      "snow": 1218
      },
-     "png_bytes": 59640,
-     "sha256": "4f3376d522e27b57c04c134f06fc22fabf707d3b1058ef3cd1d0a0be368672d2",
-     "bytes": 171864
+     "png_bytes": 82940,
+     "sha256": "2ade2955de3c4e8735ce5de07134646a91839cd34301e6fbc77d26fca89f92b6",
+     "bytes": 234160
     },
     {
      "lod": 1,
      "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod1.glb.png",
-     "triangles": 1008,
+     "triangles": 1300,
      "triangles_by_part": {
       "trunk": 84,
-      "cards": 384,
-      "cards_side": 180,
-      "snow": 360
+      "cards": 508,
+      "cards_side": 228,
+      "snow": 480
      },
-     "png_bytes": 25723,
-     "sha256": "918b17492386f457db2e8af8d9e6ad41f7927bc061416870b27b4c7479d64a4a",
-     "bytes": 71604
+     "png_bytes": 32749,
+     "sha256": "f5c71e1ccee30f38fbe2bbfd6e6f42231b275054a2469c5ca4475aff75ad42a8",
+     "bytes": 92052
     },
     {
      "lod": 2,
      "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod2.glb.png",
-     "triangles": 124,
+     "triangles": 132,
      "triangles_by_part": {
       "trunk": 32,
-      "cards": 92
+      "cards": 100
      },
-     "png_bytes": 4566,
-     "sha256": "c32bbdc2a88c30a6a8f6474b1066f925d8ba8ad7b5c53a7b81c6584535013f87",
-     "bytes": 9824
+     "png_bytes": 4769,
+     "sha256": "354acdce2761e91a7984c05cdb293e3ba298518001a6d82ab0ae688f34bbc79b",
+     "bytes": 10384
     }
    ],
    "collider": {
@@ -1103,47 +1103,47 @@
    "species": "spruce",
    "variant": "a",
    "height_m": 6.1,
-   "spread_m": 4.33,
+   "spread_m": 4.51,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/spruce_young_a/spruce_young_a_lod0.glb.png",
-     "triangles": 1512,
+     "triangles": 2066,
      "triangles_by_part": {
       "trunk": 260,
-      "cards": 544,
-      "cards_side": 168,
-      "snow": 540
+      "cards": 868,
+      "cards_side": 224,
+      "snow": 714
      },
-     "png_bytes": 35681,
-     "sha256": "a8b1089fdb20981fb22f88127519765458bafedceb0ae0b030a960da241b5f36",
-     "bytes": 98772
+     "png_bytes": 49215,
+     "sha256": "2970a11f5dd1549d642f1d53275be7e9d28c36f925fa8216bff5f862f0897e4e",
+     "bytes": 137552
     },
     {
      "lod": 1,
      "glb_png": "trees/spruce_young_a/spruce_young_a_lod1.glb.png",
-     "triangles": 608,
+     "triangles": 796,
      "triangles_by_part": {
       "trunk": 84,
-      "cards": 224,
-      "cards_side": 100,
-      "snow": 200
+      "cards": 292,
+      "cards_side": 132,
+      "snow": 288
      },
-     "png_bytes": 13250,
-     "sha256": "4828bf097623adf3077c059209caa825413ac28abb9ae14a1c51334b056d97c5",
-     "bytes": 43596
+     "png_bytes": 16491,
+     "sha256": "69d00138168bd7d77faecc948074a884ee6d6f5e6b90a6af98730ddf7be03541",
+     "bytes": 56756
     },
     {
      "lod": 2,
      "glb_png": "trees/spruce_young_a/spruce_young_a_lod2.glb.png",
-     "triangles": 84,
+     "triangles": 92,
      "triangles_by_part": {
       "trunk": 32,
-      "cards": 52
+      "cards": 60
      },
-     "png_bytes": 3325,
-     "sha256": "43d298089d7ae805dabd686ed6617276d3e39103a044f9d8f70730fab989d8b1",
-     "bytes": 7024
+     "png_bytes": 3568,
+     "sha256": "dbcba589ae11186340776cad873f1f1c8856b322ad4e9b7da8c4d7b51e198389",
+     "bytes": 7580
     }
    ],
    "collider": {
@@ -1179,47 +1179,47 @@
    "species": "spruce",
    "variant": "b",
    "height_m": 6.1,
-   "spread_m": 4.38,
+   "spread_m": 4.55,
    "lods": [
     {
      "lod": 0,
      "glb_png": "trees/spruce_young_b/spruce_young_b_lod0.glb.png",
-     "triangles": 1560,
+     "triangles": 2066,
      "triangles_by_part": {
       "trunk": 260,
-      "cards": 580,
-      "cards_side": 180,
-      "snow": 540
+      "cards": 868,
+      "cards_side": 224,
+      "snow": 714
      },
-     "png_bytes": 36563,
-     "sha256": "a50e3ee050cf2f1e6b257fd3c4d465988240ce633ea98f3995bfc5d8fc476b6f",
-     "bytes": 102132
+     "png_bytes": 49154,
+     "sha256": "565ec05cec6aa0c8de7c0a9cdc673257c027c8c8643765ee953e57bccce3f24f",
+     "bytes": 137556
     },
     {
      "lod": 1,
      "glb_png": "trees/spruce_young_b/spruce_young_b_lod1.glb.png",
-     "triangles": 608,
+     "triangles": 772,
      "triangles_by_part": {
       "trunk": 84,
-      "cards": 224,
-      "cards_side": 100,
-      "snow": 200
+      "cards": 292,
+      "cards_side": 132,
+      "snow": 264
      },
-     "png_bytes": 13226,
-     "sha256": "6048a9a5adb71ea0cb0908728375e1eafd822ffffce03871686bb4caf6cec6ef",
-     "bytes": 43596
+     "png_bytes": 16280,
+     "sha256": "81bda1076d25e82671eeab8250879031a83d341d02a6b024724417c3b4cd5fee",
+     "bytes": 55076
     },
     {
      "lod": 2,
      "glb_png": "trees/spruce_young_b/spruce_young_b_lod2.glb.png",
-     "triangles": 84,
+     "triangles": 92,
      "triangles_by_part": {
       "trunk": 32,
-      "cards": 52
+      "cards": 60
      },
-     "png_bytes": 3329,
-     "sha256": "a8d58218615c8fdc98dfd9e8a6a5c8ae84d9ed2f0b868e7026b9dcb7da728c4a",
-     "bytes": 7024
+     "png_bytes": 3566,
+     "sha256": "1712b1de48cd582c2a18fbc829b456eb7070e15ae856ff6cfd5a1f2bc4534f3c",
+     "bytes": 7584
     }
    ],
    "collider": {
