@@ -15,7 +15,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const q = new URLSearchParams(location.search), base = '../';
-const man = await (await fetch(base + 'manifest.json')).json();
+const man = await (await fetch(base + 'manifest.json', { cache: 'no-cache' })).json();   // always the current list
 const car = man.vehicles.find(v => v.id === (q.get('v') || man.vehicles[0].id));
 const level = Number(q.get('lod') || 0), lod = car.lods.find(l => l.level === level);
 const preset = car.paint_presets.find(p => p.id === (q.get('paint') || 'carmine')) || car.paint_presets[0];
@@ -35,7 +35,7 @@ const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 64), new THREE.MeshSta
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
 async function fromPng(path, sha) {   // the same route a game must use: a PNG picture that holds the file's bytes
-  const img = new Image(); img.crossOrigin = 'anonymous'; img.src = base + path; await img.decode();
+  const img = new Image(); img.crossOrigin = 'anonymous'; img.src = base + path + (sha ? '?v=' + sha.slice(0, 12) : ''); await img.decode();   // a new version gets a new address, so an old cached copy is never used
   const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
   const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
   const px = g.getImageData(0, 0, c.width, c.height).data, raw = new Uint8Array(px.length / 4 * 3);
@@ -47,7 +47,7 @@ async function fromPng(path, sha) {   // the same route a game must use: a PNG p
   return buf;
 }
 const texLoader = new THREE.TextureLoader();
-const tex = (path, { srgb = false, strip = false, channel = 0 } = {}) => { const t = texLoader.load(base + path); t.flipY = false; t.channel = channel;
+const tex = (path, { srgb = false, strip = false, channel = 0 } = {}) => { const t = texLoader.load(base + path + '?v=' + lod.sha256.slice(0, 12)); t.flipY = false; t.channel = channel;
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   if (strip) { t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; } else t.anisotropy = 8;
   return t; };
