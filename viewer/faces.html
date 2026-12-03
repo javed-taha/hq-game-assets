@@ -51,8 +51,9 @@ for (let i = 0; i < list.length; i++) {
     t.flipY = false; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
   gltf.scene.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; const part = o.material.name.split('_').pop();
     const m = new THREE.MeshStandardMaterial({ roughness: 0.72, metalness: 0 }); m.map = tex(part + '_color', true);
+    if (!m.map) { m.color.copy(o.material.color); m.roughness = 0.9; }                      // a part with no picture of its own (winter clothing) keeps the model's own colour
     if (alpha.includes(part)) { m.side = THREE.DoubleSide; m.transparent = true; m.alphaTest = 0.25; m.roughness = 0.9; m.envMapIntensity = 0.4; }
-    if (part !== 'opacity') { m.normalMap = tex(part + '_normal', false); const r = tex(part + '_rough', false); if (r) { m.roughnessMap = r; m.roughness = 1; } }
+    if (part !== 'opacity' && m.map) { m.normalMap = tex(part + '_normal', false); const r = tex(part + '_rough', false); if (r) { m.roughnessMap = r; m.roughness = 1; } }
     o.material = m; });
   scene.add(gltf.scene); gltf.scene.updateMatrixWorld(true); await Promise.all(waits);
   const head = gltf.scene.getObjectByName('Bip01_Head') || gltf.scene.getObjectByName('Bip01 Head'); const hp = new THREE.Vector3();
