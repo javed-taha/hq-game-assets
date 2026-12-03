@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "branch": "world",
  "units": "metres",
  "notes": "World art for the game: surfaces for winter ground and for building fronts and roofs; a winter sky with its light measured; winter trees grown by script. This is a separate branch of the same repository as the characters, clips, engine and vehicles (branch main). Pin it by its own commit. Pictures load as ordinary pictures; anything else is wrapped in a PNG the same way as on main. For a wrapped model, sha256 and bytes describe the model inside the PNG, and png_bytes the PNG itself.",
@@ -187,6 +187,154 @@
      "path": "surfaces/gritted_rough.webp",
      "bytes": 16996,
      "sha256": "f08a43c4af66dd2f0bd50e2694063800ce79ef05aeb2d0c90ddf75b3afa09305"
+    }
+   }
+  },
+  {
+   "id": "asphalt",
+   "tile_m": [
+    2.1,
+    2.1
+   ],
+   "use": "roads, lanes and car parks where the surface is clear: fine, even, dark asphalt",
+   "mean_linear": [
+    0.607,
+    0.607,
+    0.608
+   ],
+   "base_srgb": "#454647",
+   "color": "surfaces/asphalt_color.webp",
+   "normal": "surfaces/asphalt_normal.webp",
+   "rough": "surfaces/asphalt_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "clean_asphalt",
+   "licence": "CC0",
+   "files": {
+    "color": {
+     "path": "surfaces/asphalt_color.webp",
+     "bytes": 367308,
+     "sha256": "2ff0ea08dd791d7db70fd5924302b0350e9bebd234fd84c25ab5e329c1f49c4b"
+    },
+    "normal": {
+     "path": "surfaces/asphalt_normal.webp",
+     "bytes": 74988,
+     "sha256": "ee353a6e0dbaacd195851ed0cfe5d7ea32b5645d051155821e74968bc716a629"
+    },
+    "rough": {
+     "path": "surfaces/asphalt_rough.webp",
+     "bytes": 6608,
+     "sha256": "09465a7b9f23f2251dee8c8ba40f46a1a2d026b79edfe6d4a87b044174370267"
+    }
+   }
+  },
+  {
+   "id": "asphalt_winter",
+   "tile_m": [
+    4.04,
+    4.04
+   ],
+   "use": "cleared winter roads and car parks: pale, dry, salt-bleached asphalt with fine cracks",
+   "mean_linear": [
+    0.477,
+    0.477,
+    0.479
+   ],
+   "base_srgb": "#87827f",
+   "color": "surfaces/asphalt_winter_color.webp",
+   "normal": "surfaces/asphalt_winter_normal.webp",
+   "rough": "surfaces/asphalt_winter_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "asphalt_04",
+   "licence": "CC0",
+   "files": {
+    "color": {
+     "path": "surfaces/asphalt_winter_color.webp",
+     "bytes": 364454,
+     "sha256": "a3c2475a33bc1302aea5c602b164c5a012db7909c58b5eed13fd7e7b50372daf"
+    },
+    "normal": {
+     "path": "surfaces/asphalt_winter_normal.webp",
+     "bytes": 187834,
+     "sha256": "b04ac0508bddd613539b8e2cef42f13d81f25371320ebceef45702ca427fbc1c"
+    },
+    "rough": {
+     "path": "surfaces/asphalt_winter_rough.webp",
+     "bytes": 1866,
+     "sha256": "db54b02cd84f82330a3728a936cb4ff5fe1887b758a06a0450402efd7b025774"
+    }
+   }
+  },
+  {
+   "id": "sidewalk",
+   "tile_m": [
+    1.8,
+    1.8
+   ],
+   "use": "sidewalks and footpaths: concrete slabs with fine joints",
+   "mean_linear": [
+    0.533,
+    0.533,
+    0.533
+   ],
+   "base_srgb": "#877c70",
+   "color": "surfaces/sidewalk_color.webp",
+   "normal": "surfaces/sidewalk_normal.webp",
+   "rough": "surfaces/sidewalk_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "concrete_pavement_02",
+   "licence": "CC0",
+   "files": {
+    "color": {
+     "path": "surfaces/sidewalk_color.webp",
+     "bytes": 404770,
+     "sha256": "9d6fd61c474388bc1f30ea867d120fed76ff2d1a8ea66fa14555b8c65cb4c5fb"
+    },
+    "normal": {
+     "path": "surfaces/sidewalk_normal.webp",
+     "bytes": 340720,
+     "sha256": "deeb3ec752365955170c1140b244fb5a5bcfd40fe32f23c76ba0701c86be18c1"
+    },
+    "rough": {
+     "path": "surfaces/sidewalk_rough.webp",
+     "bytes": 6522,
+     "sha256": "fefffb81e3fcb9aa51bd42a4ddc2fba401dc43d788954e9b929e165838832338"
+    }
+   }
+  },
+  {
+   "id": "plaza_slabs",
+   "tile_m": [
+    1.825,
+    1.825
+   ],
+   "use": "plazas and building entrances: large concrete slabs with dark joints",
+   "mean_linear": [
+    0.773,
+    0.775,
+    0.774
+   ],
+   "base_srgb": "#68635d",
+   "color": "surfaces/plaza_slabs_color.webp",
+   "normal": "surfaces/plaza_slabs_normal.webp",
+   "rough": "surfaces/plaza_slabs_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "concrete_tiles_02",
+   "licence": "CC0",
+   "files": {
+    "color": {
+     "path": "surfaces/plaza_slabs_color.webp",
+     "bytes": 231940,
+     "sha256": "740835212d4596c5ccff64eb1803bf689fa834c64860f7963c4c802aeecb9600"
+    },
+    "normal": {
+     "path": "surfaces/plaza_slabs_normal.webp",
+     "bytes": 36490,
+     "sha256": "336ef4dce4845ed81a764ba0d74a4d256a4422439b33de4c1bf505efa633cf17"
+    },
+    "rough": {
+     "path": "surfaces/plaza_slabs_rough.webp",
+     "bytes": 728,
+     "sha256": "2ffa4f29b7153d73e34c04fcdf4cd0380014fa555718381509348bda9d792b12"
     }
    }
   },

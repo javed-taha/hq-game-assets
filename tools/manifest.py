@@ -10,7 +10,7 @@ def stamp(path):
     return {"path": path, "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}
 
 manifest = {
-    "version": 3,
+    "version": 4,
     "branch": "world",
     "units": "metres",
     "notes": ("World art for the game: surfaces for winter ground and for building fronts and roofs; a winter sky with its light measured; winter trees grown by script. "

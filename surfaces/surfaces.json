@@ -102,6 +102,86 @@
    "licence": "CC0"
   },
   {
+   "id": "asphalt",
+   "tile_m": [
+    2.1,
+    2.1
+   ],
+   "use": "roads, lanes and car parks where the surface is clear: fine, even, dark asphalt",
+   "mean_linear": [
+    0.607,
+    0.607,
+    0.608
+   ],
+   "base_srgb": "#454647",
+   "color": "surfaces/asphalt_color.webp",
+   "normal": "surfaces/asphalt_normal.webp",
+   "rough": "surfaces/asphalt_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "clean_asphalt",
+   "licence": "CC0"
+  },
+  {
+   "id": "asphalt_winter",
+   "tile_m": [
+    4.04,
+    4.04
+   ],
+   "use": "cleared winter roads and car parks: pale, dry, salt-bleached asphalt with fine cracks",
+   "mean_linear": [
+    0.477,
+    0.477,
+    0.479
+   ],
+   "base_srgb": "#87827f",
+   "color": "surfaces/asphalt_winter_color.webp",
+   "normal": "surfaces/asphalt_winter_normal.webp",
+   "rough": "surfaces/asphalt_winter_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "asphalt_04",
+   "licence": "CC0"
+  },
+  {
+   "id": "sidewalk",
+   "tile_m": [
+    1.8,
+    1.8
+   ],
+   "use": "sidewalks and footpaths: concrete slabs with fine joints",
+   "mean_linear": [
+    0.533,
+    0.533,
+    0.533
+   ],
+   "base_srgb": "#877c70",
+   "color": "surfaces/sidewalk_color.webp",
+   "normal": "surfaces/sidewalk_normal.webp",
+   "rough": "surfaces/sidewalk_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "concrete_pavement_02",
+   "licence": "CC0"
+  },
+  {
+   "id": "plaza_slabs",
+   "tile_m": [
+    1.825,
+    1.825
+   ],
+   "use": "plazas and building entrances: large concrete slabs with dark joints",
+   "mean_linear": [
+    0.773,
+    0.775,
+    0.774
+   ],
+   "base_srgb": "#68635d",
+   "color": "surfaces/plaza_slabs_color.webp",
+   "normal": "surfaces/plaza_slabs_normal.webp",
+   "rough": "surfaces/plaza_slabs_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "concrete_tiles_02",
+   "licence": "CC0"
+  },
+  {
    "id": "ice",
    "tile_m": [
     2.0,
