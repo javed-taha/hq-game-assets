@@ -32,8 +32,9 @@ find "$RB/Animations" -name "*.fbx" | sort | while read -r f; do
   node "$HERE/proc.mjs" anim "$TMP/a_$n.glb" "$CLIPS/$n.glb" >/dev/null
 done
 
-# Surface pictures (made from arithmetic, no source files needed).
-(cd "$OUT" && python3 "$HERE/surfaces.py")
+# Surface pictures: photographed CC0 sets from Poly Haven and ambientCG (needs network access to both).
+# Without that access, use the plainer stand-ins instead: (cd "$OUT" && python3 "$HERE/surfaces.py")
+(cd "$OUT" && python3 "$HERE/surfaces_photo.py" "$TMP/surface-downloads")
 
 # PNG-wrapped copies, the list of files, and the wrapped list.
 python3 -I "$HERE/pack_png.py" "$OUT"/characters/*/*.glb "$CLIPS"/*.glb

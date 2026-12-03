@@ -6,7 +6,7 @@ Open-licence 3D characters, animations and pictures, converted to web formats (g
 
 - `characters/<id>/` : one rigged character per folder: the model (`.glb`, no embedded pictures), a PNG-wrapped copy of the model, and its pictures (`.webp`) in three sizes (1,024 pixels in the folder, full detail in `2k/`, small in `512/`).
 - `animations/` : motion clips that play on every character, as PNG-wrapped files (see below).
-- `surfaces/` : tileable detail pictures for ground, walls and floors (asphalt, paving, grass, floor tiles, carpet, wood and so on), made by `tools/surfaces.py` from arithmetic alone, with no third-party art. Each is meant to be multiplied with a base colour.
+- `surfaces/` : tileable detail pictures for ground, walls and floors (asphalt, paving, grass, floor tiles, carpet, wood and so on), made from photographed CC0 surface sets by `tools/surfaces_photo.py`. Each is meant to be multiplied with a base colour. `tools/surfaces.py` makes plainer stand-ins without any source art.
 - `manifest.json` and `manifest.json.png` : the list of characters and clips, with sizes, checksums, which pictures belong to which part, and how fast each walk and run travels.
 - `viewer/` : a small page for checking how a character looks and moves. Live copy: https://javed-taha.github.io/hq-game-assets/viewer/ (pick a character, an animation, a picture size and a look at the top left).
 - `tools/` : the scripts that produced these files.
@@ -18,7 +18,7 @@ Each mesh in a model has a material whose name ends in the part it belongs to: `
 
 ## Rules for this repository
 
-Only two kinds of art belong here: third-party art under an open licence, together with its licence and credit, and pictures made by the scripts in `tools/` with no source art at all. No application code, no company names, logos, data or documents, and no passwords, keys or tokens.
+Only two kinds of art belong here: third-party art under an open licence, together with its licence and credit, and pictures made by the scripts in `tools/`. No application code, no company names, logos, data or documents, and no passwords, keys or tokens.
 
 ## Loading the files from a web page
 

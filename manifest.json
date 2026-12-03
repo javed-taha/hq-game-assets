@@ -1277,199 +1277,235 @@
    "licence": "MIT"
   }
  ],
- "surfaces_note": "Detail pictures made by tools/surfaces.py; no third-party art. Multiply <id>_color with the surface's own base colour and divide that base colour by mean_linear to keep its brightness. tile_m is the size in metres of one repeat. Normal pictures use the ordinary OpenGL convention; load all three the default way (flipped), unlike the character pictures.",
+ "surfaces_note": "Detail pictures made from photographed CC0 surface sets (Poly Haven, ambientCG) by tools/surfaces_photo.py. Multiply <id>_color with the surface's own base colour and divide that base colour by mean_linear to keep its brightness. tile_m is the size in metres of one repeat. Normal pictures use the ordinary OpenGL convention; load all three the default way (flipped), unlike the character pictures.",
  "surfaces": [
   {
    "id": "asphalt",
    "tile_m": [
-    4,
-    4
+    3.0,
+    3.0
    ],
    "use": "roads, car park",
    "mean_linear": [
-    0.617,
-    0.621,
-    0.624
+    0.239,
+    0.239,
+    0.238
    ],
    "color": "surfaces/asphalt_color.webp",
    "normal": "surfaces/asphalt_normal.webp",
-   "rough": "surfaces/asphalt_rough.webp"
+   "rough": "surfaces/asphalt_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "asphalt_02",
+   "licence": "CC0"
   },
   {
    "id": "paving",
    "tile_m": [
-    1.6,
-    1.6
+    1.92,
+    1.92
    ],
    "use": "plaza paths, pavements",
    "mean_linear": [
-    0.617,
-    0.617,
-    0.617
+    0.572,
+    0.572,
+    0.573
    ],
    "color": "surfaces/paving_color.webp",
    "normal": "surfaces/paving_normal.webp",
-   "rough": "surfaces/paving_rough.webp"
+   "rough": "surfaces/paving_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "concrete_pavers",
+   "licence": "CC0"
   },
   {
    "id": "concrete",
    "tile_m": [
-    3,
-    3
+    2.5,
+    2.5
    ],
    "use": "kerbs, steps, plain outdoor walls, factory floors",
    "mean_linear": [
-    0.788,
-    0.789,
-    0.79
+    0.609,
+    0.608,
+    0.609
    ],
    "color": "surfaces/concrete_color.webp",
    "normal": "surfaces/concrete_normal.webp",
-   "rough": "surfaces/concrete_rough.webp"
+   "rough": "surfaces/concrete_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "brushed_concrete",
+   "licence": "CC0"
   },
   {
    "id": "grass",
    "tile_m": [
-    3,
-    3
+    2.0,
+    2.0
    ],
    "use": "lawns",
    "mean_linear": [
-    0.4,
-    0.482,
-    0.331
+    0.299,
+    0.299,
+    0.297
    ],
    "color": "surfaces/grass_color.webp",
    "normal": "surfaces/grass_normal.webp",
-   "rough": "surfaces/grass_rough.webp"
+   "rough": "surfaces/grass_rough.webp",
+   "source": "ambientCG",
+   "source_id": "Grass005",
+   "licence": "CC0"
   },
   {
    "id": "plaster",
    "tile_m": [
-    3,
-    3
+    2.0,
+    2.0
    ],
    "use": "indoor walls, ceilings",
    "mean_linear": [
-    0.924,
-    0.924,
-    0.924
+    0.829,
+    0.83,
+    0.829
    ],
    "color": "surfaces/plaster_color.webp",
    "normal": "surfaces/plaster_normal.webp",
-   "rough": "surfaces/plaster_rough.webp"
+   "rough": "surfaces/plaster_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "painted_plaster_wall",
+   "licence": "CC0"
   },
   {
    "id": "tile",
    "tile_m": [
-    2.4,
-    2.4
+    1.5,
+    1.5
    ],
    "use": "lobby and hallway floors",
    "mean_linear": [
-    0.844,
-    0.846,
-    0.848
+    0.729,
+    0.729,
+    0.73
    ],
    "color": "surfaces/tile_color.webp",
    "normal": "surfaces/tile_normal.webp",
-   "rough": "surfaces/tile_rough.webp"
+   "rough": "surfaces/tile_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "marble_01",
+   "licence": "CC0"
   },
   {
    "id": "carpet",
    "tile_m": [
-    2,
-    2
+    0.8,
+    0.8
    ],
    "use": "office and meeting room floors",
    "mean_linear": [
-    0.772,
-    0.772,
-    0.772
+    0.202,
+    0.203,
+    0.203
    ],
    "color": "surfaces/carpet_color.webp",
    "normal": "surfaces/carpet_normal.webp",
-   "rough": "surfaces/carpet_rough.webp"
+   "rough": "surfaces/carpet_rough.webp",
+   "source": "ambientCG",
+   "source_id": "Carpet012",
+   "licence": "CC0"
   },
   {
    "id": "wood",
    "tile_m": [
-    1.2,
-    1.2
+    1.5,
+    1.5
    ],
    "use": "benches, desks, doors, shelves",
    "mean_linear": [
-    0.6,
-    0.607,
-    0.614
+    0.232,
+    0.232,
+    0.23
    ],
    "color": "surfaces/wood_color.webp",
    "normal": "surfaces/wood_normal.webp",
-   "rough": "surfaces/wood_rough.webp"
+   "rough": "surfaces/wood_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "wood_table_001",
+   "licence": "CC0"
   },
   {
    "id": "metal",
    "tile_m": [
-    1,
-    1
+    1.0,
+    1.0
    ],
    "use": "railings, lamp posts, machines, frames",
    "mean_linear": [
-    0.826,
-    0.826,
-    0.826
+    0.831,
+    0.833,
+    0.834
    ],
    "color": "surfaces/metal_color.webp",
    "normal": "surfaces/metal_normal.webp",
-   "rough": "surfaces/metal_rough.webp"
+   "rough": "surfaces/metal_rough.webp",
+   "source": "ambientCG",
+   "source_id": "Metal009",
+   "licence": "CC0"
   },
   {
    "id": "panel",
    "tile_m": [
-    2.4,
-    2.4
+    1.96,
+    1.96
    ],
    "use": "building fronts, factory walls",
    "mean_linear": [
-    0.831,
-    0.831,
-    0.831
+    0.917,
+    0.915,
+    0.917
    ],
    "color": "surfaces/panel_color.webp",
    "normal": "surfaces/panel_normal.webp",
-   "rough": "surfaces/panel_rough.webp"
+   "rough": "surfaces/panel_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "exterior_wall_cladding_03",
+   "licence": "CC0"
   },
   {
    "id": "foliage",
    "tile_m": [
-    1.5,
-    1.5
+    1.0,
+    1.0
    ],
    "use": "hedges, bushes, tree crowns",
    "mean_linear": [
-    0.319,
-    0.384,
-    0.228
+    0.231,
+    0.231,
+    0.229
    ],
    "color": "surfaces/foliage_color.webp",
    "normal": "surfaces/foliage_normal.webp",
-   "rough": "surfaces/foliage_rough.webp"
+   "rough": "surfaces/foliage_rough.webp",
+   "source": "ambientCG",
+   "source_id": "Moss002",
+   "licence": "CC0"
   },
   {
    "id": "bark",
    "tile_m": [
-    1,
-    1
+    1.0,
+    1.0
    ],
    "use": "tree trunks",
    "mean_linear": [
-    0.601,
-    0.601,
-    0.601
+    0.227,
+    0.227,
+    0.226
    ],
    "color": "surfaces/bark_color.webp",
    "normal": "surfaces/bark_normal.webp",
-   "rough": "surfaces/bark_rough.webp"
+   "rough": "surfaces/bark_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "bark_brown_02",
+   "licence": "CC0"
   }
  ]
 }
