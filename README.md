@@ -4,12 +4,13 @@ Open-licence 3D characters, animations and pictures, converted to web formats (g
 
 ## What is here
 
-- `characters/<id>/` : one rigged character per folder: the model (`.glb`, no embedded pictures), a PNG-wrapped copy of the model, and its pictures (`.webp`) in three sizes (1,024 pixels in the folder, full detail in `2k/`, small in `512/`).
+- `characters/<id>/` : one rigged character per folder: the model as a PNG-wrapped glTF binary file (no embedded pictures; see below), and its pictures (`.webp`) in three sizes (1,024 pixels in the folder, full detail in `2k/`, small in `512/`).
 - `animations/` : motion clips that play on every character, as PNG-wrapped files (see below).
 - `surfaces/` : tileable detail pictures for ground, walls and floors (asphalt, paving, grass, floor tiles, carpet, wood and so on), made from photographed CC0 surface sets by `tools/surfaces_photo.py`. Each is meant to be multiplied with a base colour. `tools/surfaces.py` makes plainer stand-ins without any source art.
+- `vehicles/<id>/` : vehicles in three levels of detail, as PNG-wrapped glTF binary files with separate nodes for the doors, wheels and steering wheel, plus their pictures. `manifest.json` gives the pivots, seat positions, materials and paint colours. `tools/vehicle.mjs` and `tools/vehicle_pictures.py` made them.
 - `engine/` : open-source JavaScript libraries (the three.js drawing engine and the cannon-es physics engine), unchanged from their npm packages, each wrapped as one PNG picture so a page that may only load pictures can still get them. The source inside each picture is byte for byte what npm publishes (the manifest carries a checksum per file); `tools/engine.py` fetches and wraps them again, and their licences are in `LICENSES/`.
 - `manifest.json` and `manifest.json.png` : the list of characters and clips, with sizes, checksums, which pictures belong to which part, and how fast each walk and run travels.
-- `viewer/` : a small page for checking how a character looks and moves. Live copy: https://javed-taha.github.io/hq-game-assets/viewer/ (pick a character, an animation, a picture size and a look at the top left).
+- `viewer/` : small pages for checking by eye. Characters: https://javed-taha.github.io/hq-game-assets/viewer/ (pick a character, an animation, a picture size and a look at the top left). Vehicles: https://javed-taha.github.io/hq-game-assets/viewer/vehicle.html (pick the level of detail, paint and view; buttons open the doors, steer and roll the wheels).
 - `tools/` : the scripts that produced these files.
 - `CREDITS.md`, `LICENSES/` : where the art comes from and its licence terms.
 
@@ -41,4 +42,4 @@ A page should try one and fall back to the other, and check each file against th
 
 ## For pages that may load pictures but not data files
 
-Some pages run under a rule that lets them load pictures from other sites but not fetch data. For those, every model and the list of files also exist as a `.png` copy that holds the same bytes (`manifest.json.png`, `<model>.glb.png`), and animation clips exist only in that form (`<animation>.glb.png`), to keep the library under the 50 MB limit of the content network. `tools/pack_png.py` explains the layout in its header. A page loads the PNG as a picture with cross-origin access switched on, draws it to a canvas, reads the pixels, and has the original file. `manifest.json.png` must be rebuilt whenever `manifest.json` changes.
+Some pages run under a rule that lets them load pictures from other sites but not fetch data. For those, the list of files also exists as a `.png` copy that holds the same bytes (`manifest.json.png`), and models, vehicles and animation clips exist only in that form (`<name>.glb.png`), to keep the library under the 50 MB limit of the content network. `tools/pack_png.py` explains the layout in its header. A page loads the PNG as a picture with cross-origin access switched on, draws it to a canvas, reads the pixels, and has the original file. `manifest.json.png` must be rebuilt whenever `manifest.json` changes.

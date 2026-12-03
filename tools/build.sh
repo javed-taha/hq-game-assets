@@ -36,6 +36,9 @@ done
 # Without that access, use the plainer stand-ins instead: (cd "$OUT" && python3 "$HERE/surfaces.py")
 (cd "$OUT" && python3 "$HERE/surfaces_photo.py" "$TMP/surface-downloads")
 
+# Vehicles: needs CarConcept.glb from the Khronos glTF Sample Assets (see CREDITS.md) at $CAR.
+if [ -n "${CAR:-}" ]; then node "$HERE/vehicle.mjs" "$CAR" "$TMP/car" && (cd "$OUT" && python3 "$HERE/vehicle_pictures.py" "$TMP/car"); fi
+
 # Engine libraries (three.js, cannon-es): fetched from npm through jsDelivr and wrapped as pictures.
 (cd "$OUT" && python3 "$HERE/engine.py")
 

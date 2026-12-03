@@ -45,7 +45,7 @@ for d in sorted(glob.glob("characters/*/")):
     chars.append({
         "id": cid, "sex": "f" if "female" in cid else "m",
         "dress": "business" if "business" in cid else "security" if "security" in cid else "everyday",
-        "model": model, "model_bytes": os.path.getsize(model), "model_sha256": sha(model),
+        "model_bytes": os.path.getsize(model), "model_sha256": sha(model),
         "model_png": model + ".png", "model_png_bytes": os.path.getsize(model + ".png"),
         "triangles": int(i["triangles"]), "bones": i["bones"], "materials": i["materials"], "parts": parts,
         "alpha_parts": [p for p in parts if p == "opacity" or p == "glasses"],
@@ -67,7 +67,7 @@ for f in sorted(glob.glob("animations/*.glb.png")):
     anims.append({**a, **SRC})
 
 manifest = {
-    "version": 7, "units": "metres, Y up, characters face +Z, feet at the origin",
+    "version": 8, "units": "metres, Y up, characters face +Z, feet at the origin",
     "notes": (
         "Models carry no embedded pictures. The part of a mesh is the last word of its material name (body, head, opacity, "
         "and on some characters equipment or glasses). A part's pictures are <part>_color, <part>_normal and <part>_rough in "
@@ -76,6 +76,7 @@ manifest = {
         "A rough picture is a roughness map (roughnessMap with roughness 1, metalness 0). textures is the 1024-pixel set; "
         "textures_2k holds full-detail versions of some of them (fall back to textures for the rest); textures_512 is colour "
         "only, for far characters and weak computers. "
+        "Models exist only as model_png (since version 8 the plain .glb files are no longer stored; unwrap the PNG to get one). "
         "model_png and file_png hold the original file byte for byte inside a PNG picture, for pages that may load pictures "
         "but not data files: read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the "
         "file length (little-endian), and the file follows. sha256 and bytes describe the file you get back. "
@@ -86,6 +87,9 @@ manifest = {
 if os.path.exists("surfaces/surfaces.json"):
     sf = json.load(open("surfaces/surfaces.json"))
     manifest["surfaces_note"] = sf["note"]; manifest["surfaces"] = sf["surfaces"]
+if os.path.exists("vehicles/vehicles.json"):
+    vh = json.load(open("vehicles/vehicles.json"))
+    manifest["vehicles_note"] = vh["note"]; manifest["vehicles"] = vh["vehicles"]
 if os.path.exists("engine/engine.json"):
     en = json.load(open("engine/engine.json"))
     manifest["engine_note"] = en["note"]; manifest["engine"] = en["libraries"]

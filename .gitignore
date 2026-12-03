@@ -1,2 +1,3 @@
 engine/src/
 engine/*.rows.json
+characters/*/*.glb

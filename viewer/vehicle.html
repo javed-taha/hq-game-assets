@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Vehicle check</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}html,body{margin:0;height:100%;background:#cfd6dd;color:#16202a;font:14px system-ui,sans-serif}
+#hud{position:fixed;left:12px;top:10px;background:#fff;color:#16202a;padding:8px 10px;border-radius:6px;line-height:2}
+#hud select,#hud button{font:inherit;margin-right:6px}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body><div id="hud">Loading…</div>
+<script type="module">
+// A small page for judging a vehicle by eye and for checking that its moving parts turn about the right points.
+// Address options:  ?v=<vehicle id>  ?lod=0|1|2  ?paint=<preset id>  ?doors=1  ?steer=<radians>  ?roll=1  ?view=side|front|rear|top|inside
+// The materials are built from the manifest exactly as its notes describe, so this page is also a worked example.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), base = '../';
+const man = await (await fetch(base + 'manifest.json')).json();
+const car = man.vehicles.find(v => v.id === (q.get('v') || man.vehicles[0].id));
+const level = Number(q.get('lod') || 0), lod = car.lods.find(l => l.level === level);
+const preset = car.paint_presets.find(p => p.id === (q.get('paint') || 'carmine')) || car.paint_presets[0];
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xcfd6dd);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.9;
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 200);
+const views = { side: [7.5, 1.5, 0.3], front: [3.2, 1.4, 7], rear: [-3.4, 1.6, -7], top: [0.01, 9, 0.2], inside: [0, 1.0, -0.55], three: [5.2, 2.2, 6.2] };
+const view = q.get('view') || 'three'; cam.position.set(...(views[view] || views.three));
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, view === 'inside' ? 0.75 : 0.55, view === 'inside' ? 1.0 : 0.2); ctl.update();
+const sun = new THREE.DirectionalLight(0xfff4e6, 2.4); sun.position.set(4, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 64), new THREE.MeshStandardMaterial({ color: 0x8f969d, roughness: 0.92 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+async function fromPng(path, sha) {   // the same route a game must use: a PNG picture that holds the file's bytes
+  const img = new Image(); img.crossOrigin = 'anonymous'; img.src = base + path; await img.decode();
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+  const px = g.getImageData(0, 0, c.width, c.height).data, raw = new Uint8Array(px.length / 4 * 3);
+  for (let i = 0, j = 0; i < px.length; i += 4) { raw[j++] = px[i]; raw[j++] = px[i + 1]; raw[j++] = px[i + 2]; }
+  if (String.fromCharCode(raw[0], raw[1], raw[2], raw[3]) !== 'HQB1') throw new Error('Not a wrapped file: ' + path);
+  const len = (raw[4] | raw[5] << 8 | raw[6] << 16 | raw[7] << 24) >>> 0, buf = raw.slice(8, 8 + len).buffer;
+  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (h !== sha) throw new Error('Checksum mismatch: ' + path);
+  return buf;
+}
+const texLoader = new THREE.TextureLoader();
+const tex = (path, { srgb = false, strip = false, channel = 0 } = {}) => { const t = texLoader.load(base + path); t.flipY = false; t.channel = channel;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  if (strip) { t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; } else t.anisotropy = 8;
+  return t; };
+const M = car.materials, ao = tex(M.palette.ao_map, { channel: 1 }), lin = (c) => new THREE.Color().setRGB(c[0], c[1], c[2], THREE.LinearSRGBColorSpace);
+const lamps = {};
+const make = {
+  palette: () => { const orm = tex(M.palette.roughness_metalness_map, { strip: true });
+    return new THREE.MeshStandardMaterial({ map: tex(M.palette.map, { srgb: true, strip: true }), roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: 1, aoMap: ao }); },
+  paint1: () => new THREE.MeshPhysicalMaterial({ color: lin(preset.paint1), metalness: M.paint1.metalness, roughness: M.paint1.roughness, clearcoat: M.paint1.clearcoat, clearcoatRoughness: M.paint1.clearcoat_roughness, aoMap: ao }),
+  paint2: () => new THREE.MeshPhysicalMaterial({ color: lin(preset.paint2), metalness: M.paint2.metalness, roughness: M.paint2.roughness, clearcoat: M.paint2.clearcoat, clearcoatRoughness: M.paint2.clearcoat_roughness, aoMap: ao }),
+  glass: () => new THREE.MeshStandardMaterial({ color: lin(M.glass.color), transparent: true, opacity: M.glass.opacity, roughness: M.glass.roughness, metalness: 0, depthWrite: false }),
+  headlight: () => (lamps.headlight = new THREE.MeshStandardMaterial({ color: lin(M.headlight.color), emissive: lin(M.headlight.emissive), emissiveIntensity: M.headlight.emissive_intensity_on, roughness: 0.3 })),
+  brakelight: () => (lamps.brakelight = new THREE.MeshStandardMaterial({ color: lin(M.brakelight.color), emissive: lin(M.brakelight.emissive), emissiveIntensity: M.brakelight.emissive_intensity_off, roughness: 0.3 })),
+  signallight: () => (lamps.signallight = new THREE.MeshStandardMaterial({ color: lin(M.signallight.color), emissive: lin(M.signallight.emissive), emissiveIntensity: M.signallight.emissive_intensity_off, roughness: 0.3 })),
+  dashboard: () => new THREE.MeshStandardMaterial({ color: 0x000000, emissive: lin(M.dashboard.emissive), emissiveMap: tex(M.dashboard.emissive_map, { srgb: true }), emissiveIntensity: M.dashboard.emissive_intensity_on, roughness: 0.5 }),
+};
+const built = {};
+const gltf = await new Promise(async (ok, bad) => new GLTFLoader().parse(await fromPng(lod.file_png, lod.sha256), '', ok, bad));
+let tris = 0, calls = 0;
+gltf.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const n = o.material.name;
+  o.material = built[n] || (built[n] = make[n]()); if (n === 'glass') o.castShadow = false;
+  tris += o.geometry.index.count / 3; calls++; });
+scene.add(gltf.scene);
+const node = (n) => gltf.scene.getObjectByName(n);
+const state = { doors: q.get('doors') === '1', steer: Number(q.get('steer') || 0), roll: q.get('roll') === '1', brake: false };
+const apply = () => {
+  if (node('door_l')) { node('door_l').rotation.y = state.doors ? -1.0 : 0; node('door_r').rotation.y = state.doors ? 1.0 : 0; }
+  for (const w of ['wheel_fl', 'wheel_fr']) if (node(w)) node(w).rotation.y = state.steer;
+  if (node('steering_spin')) node('steering_spin').rotation.z = state.steer * 4;
+  if (lamps.brakelight) lamps.brakelight.emissiveIntensity = state.brake ? M.brakelight.emissive_intensity_on : M.brakelight.emissive_intensity_off;
+}; apply();
+const hud = document.getElementById('hud'); hud.textContent = '';
+const pick = (label, items, cur, key) => { const s = document.createElement('select'); s.title = label;
+  for (const it of items) { const o = document.createElement('option'); o.value = it; o.textContent = label + ': ' + it; o.selected = String(it) === String(cur); s.appendChild(o); }
+  s.onchange = () => { q.set(key, s.value); location.search = q.toString(); }; hud.appendChild(s); };
+const button = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { fn(); apply(); }; hud.appendChild(b); };
+pick('detail', car.lods.map(l => l.level), level, 'lod'); pick('paint', car.paint_presets.map(p => p.id), preset.id, 'paint'); pick('view', Object.keys(views), view, 'view');
+hud.appendChild(document.createElement('br'));
+button('doors', () => state.doors = !state.doors); button('steer left', () => state.steer = state.steer > 0 ? 0 : 0.5); button('steer right', () => state.steer = state.steer < 0 ? 0 : -0.5);
+button('roll', () => state.roll = !state.roll); button('brake', () => state.brake = !state.brake);
+hud.appendChild(document.createElement('br'));
+hud.appendChild(document.createTextNode(`${car.id} · ${Math.round(tris).toLocaleString()} triangles · ${calls} draw calls · three r${THREE.REVISION}`));
+hud.appendChild(document.createElement('br'));
+const credit = document.createElement('small'); credit.textContent = car.credit; credit.style.cssText = 'display:block;max-width:560px;line-height:1.3'; hud.appendChild(credit);
+const clock = new THREE.Clock();
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setAnimationLoop(() => { const dt = clock.getDelta();
+  if (state.roll) for (const w of ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr']) { const s = node(w + '_spin'); if (s) s.rotation.x += dt * 6; }
+  renderer.render(scene, cam); });
+window.__ready = true;
+</script></body></html>

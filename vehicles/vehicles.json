@@ -1,0 +1,795 @@
+{
+ "note": "Vehicles. Each has levels of detail as PNG-wrapped glTF files (unwrap as for models; the files use KHR_mesh_quantization, which three.js's GLTFLoader reads without any decoder). Show level 0 for the car being driven and cars within a few metres, level 1 at middle distance, level 2 far away.",
+ "vehicles": [
+  {
+   "id": "car_concept",
+   "kind": "car",
+   "name": "Concept sports car with a central driving seat",
+   "source": "Khronos glTF Sample Assets, Car Concept",
+   "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+   "licence": "CC-BY-4.0",
+   "credit": "Car Concept by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0, started from a public-domain model by Unity Fan. Changes: all logos removed, simplified to three levels of detail, parts regrouped, plain-coloured materials merged into one palette material, glass and lamp materials simplified.",
+   "units": "metres, Y up, the car faces +Z, tyres rest on y = 0, the origin is on the ground between the axles' midlines",
+   "size_m": {
+    "length": 4.357,
+    "width_with_mirrors": 2.542,
+    "height": 1.149,
+    "front_z": 2.417,
+    "rear_z": -1.94
+   },
+   "wheelbase_m": 2.8,
+   "wheel_radius_m": 0.384,
+   "tyre_width_m": 0.3,
+   "wheel_centres": {
+    "wheel_fl": [
+     0.9755,
+     0.3838,
+     1.4857
+    ],
+    "wheel_fr": [
+     -0.9767,
+     0.3838,
+     1.484
+    ],
+    "wheel_rl": [
+     0.9825,
+     0.3838,
+     -1.3141
+    ],
+    "wheel_rr": [
+     -0.9817,
+     0.3838,
+     -1.3141
+    ]
+   },
+   "lods": [
+    {
+     "level": 0,
+     "use": "the car being driven, or seen from a few metres",
+     "file_png": "vehicles/car_concept/car_concept_lod0.glb.png",
+     "file_png_bytes": 879244,
+     "bytes": 1674768,
+     "sha256": "2e448e29fa8629fa707c194f251fc45efaaadee3bca5d31c02e70b6dfc86aa2a",
+     "triangles": 79290,
+     "draw_calls": 25,
+     "nodes": [
+      "body",
+      "door_l",
+      "door_r",
+      "steering",
+      "steering_spin",
+      "wheel_fl",
+      "wheel_fl_spin",
+      "wheel_fl_caliper",
+      "wheel_fr",
+      "wheel_fr_spin",
+      "wheel_fr_caliper",
+      "wheel_rl",
+      "wheel_rl_spin",
+      "wheel_rl_caliper",
+      "wheel_rr",
+      "wheel_rr_spin",
+      "wheel_rr_caliper"
+     ],
+     "materials": [
+      "palette",
+      "paint1",
+      "paint2",
+      "glass",
+      "headlight",
+      "brakelight",
+      "signallight",
+      "dashboard"
+     ]
+    },
+    {
+     "level": 1,
+     "use": "parked cars at middle distance (about 12 to 40 metres)",
+     "file_png": "vehicles/car_concept/car_concept_lod1.glb.png",
+     "file_png_bytes": 279565,
+     "bytes": 590220,
+     "sha256": "601795d50cda91e7c2a3740e5e46729aeb119eef32a8ca136938bd6e9ea14244",
+     "triangles": 22553,
+     "draw_calls": 12,
+     "nodes": [
+      "body",
+      "wheel_fl",
+      "wheel_fr",
+      "wheel_rl",
+      "wheel_rr"
+     ],
+     "materials": [
+      "palette",
+      "paint1",
+      "paint2",
+      "glass",
+      "headlight",
+      "brakelight",
+      "signallight",
+      "dashboard"
+     ]
+    },
+    {
+     "level": 2,
+     "use": "far cars (beyond about 40 metres)",
+     "file_png": "vehicles/car_concept/car_concept_lod2.glb.png",
+     "file_png_bytes": 88270,
+     "bytes": 190796,
+     "sha256": "0d03e9d4f607c5e8186b75154c47a8bd4f42c526a497b586ccd2700e39b90a23",
+     "triangles": 6732,
+     "draw_calls": 3,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "palette",
+      "paint1",
+      "paint2"
+     ]
+    }
+   ],
+   "nodes": {
+    "body": "does not move",
+    "door_l": {
+     "pivot": [
+      1.0887,
+      0.643,
+      0.9976
+     ],
+     "moves": "hinged at its front edge: set rotation.y; NEGATIVE angles swing it open (outwards, towards +X); about -1.0 rad is wide open",
+     "level": "0 only"
+    },
+    "door_r": {
+     "pivot": [
+      -1.0872,
+      0.643,
+      0.9975
+     ],
+     "moves": "hinged at its front edge: set rotation.y; POSITIVE angles swing it open (towards -X); about +1.0 rad is wide open",
+     "level": "0 only"
+    },
+    "steering": {
+     "pivot": [
+      0,
+      0.666,
+      0.938
+     ],
+     "rotation_xyzw": [
+      0,
+      0.98498,
+      0.17266,
+      0
+     ],
+     "moves": "leave this node alone: it only tilts the wheel onto its column",
+     "level": "0 only"
+    },
+    "steering_spin": {
+     "moves": "set rotation.z; positive turns the wheel anticlockwise as the driver sees it (steering left)",
+     "level": "0 only"
+    },
+    "wheel_fl / wheel_fr / wheel_rl / wheel_rr": {
+     "moves": "a pivot at the wheel's centre. Steer the two front ones with rotation.y (positive = left). Move the node up and down for suspension travel.",
+     "level": "0 and 1"
+    },
+    "wheel_*_spin": {
+     "moves": "rolls: add distance / wheel_radius_m to rotation.x when the car moves forward (+Z)",
+     "level": "0 only; at level 1 the wheel is one mesh under wheel_*, and rolling it is not needed at that distance"
+    },
+    "wheel_*_caliper": {
+     "moves": "brake caliper: steers with the wheel but must not roll",
+     "level": "0 only"
+    },
+    "*_mesh": "every named node above carries its mesh on a child called <name>_mesh, which holds the storage scaling. Never move the _mesh nodes."
+   },
+   "people": {
+    "note": "Positions in the car's own space. The driver sits in the middle; two passengers sit beside and slightly behind. The seats are very low: the cushion is about 0.15 m above the ground, so legs must stretch forward, not hang down as on a chair.",
+    "driver": {
+     "seat_surface": [
+      0.0,
+      0.15,
+      0.58
+     ],
+     "backrest_touches": [
+      0.0,
+      0.6,
+      0.36
+     ],
+     "faces": "+Z",
+     "head_about": [
+      0.0,
+      0.92,
+      0.3
+     ]
+    },
+    "passenger_l": {
+     "seat_surface": [
+      0.55,
+      0.17,
+      0.02
+     ],
+     "faces": "+Z"
+    },
+    "passenger_r": {
+     "seat_surface": [
+      -0.55,
+      0.17,
+      0.02
+     ],
+     "faces": "+Z"
+    },
+    "steering_wheel": {
+     "centre": [
+      0,
+      0.666,
+      0.938
+     ],
+     "axis_towards_driver": [
+      0,
+      0.3401,
+      -0.9404
+     ],
+     "rim_radius": 0.19,
+     "hands": "left hand at 9 o'clock, right hand at 3 o'clock on the rim"
+    },
+    "pedals": {
+     "accelerator": [
+      -0.075,
+      0.22,
+      1.5
+     ],
+     "brake": [
+      0.076,
+      0.25,
+      1.52
+     ]
+    },
+    "door_handles": {
+     "l": [
+      0.83,
+      1.03,
+      -0.48
+     ],
+     "r": [
+      -0.83,
+      1.03,
+      -0.48
+     ]
+    },
+    "stand_to_get_in": {
+     "l": [
+      1.75,
+      0.0,
+      0.25
+     ],
+     "r": [
+      -1.75,
+      0.0,
+      0.25
+     ]
+    }
+   },
+   "physics_hints": {
+    "note": "Starting values for a raycast-vehicle model; tune by feel.",
+    "mass_kg": 1400,
+    "chassis_box_half_extents": [
+     0.98,
+     0.34,
+     2.12
+    ],
+    "chassis_box_centre": [
+     0.0,
+     0.56,
+     0.24
+    ],
+    "collision_boxes_when_parked": [
+     {
+      "half_extents": [
+       1.1,
+       0.42,
+       2.18
+      ],
+      "centre": [
+       0.0,
+       0.5,
+       0.24
+      ]
+     },
+     {
+      "half_extents": [
+       0.8,
+       0.2,
+       1.0
+      ],
+      "centre": [
+       0.0,
+       0.95,
+       -0.1
+      ]
+     }
+    ],
+    "suspension_rest_length": 0.18,
+    "suspension_travel": 0.12
+   },
+   "materials": {
+    "note": "Models carry no pictures. Build each material by name. ao.webp is baked shading for the SECOND UV set (aoMap, channel 1) and suits every material. Do not flip pictures vertically (flipY = false), as for the characters. palette_color.png (sRGB) and palette_orm.png (roughness in green, metalness in blue) are strips of 8-pixel squares; faces of the palette material point at the middle of their square with the FIRST UV set. Load both strips with nearest filtering and no mipmaps. Colours below are linear RGB.",
+    "palette": {
+     "map": "vehicles/car_concept/palette_color.png",
+     "roughness_metalness_map": "vehicles/car_concept/palette_orm.png",
+     "roughness": 1,
+     "metalness": 1,
+     "ao_map": "vehicles/car_concept/ao.webp"
+    },
+    "paint1": {
+     "what": "main body colour",
+     "color": [
+      0.67,
+      0.0,
+      0.0
+     ],
+     "metalness": 0.7,
+     "roughness": 0.28,
+     "clearcoat": 1.0,
+     "clearcoat_roughness": 0.06,
+     "ao_map": "vehicles/car_concept/ao.webp",
+     "note": "clearcoat needs MeshPhysicalMaterial; use it on the higher quality levels and plain MeshStandardMaterial with roughness 0.2 otherwise"
+    },
+    "paint2": {
+     "what": "roof and accent panels",
+     "color": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "metalness": 0.7,
+     "roughness": 0.3,
+     "clearcoat": 1.0,
+     "clearcoat_roughness": 0.06,
+     "ao_map": "vehicles/car_concept/ao.webp"
+    },
+    "glass": {
+     "color": [
+      0.05,
+      0.07,
+      0.08
+     ],
+     "opacity": 0.4,
+     "transparent": true,
+     "roughness": 0.05,
+     "metalness": 0.0,
+     "note": "draw after the opaque parts; depthWrite false"
+    },
+    "headlight": {
+     "color": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "emissive": [
+      0.54,
+      0.74,
+      1.0
+     ],
+     "emissive_intensity_on": 8,
+     "emissive_intensity_off": 0.15
+    },
+    "brakelight": {
+     "color": [
+      0.02,
+      0.0,
+      0.0
+     ],
+     "emissive": [
+      0.7,
+      0.0,
+      0.0
+     ],
+     "emissive_intensity_on": 4,
+     "emissive_intensity_off": 0.5,
+     "note": "off = tail lamps at night level; on = braking"
+    },
+    "signallight": {
+     "color": [
+      0.02,
+      0.01,
+      0.0
+     ],
+     "emissive": [
+      0.8,
+      0.35,
+      0.0
+     ],
+     "emissive_intensity_on": 3,
+     "emissive_intensity_off": 0.0
+    },
+    "dashboard": {
+     "color": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "emissive": [
+      1.0,
+      0.26,
+      0.0
+     ],
+     "emissive_map": "vehicles/car_concept/dashboard_emissive.webp",
+     "emissive_intensity_on": 3,
+     "note": "uses the FIRST UV set"
+    }
+   },
+   "paint_presets": [
+    {
+     "id": "carmine",
+     "paint1": [
+      0.67,
+      0.0,
+      0.0
+     ],
+     "paint2": [
+      0.04,
+      0.04,
+      0.04
+     ]
+    },
+    {
+     "id": "pearl",
+     "paint1": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "paint2": [
+      0.4,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "id": "graphite",
+     "paint1": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "paint2": [
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "white",
+     "paint1": [
+      0.82,
+      0.82,
+      0.8
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.03
+     ]
+    },
+    {
+     "id": "silver",
+     "paint1": [
+      0.42,
+      0.44,
+      0.47
+     ],
+     "paint2": [
+      0.05,
+      0.05,
+      0.055
+     ]
+    },
+    {
+     "id": "blue",
+     "paint1": [
+      0.01,
+      0.06,
+      0.3
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.035
+     ]
+    },
+    {
+     "id": "green",
+     "paint1": [
+      0.01,
+      0.12,
+      0.05
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.03
+     ]
+    },
+    {
+     "id": "yellow",
+     "paint1": [
+      0.75,
+      0.45,
+      0.01
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.03
+     ]
+    },
+    {
+     "id": "black",
+     "paint1": [
+      0.012,
+      0.012,
+      0.014
+     ],
+     "paint2": [
+      0.06,
+      0.06,
+      0.065
+     ]
+    }
+   ],
+   "palette": [
+    {
+     "index": 0,
+     "id": "black_plastic",
+     "color_linear": [
+      0.022,
+      0.022,
+      0.024
+     ],
+     "roughness": 0.75,
+     "metalness": 0,
+     "u": 0.02381
+    },
+    {
+     "index": 1,
+     "id": "mechanical",
+     "color_linear": [
+      0.05,
+      0.05,
+      0.055
+     ],
+     "roughness": 0.65,
+     "metalness": 0.6,
+     "u": 0.07143
+    },
+    {
+     "index": 2,
+     "id": "interior_dark",
+     "color_linear": [
+      0.018,
+      0.018,
+      0.02
+     ],
+     "roughness": 0.55,
+     "metalness": 0,
+     "u": 0.11905
+    },
+    {
+     "index": 3,
+     "id": "floor_mat",
+     "color_linear": [
+      0.02,
+      0.02,
+      0.022
+     ],
+     "roughness": 0.9,
+     "metalness": 0,
+     "u": 0.16667
+    },
+    {
+     "index": 4,
+     "id": "hardware",
+     "color_linear": [
+      0.27,
+      0.27,
+      0.27
+     ],
+     "roughness": 0.45,
+     "metalness": 1,
+     "u": 0.21429
+    },
+    {
+     "index": 5,
+     "id": "seat_trim",
+     "color_linear": [
+      0.09,
+      0.065,
+      0.05
+     ],
+     "roughness": 0.5,
+     "metalness": 0,
+     "u": 0.2619
+    },
+    {
+     "index": 6,
+     "id": "seat_main",
+     "color_linear": [
+      0.03,
+      0.03,
+      0.033
+     ],
+     "roughness": 0.6,
+     "metalness": 0,
+     "u": 0.30952
+    },
+    {
+     "index": 7,
+     "id": "plate",
+     "color_linear": [
+      0.8,
+      0.8,
+      0.78
+     ],
+     "roughness": 0.6,
+     "metalness": 0,
+     "u": 0.35714
+    },
+    {
+     "index": 8,
+     "id": "mirror",
+     "color_linear": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "roughness": 0.05,
+     "metalness": 1,
+     "u": 0.40476
+    },
+    {
+     "index": 9,
+     "id": "caliper",
+     "color_linear": [
+      0.65,
+      0,
+      0
+     ],
+     "roughness": 0.3,
+     "metalness": 0.6,
+     "u": 0.45238
+    },
+    {
+     "index": 10,
+     "id": "disc",
+     "color_linear": [
+      0.55,
+      0.55,
+      0.56
+     ],
+     "roughness": 0.5,
+     "metalness": 1,
+     "u": 0.5
+    },
+    {
+     "index": 11,
+     "id": "tyre_wall",
+     "color_linear": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "roughness": 0.85,
+     "metalness": 0,
+     "u": 0.54762
+    },
+    {
+     "index": 12,
+     "id": "tyre_tread",
+     "color_linear": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "roughness": 0.95,
+     "metalness": 0,
+     "u": 0.59524
+    },
+    {
+     "index": 13,
+     "id": "rim_bright",
+     "color_linear": [
+      0.85,
+      0.85,
+      0.86
+     ],
+     "roughness": 0.15,
+     "metalness": 1,
+     "u": 0.64286
+    },
+    {
+     "index": 14,
+     "id": "rim_dark",
+     "color_linear": [
+      0.02,
+      0.02,
+      0.022
+     ],
+     "roughness": 0.45,
+     "metalness": 0.3,
+     "u": 0.69048
+    },
+    {
+     "index": 15,
+     "id": "panel",
+     "color_linear": [
+      0.025,
+      0.025,
+      0.028
+     ],
+     "roughness": 0.5,
+     "metalness": 0,
+     "u": 0.7381
+    },
+    {
+     "index": 16,
+     "id": "far_glass",
+     "color_linear": [
+      0.02,
+      0.025,
+      0.03
+     ],
+     "roughness": 0.05,
+     "metalness": 0,
+     "u": 0.78571
+    },
+    {
+     "index": 17,
+     "id": "far_headlight",
+     "color_linear": [
+      0.75,
+      0.8,
+      0.85
+     ],
+     "roughness": 0.2,
+     "metalness": 0,
+     "u": 0.83333
+    },
+    {
+     "index": 18,
+     "id": "far_brakelight",
+     "color_linear": [
+      0.3,
+      0,
+      0
+     ],
+     "roughness": 0.3,
+     "metalness": 0,
+     "u": 0.88095
+    },
+    {
+     "index": 19,
+     "id": "far_signallight",
+     "color_linear": [
+      0.5,
+      0.22,
+      0
+     ],
+     "roughness": 0.3,
+     "metalness": 0,
+     "u": 0.92857
+    },
+    {
+     "index": 20,
+     "id": "far_dashboard",
+     "color_linear": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "roughness": 0.5,
+     "metalness": 0,
+     "u": 0.97619
+    }
+   ]
+  }
+ ]
+}
