@@ -1,0 +1,47 @@
+# hq-game-assets, branch `vehicles`
+
+Everyday vehicles for a browser game, made by the scripts in `tools/`: a crew-cab pickup truck, a sport utility vehicle, a four-door sedan and a flatbed tow truck. Generic designs: no maker's shapes, names or badges.
+
+This branch is separate from `main` (characters, motion clips, the 3D and physics engines, the concept car), from `world` and from the `people` branches, so that each stays small enough for the jsDelivr content network, which refuses anything over 50 MB. A game pins each branch by its own commit.
+
+## What is here
+
+| Folder | Contents |
+| --- | --- |
+| `vehicles/<id>/` | The vehicle at three levels of detail, each a glTF file wrapped in a PNG picture, and `ao.webp`, its baked shading |
+| `vehicles/common/` | The two palette strips shared by all vehicles here: colour, and roughness with metalness |
+| `tools/` | The scripts that made everything here |
+| `manifest.json`, `manifest.json.png` | The list: sizes, SHA-256 sums, node names, seat and handle positions, starting values for physics, materials, paint colours. The `.png` is the same list wrapped in a picture (see `tools/pack_png.py`) |
+
+## How the vehicles are put together
+
+The same way as the concept car on `main`, so one loader and one driving model serve all of them.
+
+- Units are metres, Y is up, the vehicle faces +Z, the tyres rest on y = 0 and the origin is on the ground midway between the axles.
+- Named nodes: `body`, `door_l`, `door_r`, `steering` with `steering_spin` under it, and `wheel_fl`, `wheel_fr`, `wheel_rl`, `wheel_rr`, each with `<wheel>_spin` (and `<wheel>_caliper` on the cars). Every named node carries its mesh on a child called `<name>_mesh`.
+- Materials are built by name: `palette` (one strip of plain colours, picked with the first UV set), `paint1`, `paint2`, `glass`, `headlight`, `brakelight`, `signallight`, and `beacon` on the tow truck. `ao.webp` goes on the second UV set of every material.
+- Level 0 is for the vehicle being driven or seen from a few metres. Level 1 has no cabin, opaque glass and one mesh per wheel. Level 2 is one mesh.
+- Left-hand drive. The front doors open; the rear doors are drawn shut.
+
+## Rules for this repository
+
+Only art published under an open licence, models and pictures made by the scripts here, and the scripts themselves. No application code, nothing from any employer, no names, links, data or screenshots.
+
+## Rebuild
+
+Needs Blender as a Python library (`pip install bpy`), `numpy`, `scipy`, `shapely`, `pillow`, and Node.js with `@gltf-transform/core`, `@gltf-transform/extensions` and `@gltf-transform/functions`.
+
+```
+python tools/truck.py pack
+python tools/car.py suv pack
+python tools/car.py sedan pack
+python tools/flatbed.py pack
+for v in pickup suv sedan tow_flatbed; do for l in 0 1 2; do
+  node tools/veh_finish.mjs work/dist/$v/${v}_lod$l.raw.glb work/dist/$v/${v}_lod$l.glb > work/dist/$v/lod$l.report.txt
+done; done
+python3 tools/assemble.py && python3 tools/pack_png.py manifest.json
+```
+
+To look at a vehicle before packing it: `python tools/car.py sedan look front34,rear34,side` writes renders to `work/look/`. To check an exported file the way a game will build it: `python tools/check_glb.py <file.glb> <ao.png> vehicles/common/palette_color.png <out.jpg> front34`.
+
+See `CREDITS.md` for sources and licences.

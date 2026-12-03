@@ -1,0 +1,14 @@
+# Credits and licences
+
+Everything in `vehicles/` is made entirely by the scripts in `tools/`; nothing in it comes from another source. The shapes are generic and are not copies of any maker's vehicle; there are no badges, names or logos. These models and pictures are offered under CC0 1.0: use them for anything, no credit needed.
+
+The scripts in `tools/` are offered under the MIT licence.
+
+| Asset | Source | Licence | Notes |
+| --- | --- | --- | --- |
+| `vehicles/pickup/*` | `tools/truck.py` | CC0-1.0 | Body swept from cross-sections, panels cut and cladding added by script; shading baked with Blender's Cycles renderer |
+| `vehicles/suv/*`, `vehicles/sedan/*` | `tools/car.py` with `tools/specs.py` | CC0-1.0 | As above |
+| `vehicles/tow_flatbed/*` | `tools/flatbed.py` | CC0-1.0 | As above; no operator's markings |
+| `vehicles/common/palette_*.png` | `tools/palette_pics.py` | CC0-1.0 | The first 21 colours match the palette of the concept car on `main` |
+
+Software used to make them (not included here): Blender (GPL) as a Python library, glTF-Transform (MIT), NumPy, SciPy, Shapely and Pillow.
