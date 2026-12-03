@@ -40,6 +40,9 @@ async function fromPng(path) {
   for (let i = 0, j = 0; i < px.length; i += 4) { raw[j++] = px[i]; raw[j++] = px[i + 1]; raw[j++] = px[i + 2]; }
   const len = (raw[4] | raw[5] << 8 | raw[6] << 16 | raw[7] << 24) >>> 0; return raw.slice(8, 8 + len).buffer;
 }
+// Ask for every file at once before drawing, so the content network fetches them side by side; the loop below then reads them from the browser's cache.
+for (const ch of list) { const set = (size === '512' && ch.textures_512) || ch.textures;
+  for (const p of [ch.model_png, ...Object.values(set)]) { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = base + p; } }
 for (let i = 0; i < list.length; i++) {
   const ch = list[i]; hud.textContent = `Drawing ${i + 1} of ${list.length}: ${ch.id}`;
   const gltf = await new Promise(async (ok, bad) => loader.parse(await fromPng(ch.model_png), '', ok, bad));
