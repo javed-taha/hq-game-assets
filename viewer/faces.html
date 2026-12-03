@@ -18,6 +18,10 @@ const base = b ? `https://cdn.jsdelivr.net/gh/javed-taha/hq-game-assets@${b}/` :
 const hud = document.getElementById('hud');
 try {
 const man = await (await fetch(base + 'manifest.json', { cache: 'no-cache' })).json();
+// ?w=<commit of the people-winter branch>: draw each character in its winter clothing, in the colours that branch lists
+const wc = q.get('w'), wbase = wc ? `https://cdn.jsdelivr.net/gh/javed-taha/hq-game-assets@${wc}/` : null;
+const wman = wc ? await (await fetch(wbase + 'manifest.json', { cache: 'no-cache' })).json() : null;
+const winterOf = (id) => wman && wman.characters.find(c => c.id === id);
 let list = man.characters;
 if (q.get('ids')) { const want = q.get('ids').split(','); list = want.map(id => list.find(c => c.id === id)).filter(Boolean); }
 else list = list.slice(Number(q.get('from') || 0), Number(q.get('from') || 0) + Number(q.get('n') || 12));
@@ -32,8 +36,8 @@ const cam = new THREE.PerspectiveCamera(view === 'face' ? 24 : 30, TW / TH, 0.05
 const grid = document.getElementById('grid'), rows = Math.ceil(list.length / cols);
 grid.width = cols * TW; grid.height = rows * (TH + 18); const g2 = grid.getContext('2d'); g2.fillStyle = '#20242a'; g2.fillRect(0, 0, grid.width, grid.height);
 const loader = new GLTFLoader(), tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
-async function fromPng(path) {
-  const img = new Image(); img.crossOrigin = 'anonymous'; await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('Could not load ' + path)); img.src = base + path; });   // onload, not decode(): decode() stalls while the page is hidden
+async function fromPng(path, from = base) {
+  const img = new Image(); img.crossOrigin = 'anonymous'; await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('Could not load ' + path)); img.src = from + path; });   // onload, not decode(): decode() stalls while the page is hidden
   const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
   const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
   const px = g.getImageData(0, 0, c.width, c.height).data, raw = new Uint8Array(px.length / 4 * 3);
@@ -45,15 +49,16 @@ for (const ch of list) { const set = (size === '512' && ch.textures_512) || ch.t
   for (const p of [ch.model_png, ...Object.values(set)]) { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = base + p; } }
 for (let i = 0; i < list.length; i++) {
   const ch = list[i]; hud.textContent = `Drawing ${i + 1} of ${list.length}: ${ch.id}`;
-  const gltf = await new Promise(async (ok, bad) => loader.parse(await fromPng(ch.model_png), '', ok, bad));
+  const wi = winterOf(ch.id);
+  const gltf = await new Promise(async (ok, bad) => loader.parse(wi ? await fromPng(wi.model_png, wbase) : await fromPng(ch.model_png), '', ok, bad));
   const set = (size === '512' && ch.textures_512) || ch.textures, alpha = ch.alpha_parts || ['opacity'], waits = [];
   const tex = (key, srgb) => { const p = (set[key] || ch.textures[key]); if (!p) return null; const t = tl.load(base + p, undefined, undefined, () => {}); waits.push(new Promise(r => { const iv = setInterval(() => { if (t.image && t.image.complete !== false && t.image.width) { clearInterval(iv); r(); } }, 40); setTimeout(() => { clearInterval(iv); r(); }, 8000); }));
     t.flipY = false; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
   gltf.scene.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; const part = o.material.name.split('_').pop();
     const m = new THREE.MeshStandardMaterial({ roughness: 0.72, metalness: 0 }); m.map = tex(part + '_color', true);
     if (!m.map) { m.color.copy(o.material.color); m.roughness = 0.9;
-      const w = man.winter; if (w && w[part]) m.color.set(w[part]);                                // winter clothing: colours from the list
-      if (w && part === 'jacket') { m.map = tl.load(base + w.bands); m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; m.map.colorSpace = THREE.SRGBColorSpace; m.map.flipY = false; } }                      // a part with no picture of its own (winter clothing) keeps the model's own colour
+      const wp = wi && wi.winter_parts[part]; if (wp) m.color.set(wp.color_srgb);                   // winter clothing: this person's own colour for the part
+      if (wp && part === 'jacket') { m.map = tl.load(wbase + wman.bands.path); m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; m.map.colorSpace = THREE.SRGBColorSpace; m.map.flipY = false; } }                      // a part with no picture of its own (winter clothing) keeps the model's own colour
     if (alpha.includes(part)) { m.side = THREE.DoubleSide; m.transparent = true; m.alphaTest = 0.25; m.roughness = 0.9; m.envMapIntensity = 0.4; }
     if (part !== 'opacity' && m.map) { m.normalMap = tex(part + '_normal', false); const r = tex(part + '_rough', false); if (r) { m.roughnessMap = r; m.roughness = 1; } }
     o.material = m; });
