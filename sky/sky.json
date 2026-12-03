@@ -1,0 +1,48 @@
+{
+ "note": "One photographed sky per entry. Show <id>_sky_4k as the background. Light the scene with a directional light from sun_direction in sun_color, and a sky light in sky_color; sun_to_sky_on_flat_ground is how many times brighter the sun's light is than the sky's on level ground, measured from the photograph. If the sky is turned about the y axis, turn sun_direction with it.",
+ "sky": [
+  {
+   "id": "winter_clear",
+   "use": "clear, cold winter day with a low sun",
+   "sky": "sky/winter_clear_sky_4k.webp",
+   "sky_size": [
+    4096,
+    2048
+   ],
+   "env_hdr_png": "sky/winter_clear_env_512.hdr.png",
+   "env_size": [
+    512,
+    256
+   ],
+   "env_note": "Radiance .hdr wrapped in a PNG. The sun's disc is clamped; add the sun as a directional light.",
+   "sun_direction": [
+    0.7682,
+    0.3077,
+    0.5614
+   ],
+   "sun_elevation_deg": 17.9,
+   "sun_azimuth_deg": 36.2,
+   "sun_color_linear": [
+    0.897,
+    0.954,
+    1.0
+   ],
+   "sun_color_srgb": "#f3faff",
+   "sky_color_linear": [
+    0.34,
+    0.534,
+    1.0
+   ],
+   "sky_color_srgb": "#9ec1ff",
+   "zenith_srgb": "#a0b9ff",
+   "horizon_srgb": "#abd1ff",
+   "ground_srgb": "#eaefff",
+   "sun_to_sky_on_flat_ground": 1.35,
+   "sun_facing_to_sky_on_flat_ground": 4.38,
+   "direction_convention": "three.js equirectangular, picture not rotated: u = atan2(z, x)/(2 pi) + 0.5, v = asin(y)/pi + 0.5, y up",
+   "source": "Poly Haven",
+   "source_id": "passendorf_snow",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -10,10 +10,10 @@ def stamp(path):
     return {"path": path, "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}
 
 manifest = {
-    "version": 1,
+    "version": 2,
     "branch": "world",
     "units": "metres",
-    "notes": ("World art for the game: surfaces for winter ground and for building fronts and roofs; trees and a winter sky follow. "
+    "notes": ("World art for the game: surfaces for winter ground and for building fronts and roofs; a winter sky with its light measured; trees follow. "
               "This is a separate branch of the same repository as the characters, clips, engine and vehicles (branch main). "
               "Pin it by its own commit. Pictures load as ordinary pictures; anything else is wrapped in a PNG the same way as on main."),
 }

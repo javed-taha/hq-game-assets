@@ -1,6 +1,6 @@
 # hq-game-assets, branch `world`
 
-World art for a browser game: photographed surfaces for winter ground and for building fronts and roofs. Trees and a winter sky will be added here.
+World art for a browser game: photographed surfaces for winter ground and for building fronts and roofs, and a photographed winter sky with its light measured. Trees will be added here.
 
 This branch is separate from `main` (characters, motion clips, the 3D and physics engines, vehicles) so that each branch stays small enough for the jsDelivr content network, which refuses anything over 50 MB. The two branches share no files. A game pins each branch by its own commit.
 
@@ -9,6 +9,7 @@ This branch is separate from `main` (characters, motion clips, the 3D and physic
 | Folder | Contents |
 | --- | --- |
 | `surfaces/` | Three pictures per surface (`_color`, `_normal`, `_rough`) and `surfaces.json` |
+| `sky/` | One winter sky: the picture for the background, a small full-brightness copy for soft light and reflections, and `sky.json` with the sun's direction and the measured colours |
 | `tools/` | The scripts that made everything here from the published sources |
 | `manifest.json`, `manifest.json.png` | The list of files with sizes and SHA-256 sums; the `.png` is the same list wrapped in a picture (see `tools/pack_png.py`) |
 
@@ -24,6 +25,7 @@ Only art published under an open licence, pictures made by the scripts here, and
 
 ```
 python3 tools/surfaces_photo.py <a work folder for downloads>
+python3 tools/sky.py winter_clear <passendorf_snow_2k.hdr> <passendorf_snow tone-mapped .jpg> passendorf_snow && python3 tools/pack_png.py sky/winter_clear_env_512.hdr
 python3 tools/manifest.py && python3 tools/pack_png.py manifest.json
 ```
 

@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "branch": "world",
  "units": "metres",
- "notes": "World art for the game: surfaces for winter ground and for building fronts and roofs; trees and a winter sky follow. This is a separate branch of the same repository as the characters, clips, engine and vehicles (branch main). Pin it by its own commit. Pictures load as ordinary pictures; anything else is wrapped in a PNG the same way as on main.",
+ "notes": "World art for the game: surfaces for winter ground and for building fronts and roofs; a winter sky with its light measured; trees follow. This is a separate branch of the same repository as the characters, clips, engine and vehicles (branch main). Pin it by its own commit. Pictures load as ordinary pictures; anything else is wrapped in a PNG the same way as on main.",
  "surfaces_note": "Detail pictures made from photographed CC0 surface sets (Poly Haven, ambientCG) by tools/surfaces_photo.py. Multiply <id>_color with the surface's base colour and divide that base colour by mean_linear to keep its brightness. base_srgb is the photograph's own average colour: use it as the base colour where the game has none of its own. tile_m is the size in metres of one repeat, [width, height]. Normal pictures use the ordinary OpenGL convention; load all three the default way (flipped).",
  "surfaces": [
   {
@@ -411,6 +411,52 @@
      "sha256": "0aaa759c19ee58aee6d29a3ed62997b838147741e04b2a8c707aeb253ad1c682"
     }
    }
+  }
+ ],
+ "sky_note": "One photographed sky per entry. Show <id>_sky_4k as the background. Light the scene with a directional light from sun_direction in sun_color, and a sky light in sky_color; sun_to_sky_on_flat_ground is how many times brighter the sun's light is than the sky's on level ground, measured from the photograph. If the sky is turned about the y axis, turn sun_direction with it.",
+ "sky": [
+  {
+   "id": "winter_clear",
+   "use": "clear, cold winter day with a low sun",
+   "sky": "sky/winter_clear_sky_4k.webp",
+   "sky_size": [
+    4096,
+    2048
+   ],
+   "env_hdr_png": "sky/winter_clear_env_512.hdr.png",
+   "env_size": [
+    512,
+    256
+   ],
+   "env_note": "Radiance .hdr wrapped in a PNG. The sun's disc is clamped; add the sun as a directional light.",
+   "sun_direction": [
+    0.7682,
+    0.3077,
+    0.5614
+   ],
+   "sun_elevation_deg": 17.9,
+   "sun_azimuth_deg": 36.2,
+   "sun_color_linear": [
+    0.897,
+    0.954,
+    1.0
+   ],
+   "sun_color_srgb": "#f3faff",
+   "sky_color_linear": [
+    0.34,
+    0.534,
+    1.0
+   ],
+   "sky_color_srgb": "#9ec1ff",
+   "zenith_srgb": "#a0b9ff",
+   "horizon_srgb": "#abd1ff",
+   "ground_srgb": "#eaefff",
+   "sun_to_sky_on_flat_ground": 1.35,
+   "sun_facing_to_sky_on_flat_ground": 4.38,
+   "direction_convention": "three.js equirectangular, picture not rotated: u = atan2(z, x)/(2 pi) + 0.5, v = asin(y)/pi + 0.5, y up",
+   "source": "Poly Haven",
+   "source_id": "passendorf_snow",
+   "licence": "CC0"
   }
  ]
 }
