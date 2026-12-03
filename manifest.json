@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "branch": "people",
  "units": "metres, Y up, characters face +Z, feet at the origin",
  "notes": "More characters for the same game, on their own branch so that each branch stays under the 50 MB limit of the content network. Every entry has the same shape as a character on the main branch, uses the same 80-bone skeleton and plays the same motion clips (the clips are on main). Models carry no embedded pictures; the part of a mesh is the last word of its material name; do not flip pictures vertically; colour pictures are sRGB. Models exist only as model_png: the file byte for byte inside a PNG picture (read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length, little-endian, and the file follows). model_sha256 and model_bytes describe the file you get back. This branch holds the 1,024-pixel pictures and the 512-pixel colour pictures; textures_2k is empty here. New in version 2: each character has role, age, outfit and season; characters_on_main gives role and outfit for the eleven characters on the main branch; face says how to move the face bones.",
@@ -558,6 +558,62 @@
    "season": "any"
   },
   {
+   "id": "construction_male_03",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 445528,
+   "model_sha256": "d6bb537aee10ddb89c8446dfe4362042c7a8b86e0f934f7ddb7aa331bc61be2d",
+   "model_png": "characters/construction_male_03/construction_male_03.glb.png",
+   "model_png_bytes": 211194,
+   "triangles": 9376,
+   "bones": 80,
+   "materials": [
+    "m102_body",
+    "m102_head",
+    "m102_helmet",
+    "m102_tools"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "helmet",
+    "tools"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/construction_male_03/body_color.webp",
+    "body_normal": "characters/construction_male_03/body_normal.webp",
+    "body_rough": "characters/construction_male_03/body_rough.webp",
+    "head_color": "characters/construction_male_03/head_color.webp",
+    "head_normal": "characters/construction_male_03/head_normal.webp",
+    "head_rough": "characters/construction_male_03/head_rough.webp",
+    "helmet_color": "characters/construction_male_03/helmet_color.webp",
+    "helmet_normal": "characters/construction_male_03/helmet_normal.webp",
+    "helmet_rough": "characters/construction_male_03/helmet_rough.webp",
+    "tools_color": "characters/construction_male_03/tools_color.webp",
+    "tools_normal": "characters/construction_male_03/tools_normal.webp",
+    "tools_rough": "characters/construction_male_03/tools_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/construction_male_03/512/body_color.webp",
+    "head_color": "characters/construction_male_03/512/head_color.webp",
+    "helmet_color": "characters/construction_male_03/512/helmet_color.webp",
+    "tools_color": "characters/construction_male_03/512/tools_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 838550,
+    "2k": 0,
+    "512": 73816
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT",
+   "role": "plant",
+   "age": "30s",
+   "outfit": "blue coveralls, tool belt, white hard hat",
+   "season": "any"
+  },
+  {
    "id": "construction_male_04",
    "sex": "m",
    "dress": "workwear",
@@ -661,6 +717,62 @@
    "role": "plant",
    "age": "40s",
    "outfit": "blue coveralls, white hard hat",
+   "season": "any"
+  },
+  {
+   "id": "construction_male_06",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 447984,
+   "model_sha256": "bf6e81bebbdc03889128c4696c21b40f780ec08e312362ef5331979def013450",
+   "model_png": "characters/construction_male_06/construction_male_06.glb.png",
+   "model_png_bytes": 215656,
+   "triangles": 9498,
+   "bones": 80,
+   "materials": [
+    "m105_body",
+    "m105_head",
+    "m105_helmet",
+    "m105_tools"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "helmet",
+    "tools"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/construction_male_06/body_color.webp",
+    "body_normal": "characters/construction_male_06/body_normal.webp",
+    "body_rough": "characters/construction_male_06/body_rough.webp",
+    "head_color": "characters/construction_male_06/head_color.webp",
+    "head_normal": "characters/construction_male_06/head_normal.webp",
+    "head_rough": "characters/construction_male_06/head_rough.webp",
+    "helmet_color": "characters/construction_male_06/helmet_color.webp",
+    "helmet_normal": "characters/construction_male_06/helmet_normal.webp",
+    "helmet_rough": "characters/construction_male_06/helmet_rough.webp",
+    "tools_color": "characters/construction_male_06/tools_color.webp",
+    "tools_normal": "characters/construction_male_06/tools_normal.webp",
+    "tools_rough": "characters/construction_male_06/tools_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/construction_male_06/512/body_color.webp",
+    "head_color": "characters/construction_male_06/512/head_color.webp",
+    "helmet_color": "characters/construction_male_06/512/helmet_color.webp",
+    "tools_color": "characters/construction_male_06/512/tools_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 775408,
+    "2k": 0,
+    "512": 75158
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT",
+   "role": "plant",
+   "age": "30s",
+   "outfit": "blue work jacket and trousers, tool belt, white hard hat",
    "season": "any"
   },
   {
@@ -1208,6 +1320,106 @@
    "season": "any"
   },
   {
+   "id": "female_adult_13",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 394252,
+   "model_sha256": "b80d1dd67839ee69cd893f06a164d79e830286d4ca1e7b18b588d78933289a65",
+   "model_png": "characters/female_adult_13/female_adult_13.glb.png",
+   "model_png_bytes": 205065,
+   "triangles": 8708,
+   "bones": 80,
+   "materials": [
+    "f019_body",
+    "f019_head",
+    "f019_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_13/body_color.webp",
+    "body_normal": "characters/female_adult_13/body_normal.webp",
+    "body_rough": "characters/female_adult_13/body_rough.webp",
+    "head_color": "characters/female_adult_13/head_color.webp",
+    "head_normal": "characters/female_adult_13/head_normal.webp",
+    "head_rough": "characters/female_adult_13/head_rough.webp",
+    "opacity_color": "characters/female_adult_13/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_13/512/body_color.webp",
+    "head_color": "characters/female_adult_13/512/head_color.webp",
+    "opacity_color": "characters/female_adult_13/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 829848,
+    "2k": 0,
+    "512": 163638
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT",
+   "role": "civilian",
+   "age": "30s",
+   "outfit": "grey waistcoat over a dark top, jeans",
+   "season": "any"
+  },
+  {
+   "id": "female_adult_14",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 394988,
+   "model_sha256": "67162945265dc14ffc93a8c82b805e620b1d80b6bca5d72d255fd4777d9a55ca",
+   "model_png": "characters/female_adult_14/female_adult_14.glb.png",
+   "model_png_bytes": 204531,
+   "triangles": 8724,
+   "bones": 80,
+   "materials": [
+    "f017_body",
+    "f017_head",
+    "f017_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_14/body_color.webp",
+    "body_normal": "characters/female_adult_14/body_normal.webp",
+    "body_rough": "characters/female_adult_14/body_rough.webp",
+    "head_color": "characters/female_adult_14/head_color.webp",
+    "head_normal": "characters/female_adult_14/head_normal.webp",
+    "head_rough": "characters/female_adult_14/head_rough.webp",
+    "opacity_color": "characters/female_adult_14/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_14/512/body_color.webp",
+    "head_color": "characters/female_adult_14/512/head_color.webp",
+    "opacity_color": "characters/female_adult_14/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 1228836,
+    "2k": 0,
+    "512": 167958
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT",
+   "role": "civilian",
+   "age": "30s-40s",
+   "outfit": "grey wrap cardigan, dark jeans, boots",
+   "season": "any"
+  },
+  {
    "id": "female_adult_17",
    "sex": "f",
    "dress": "everyday",
@@ -1305,6 +1517,106 @@
    "role": "civilian",
    "age": "20s",
    "outfit": "patterned top, black skirt, heels",
+   "season": "any"
+  },
+  {
+   "id": "male_adult_04",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 382008,
+   "model_sha256": "28fa77c1e555cf46140861e164e9f26c7ccf4502cb803c9b578c421596320a88",
+   "model_png": "characters/male_adult_04/male_adult_04.glb.png",
+   "model_png_bytes": 198676,
+   "triangles": 8684,
+   "bones": 80,
+   "materials": [
+    "m006_body",
+    "m006_head",
+    "m006_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_04/body_color.webp",
+    "body_normal": "characters/male_adult_04/body_normal.webp",
+    "body_rough": "characters/male_adult_04/body_rough.webp",
+    "head_color": "characters/male_adult_04/head_color.webp",
+    "head_normal": "characters/male_adult_04/head_normal.webp",
+    "head_rough": "characters/male_adult_04/head_rough.webp",
+    "opacity_color": "characters/male_adult_04/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_04/512/body_color.webp",
+    "head_color": "characters/male_adult_04/512/head_color.webp",
+    "opacity_color": "characters/male_adult_04/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 950382,
+    "2k": 0,
+    "512": 152940
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT",
+   "role": "civilian",
+   "age": "20s-30s",
+   "outfit": "dark jacket over a hooded top, khaki trousers, trainers",
+   "season": "any"
+  },
+  {
+   "id": "male_adult_05",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 345580,
+   "model_sha256": "792f5aa7920eeed882438f92959c53d60b76b7692c0587f4c640eb55a7038602",
+   "model_png": "characters/male_adult_05/male_adult_05.glb.png",
+   "model_png_bytes": 179132,
+   "triangles": 7836,
+   "bones": 80,
+   "materials": [
+    "m009_body",
+    "m009_head",
+    "m009_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_05/body_color.webp",
+    "body_normal": "characters/male_adult_05/body_normal.webp",
+    "body_rough": "characters/male_adult_05/body_rough.webp",
+    "head_color": "characters/male_adult_05/head_color.webp",
+    "head_normal": "characters/male_adult_05/head_normal.webp",
+    "head_rough": "characters/male_adult_05/head_rough.webp",
+    "opacity_color": "characters/male_adult_05/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_05/512/body_color.webp",
+    "head_color": "characters/male_adult_05/512/head_color.webp",
+    "opacity_color": "characters/male_adult_05/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 1025628,
+    "2k": 0,
+    "512": 156202
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT",
+   "role": "civilian",
+   "age": "40s-50s",
+   "outfit": "tan gilet over a green jacket, brown trousers, boots",
    "season": "any"
   },
   {
@@ -1587,6 +1899,50 @@
    "role": "civilian",
    "age": "20s",
    "outfit": "blue printed T-shirt, jeans",
+   "season": "any"
+  },
+  {
+   "id": "male_adult_17",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 309812,
+   "model_sha256": "72922466316b6ea6cd1b15b19ecae88d5f619f8cc6bd853452ffc1efe53c4500",
+   "model_png": "characters/male_adult_17/male_adult_17.glb.png",
+   "model_png_bytes": 156003,
+   "triangles": 7084,
+   "bones": 80,
+   "materials": [
+    "m022_body",
+    "m022_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/male_adult_17/body_color.webp",
+    "body_normal": "characters/male_adult_17/body_normal.webp",
+    "body_rough": "characters/male_adult_17/body_rough.webp",
+    "head_color": "characters/male_adult_17/head_color.webp",
+    "head_normal": "characters/male_adult_17/head_normal.webp",
+    "head_rough": "characters/male_adult_17/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_17/512/body_color.webp",
+    "head_color": "characters/male_adult_17/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 667768,
+    "2k": 0,
+    "512": 47290
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT",
+   "role": "civilian",
+   "age": "20s-30s",
+   "outfit": "blue and white padded jacket, jeans, white trainers, dark cap",
    "season": "any"
   },
   {

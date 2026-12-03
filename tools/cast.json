@@ -1,62 +1,347 @@
 {
  "note": "Written by hand from looking at every character. role is where the character belongs by dress: office (white collar), plant (blue collar, in the factories), roadside (roadside crew), security, civilian. season 'summer' means the outfit is wrong for a winter street.",
  "characters": {
-  "business_female_04": {"role": "office", "age": "20s-30s", "outfit": "dark pinstripe trouser suit"},
-  "business_male_05": {"role": "office", "age": "30s", "outfit": "charcoal check suit, purple shirt, dark tie"},
-  "business_male_06": {"role": "office", "age": "20s-30s", "outfit": "white shirt, black trousers, no jacket"},
-  "female_adult_05": {"role": "office", "age": "30s", "outfit": "pink blazer, pale blue shirt, jeans, heels (smart casual)"},
-  "female_adult_09": {"role": "office", "age": "50s", "outfit": "taupe cardigan, white blouse, dark trousers (a senior manager)"},
-  "female_adult_15": {"role": "office", "age": "20s-30s", "outfit": "blue blouse, black skirt, boots"},
-  "male_adult_07": {"role": "office", "age": "30s-40s", "outfit": "grey blazer, rust shirt, jeans, brown shoes (smart casual)"},
-  "male_adult_08": {"role": "office", "age": "20s-30s", "outfit": "pale blue shirt, dark trousers, black shoes"},
-  "construction_female_01": {"role": "plant", "age": "30s", "outfit": "blue coveralls, yellow high-visibility vest, white hard hat, gloves"},
-  "construction_male_01": {"role": "plant", "age": "40s", "outfit": "plaid shirt, jeans, tool belt, full face shield and ear defenders (a grinder or welder; the face is hidden)"},
-  "construction_male_02": {"role": "plant", "age": "50s", "outfit": "blue work jacket and trousers, white hard hat (a foreman)"},
-  "construction_male_04": {"role": "plant", "age": "20s", "outfit": "blue bib overalls over a white T-shirt, tool belt, white hard hat"},
-  "construction_male_05": {"role": "plant", "age": "40s", "outfit": "blue coveralls, white hard hat"},
-  "wood_male_01": {"role": "plant", "age": "30s", "outfit": "denim shirt, jeans, cap (stores or maintenance)"},
-  "gardener_male_01": {"role": "plant", "age": "50s", "outfit": "brown work jacket and trousers, yellow rubber boots, gloves (yard and grounds)"},
-  "construction_male_07": {"role": "roadside", "age": "20s-30s", "outfit": "blue coveralls, orange high-visibility vest, orange hard hat"},
-  "construction_male_08": {"role": "roadside", "age": "30s", "outfit": "blue coveralls, yellow high-visibility vest, white hard hat, gloves"},
-  "delivery_male_01": {"role": "roadside", "age": "30s", "outfit": "red plaid flannel shirt, jeans, boots, black knitted hat (a tow driver)"},
-  "security_female_01": {"role": "security", "age": "20s-30s", "outfit": "black uniform, cap"},
-  "female_adult_03": {"role": "civilian", "age": "20s", "outfit": "purple top, dark trousers, flats"},
-  "female_adult_04": {"role": "civilian", "age": "30s", "outfit": "brown leather jacket, khaki trousers, tall boots"},
-  "female_adult_07": {"role": "civilian", "age": "30s", "outfit": "brown belted jacket, jeans, boots"},
-  "female_adult_08": {"role": "civilian", "age": "20s", "outfit": "grey T-shirt, jeans, brown boots"},
-  "female_adult_11": {"role": "civilian", "age": "20s-30s", "outfit": "brown knit dress, tall boots"},
-  "female_adult_17": {"role": "civilian", "age": "20s", "outfit": "green T-shirt, pale jeans, flats"},
-  "female_party_02": {"role": "civilian", "age": "20s", "outfit": "patterned top, black skirt, heels"},
-  "male_adult_06": {"role": "civilian", "age": "20s", "outfit": "red henley, dark jeans, trainers"},
-  "male_adult_09": {"role": "civilian", "age": "30s", "outfit": "dark T-shirt, pale jeans"},
-  "male_adult_10": {"role": "civilian", "age": "20s", "outfit": "red track jacket, dark trousers, white trainers"},
-  "male_adult_11": {"role": "civilian", "age": "20s-30s", "outfit": "dark olive shirt, jeans"},
-  "male_adult_12": {"role": "civilian", "age": "30s", "outfit": "denim jacket, white T-shirt, pale jeans"},
-  "male_adult_16": {"role": "civilian", "age": "20s", "outfit": "blue printed T-shirt, jeans"},
-  "male_adult_20": {"role": "civilian", "age": "30s-40s", "outfit": "brown hooded sweatshirt, dark jeans"},
-  "sports_female_02": {"role": "civilian", "age": "20s", "outfit": "grey vest top, black trousers, trainers (on the way from the gym)"},
-  "sports_male_04": {"role": "civilian", "age": "20s", "outfit": "blue running vest, white shorts", "season": "summer"}
+  "business_female_04": {
+   "role": "office",
+   "age": "20s-30s",
+   "outfit": "dark pinstripe trouser suit"
+  },
+  "business_male_05": {
+   "role": "office",
+   "age": "30s",
+   "outfit": "charcoal check suit, purple shirt, dark tie"
+  },
+  "business_male_06": {
+   "role": "office",
+   "age": "20s-30s",
+   "outfit": "white shirt, black trousers, no jacket"
+  },
+  "female_adult_05": {
+   "role": "office",
+   "age": "30s",
+   "outfit": "pink blazer, pale blue shirt, jeans, heels (smart casual)"
+  },
+  "female_adult_09": {
+   "role": "office",
+   "age": "50s",
+   "outfit": "taupe cardigan, white blouse, dark trousers (a senior manager)"
+  },
+  "female_adult_15": {
+   "role": "office",
+   "age": "20s-30s",
+   "outfit": "blue blouse, black skirt, boots"
+  },
+  "male_adult_07": {
+   "role": "office",
+   "age": "30s-40s",
+   "outfit": "grey blazer, rust shirt, jeans, brown shoes (smart casual)"
+  },
+  "male_adult_08": {
+   "role": "office",
+   "age": "20s-30s",
+   "outfit": "pale blue shirt, dark trousers, black shoes"
+  },
+  "construction_female_01": {
+   "role": "plant",
+   "age": "30s",
+   "outfit": "blue coveralls, yellow high-visibility vest, white hard hat, gloves"
+  },
+  "construction_male_01": {
+   "role": "plant",
+   "age": "40s",
+   "outfit": "plaid shirt, jeans, tool belt, full face shield and ear defenders (a grinder or welder; the face is hidden)"
+  },
+  "construction_male_02": {
+   "role": "plant",
+   "age": "50s",
+   "outfit": "blue work jacket and trousers, white hard hat (a foreman)"
+  },
+  "construction_male_04": {
+   "role": "plant",
+   "age": "20s",
+   "outfit": "blue bib overalls over a white T-shirt, tool belt, white hard hat"
+  },
+  "construction_male_05": {
+   "role": "plant",
+   "age": "40s",
+   "outfit": "blue coveralls, white hard hat"
+  },
+  "wood_male_01": {
+   "role": "plant",
+   "age": "30s",
+   "outfit": "denim shirt, jeans, cap (stores or maintenance)"
+  },
+  "gardener_male_01": {
+   "role": "plant",
+   "age": "50s",
+   "outfit": "brown work jacket and trousers, yellow rubber boots, gloves (yard and grounds)"
+  },
+  "construction_male_07": {
+   "role": "roadside",
+   "age": "20s-30s",
+   "outfit": "blue coveralls, orange high-visibility vest, orange hard hat"
+  },
+  "construction_male_08": {
+   "role": "roadside",
+   "age": "30s",
+   "outfit": "blue coveralls, yellow high-visibility vest, white hard hat, gloves"
+  },
+  "delivery_male_01": {
+   "role": "roadside",
+   "age": "30s",
+   "outfit": "red plaid flannel shirt, jeans, boots, black knitted hat (a tow driver)"
+  },
+  "security_female_01": {
+   "role": "security",
+   "age": "20s-30s",
+   "outfit": "black uniform, cap"
+  },
+  "female_adult_03": {
+   "role": "civilian",
+   "age": "20s",
+   "outfit": "purple top, dark trousers, flats"
+  },
+  "female_adult_04": {
+   "role": "civilian",
+   "age": "30s",
+   "outfit": "brown leather jacket, khaki trousers, tall boots"
+  },
+  "female_adult_07": {
+   "role": "civilian",
+   "age": "30s",
+   "outfit": "brown belted jacket, jeans, boots"
+  },
+  "female_adult_08": {
+   "role": "civilian",
+   "age": "20s",
+   "outfit": "grey T-shirt, jeans, brown boots"
+  },
+  "female_adult_11": {
+   "role": "civilian",
+   "age": "20s-30s",
+   "outfit": "brown knit dress, tall boots"
+  },
+  "female_adult_17": {
+   "role": "civilian",
+   "age": "20s",
+   "outfit": "green T-shirt, pale jeans, flats"
+  },
+  "female_party_02": {
+   "role": "civilian",
+   "age": "20s",
+   "outfit": "patterned top, black skirt, heels"
+  },
+  "male_adult_06": {
+   "role": "civilian",
+   "age": "20s",
+   "outfit": "red henley, dark jeans, trainers"
+  },
+  "male_adult_09": {
+   "role": "civilian",
+   "age": "30s",
+   "outfit": "dark T-shirt, pale jeans"
+  },
+  "male_adult_10": {
+   "role": "civilian",
+   "age": "20s",
+   "outfit": "red track jacket, dark trousers, white trainers"
+  },
+  "male_adult_11": {
+   "role": "civilian",
+   "age": "20s-30s",
+   "outfit": "dark olive shirt, jeans"
+  },
+  "male_adult_12": {
+   "role": "civilian",
+   "age": "30s",
+   "outfit": "denim jacket, white T-shirt, pale jeans"
+  },
+  "male_adult_16": {
+   "role": "civilian",
+   "age": "20s",
+   "outfit": "blue printed T-shirt, jeans"
+  },
+  "male_adult_20": {
+   "role": "civilian",
+   "age": "30s-40s",
+   "outfit": "brown hooded sweatshirt, dark jeans"
+  },
+  "sports_female_02": {
+   "role": "civilian",
+   "age": "20s",
+   "outfit": "grey vest top, black trousers, trainers (on the way from the gym)"
+  },
+  "sports_male_04": {
+   "role": "civilian",
+   "age": "20s",
+   "outfit": "blue running vest, white shorts",
+   "season": "summer"
+  },
+  "construction_male_03": {
+   "role": "plant",
+   "age": "30s",
+   "outfit": "blue coveralls, tool belt, white hard hat"
+  },
+  "construction_male_06": {
+   "role": "plant",
+   "age": "30s",
+   "outfit": "blue work jacket and trousers, tool belt, white hard hat"
+  },
+  "male_adult_17": {
+   "role": "civilian",
+   "age": "20s-30s",
+   "outfit": "blue and white padded jacket, jeans, white trainers, dark cap"
+  },
+  "male_adult_04": {
+   "role": "civilian",
+   "age": "20s-30s",
+   "outfit": "dark jacket over a hooded top, khaki trousers, trainers"
+  },
+  "male_adult_05": {
+   "role": "civilian",
+   "age": "40s-50s",
+   "outfit": "tan gilet over a green jacket, brown trousers, boots"
+  },
+  "female_adult_13": {
+   "role": "civilian",
+   "age": "30s",
+   "outfit": "grey waistcoat over a dark top, jeans"
+  },
+  "female_adult_14": {
+   "role": "civilian",
+   "age": "30s-40s",
+   "outfit": "grey wrap cardigan, dark jeans, boots"
+  }
  },
  "characters_on_main": {
-  "business_male_01": {"role": "office", "outfit": "black suit, white shirt, red tie"},
-  "business_male_02": {"role": "office", "outfit": "navy suit, white shirt, dark tie"},
-  "business_male_03": {"role": "office", "outfit": "dark suit, white shirt, pale green tie"},
-  "business_female_01": {"role": "office", "outfit": "dark trouser suit, white shirt"},
-  "business_female_02": {"role": "office", "outfit": "maroon jacket, dark trousers"},
-  "business_female_03": {"role": "office", "outfit": "taupe skirt suit, heels"},
-  "security_male_01": {"role": "security", "outfit": "grey uniform shirt, black tie, peaked cap"},
-  "male_adult_01": {"role": "civilian", "outfit": "striped polo shirt, shorts, trainers", "season": "summer"},
-  "male_adult_02": {"role": "civilian", "outfit": "cream jumper, dark trousers"},
-  "female_adult_01": {"role": "civilian", "outfit": "pink shirt, jeans"},
-  "female_adult_02": {"role": "civilian", "outfit": "white top, denim skirt, heels", "season": "summer"}
+  "business_male_01": {
+   "role": "office",
+   "outfit": "black suit, white shirt, red tie"
+  },
+  "business_male_02": {
+   "role": "office",
+   "outfit": "navy suit, white shirt, dark tie"
+  },
+  "business_male_03": {
+   "role": "office",
+   "outfit": "dark suit, white shirt, pale green tie"
+  },
+  "business_female_01": {
+   "role": "office",
+   "outfit": "dark trouser suit, white shirt"
+  },
+  "business_female_02": {
+   "role": "office",
+   "outfit": "maroon jacket, dark trousers"
+  },
+  "business_female_03": {
+   "role": "office",
+   "outfit": "taupe skirt suit, heels"
+  },
+  "security_male_01": {
+   "role": "security",
+   "outfit": "grey uniform shirt, black tie, peaked cap"
+  },
+  "male_adult_01": {
+   "role": "civilian",
+   "outfit": "striped polo shirt, shorts, trainers",
+   "season": "summer"
+  },
+  "male_adult_02": {
+   "role": "civilian",
+   "outfit": "cream jumper, dark trousers"
+  },
+  "female_adult_01": {
+   "role": "civilian",
+   "outfit": "pink shirt, jeans"
+  },
+  "female_adult_02": {
+   "role": "civilian",
+   "outfit": "white top, denim skirt, heels",
+   "season": "summer"
+  }
  },
  "face": {
   "note": "Every character on main and on this branch has the same face bones, and nothing uses them yet. Measured by eye on a female and a male character (viewer/facetest.html on main), with the same result. A translation is along the bone's OWN axes: bone.position = rest.position + offset rotated by the bone's rest rotation. A rotation is about the bone's own axis, applied after its rest rotation. Lengths in metres, angles in radians.",
-  "rest": {"Bip01 LEyeBlinkTop": {"translate_own": [0, 0.002, 0]}, "Bip01 REyeBlinkTop": {"translate_own": [0, 0.002, 0]}, "why": "the models' eyes are wide open at rest and look startled; resting the upper lids 2 mm lower fixes that"},
-  "blink": {"bones": ["Bip01 LEyeBlinkTop", "Bip01 REyeBlinkTop"], "translate_own_closed": [0, 0.008, 0], "timing": "close in about 0.07 s, open in about 0.12 s, every 2 to 6 s at random, never both people in a conversation at the same instant"},
-  "smile": {"bones": ["Bip01 LMouthCorner", "Bip01 RMouthCorner"], "translate_own_slight": [0, -0.003, 0], "translate_own_clear": [0, -0.006, 0], "frown_is": "the same with a plus sign"},
-  "jaw": {"bone": "Bip01 MJaw", "rotate_own_axis": "z", "wide_open": 0.2, "talking_range": [0.0, 0.08], "note": "negative closes harder"},
-  "eyes": {"bones": ["Bip01 LEye", "Bip01 REye"], "sideways_axis": "y", "up_down_axis": "z", "down_is_positive_z": true, "limit": 0.35, "note": "the sign for left and right was not pinned down: in code, choose the sign that turns the eye's forward direction toward the target"},
-  "not_yet_measured": ["Bip01 LInnerEyebrow", "Bip01 RInnerEyebrow", "Bip01 MMiddleEyebrow", "Bip01 LOuterEyebrow", "Bip01 ROuterEyebrow", "Bip01 LEyeBlinkBottom", "Bip01 REyeBlinkBottom", "Bip01 MUpperLip", "Bip01 MBottomLip", "Bip01 LCheek", "Bip01 RCheek"]
+  "rest": {
+   "Bip01 LEyeBlinkTop": {
+    "translate_own": [
+     0,
+     0.002,
+     0
+    ]
+   },
+   "Bip01 REyeBlinkTop": {
+    "translate_own": [
+     0,
+     0.002,
+     0
+    ]
+   },
+   "why": "the models' eyes are wide open at rest and look startled; resting the upper lids 2 mm lower fixes that"
+  },
+  "blink": {
+   "bones": [
+    "Bip01 LEyeBlinkTop",
+    "Bip01 REyeBlinkTop"
+   ],
+   "translate_own_closed": [
+    0,
+    0.008,
+    0
+   ],
+   "timing": "close in about 0.07 s, open in about 0.12 s, every 2 to 6 s at random, never both people in a conversation at the same instant"
+  },
+  "smile": {
+   "bones": [
+    "Bip01 LMouthCorner",
+    "Bip01 RMouthCorner"
+   ],
+   "translate_own_slight": [
+    0,
+    -0.003,
+    0
+   ],
+   "translate_own_clear": [
+    0,
+    -0.006,
+    0
+   ],
+   "frown_is": "the same with a plus sign"
+  },
+  "jaw": {
+   "bone": "Bip01 MJaw",
+   "rotate_own_axis": "z",
+   "wide_open": 0.2,
+   "talking_range": [
+    0.0,
+    0.08
+   ],
+   "note": "negative closes harder"
+  },
+  "eyes": {
+   "bones": [
+    "Bip01 LEye",
+    "Bip01 REye"
+   ],
+   "sideways_axis": "y",
+   "up_down_axis": "z",
+   "down_is_positive_z": true,
+   "limit": 0.35,
+   "note": "the sign for left and right was not pinned down: in code, choose the sign that turns the eye's forward direction toward the target"
+  },
+  "not_yet_measured": [
+   "Bip01 LInnerEyebrow",
+   "Bip01 RInnerEyebrow",
+   "Bip01 MMiddleEyebrow",
+   "Bip01 LOuterEyebrow",
+   "Bip01 ROuterEyebrow",
+   "Bip01 LEyeBlinkBottom",
+   "Bip01 REyeBlinkBottom",
+   "Bip01 MUpperLip",
+   "Bip01 MBottomLip",
+   "Bip01 LCheek",
+   "Bip01 RCheek"
+  ]
  }
 }

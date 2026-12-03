@@ -44,7 +44,7 @@ for c in chars:
 chars.sort(key=lambda c: (["office", "plant", "roadside", "security", "civilian"].index(c["role"]), c["id"]))
 
 manifest = {
-    "version": 2, "branch": "people", "units": "metres, Y up, characters face +Z, feet at the origin",
+    "version": 3, "branch": "people", "units": "metres, Y up, characters face +Z, feet at the origin",
     "notes": (
         "More characters for the same game, on their own branch so that each branch stays under the 50 MB limit of the content network. "
         "Every entry has the same shape as a character on the main branch, uses the same 80-bone skeleton and plays the same motion clips "
