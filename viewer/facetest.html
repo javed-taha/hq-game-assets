@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Face bones test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}html,body{margin:0;background:#20242a;color:#e8edf2;font:13px system-ui,sans-serif}#hud{padding:6px 10px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body><div id="hud">Loading…</div><canvas id="grid"></canvas>
+<script type="module">
+// Finds out what each face bone does. One character's face is drawn several times; each tile moves the named bones one way.
+// Address options:  ?b=<commit or branch; default this site's own list>  ?c=<character id>
+//   ?bones=Bip01 LEyeBlinkTop,Bip01 REyeBlinkTop   the bones to move (names as in the model, with spaces)
+//   ?mode=rot (default, radians about the bone's own x, y, z) | pos (metres along the bone's own x, y, z)   ?amt=0.3
+//   ?set=<name>:<rx>,<ry>,<rz>[,<tx>,<ty>,<tz>];<name>:...   instead of the six-way test: draw "rest" and this exact pose
+//   ?cam=eyes|face|mouth|side
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), b = q.get('b');
+const base = b ? `https://cdn.jsdelivr.net/gh/javed-taha/hq-game-assets@${b}/` : '../';
+const hud = document.getElementById('hud');
+try {
+const man = await (await fetch(base + 'manifest.json', { cache: 'no-cache' })).json();
+const ch = man.characters.find(c => c.id === (q.get('c') || man.characters[0].id));
+const TW = 300, TH = 300, cols = 4;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(2); renderer.setSize(TW, TH); renderer.toneMapping = THREE.NeutralToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xb8c2cc);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.8;
+const sun = new THREE.DirectionalLight(0xfff4e6, 2.1); sun.position.set(1.5, 3, 3); scene.add(sun);
+const loader = new GLTFLoader(), tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
+const load = (path) => new Promise((ok, bad) => { const img = new Image(); img.crossOrigin = 'anonymous'; img.onload = () => ok(img); img.onerror = () => bad(new Error('Could not load ' + path)); img.src = base + path; });
+async function fromPng(path) { const img = await load(path);
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+  const px = g.getImageData(0, 0, c.width, c.height).data, raw = new Uint8Array(px.length / 4 * 3);
+  for (let i = 0, j = 0; i < px.length; i += 4) { raw[j++] = px[i]; raw[j++] = px[i + 1]; raw[j++] = px[i + 2]; }
+  const len = (raw[4] | raw[5] << 8 | raw[6] << 16 | raw[7] << 24) >>> 0; return raw.slice(8, 8 + len).buffer; }
+const gltf = await new Promise(async (ok, bad) => loader.parse(await fromPng(ch.model_png), '', ok, bad));
+const alpha = ch.alpha_parts || ['opacity'], waits = [];
+const tex = (key, srgb) => { const p = ch.textures[key]; if (!p) return null; const t = new THREE.Texture(); waits.push(load(p).then(img => { t.image = img; t.needsUpdate = true; }));
+  t.flipY = false; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+gltf.scene.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; const part = o.material.name.split('_').pop();
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.72, metalness: 0 }); m.map = tex(part + '_color', true);
+  if (alpha.includes(part)) { m.side = THREE.DoubleSide; m.transparent = true; m.alphaTest = 0.25; m.roughness = 0.9; m.envMapIntensity = 0.4; }
+  if (part !== 'opacity') { m.normalMap = tex(part + '_normal', false); const r = tex(part + '_rough', false); if (r) { m.roughnessMap = r; m.roughness = 1; } }
+  o.material = m; });
+scene.add(gltf.scene); await Promise.all(waits); gltf.scene.updateMatrixWorld(true);
+const bone = (n) => gltf.scene.getObjectByName(n.replace(/ /g, '_')) || gltf.scene.getObjectByName(n);
+const head = bone('Bip01 Head'), hp = new THREE.Vector3(); head.getWorldPosition(hp);
+const le = bone('Bip01 LEye'), ep = new THREE.Vector3(); if (le) le.getWorldPosition(ep); else ep.copy(hp).add(new THREE.Vector3(0, 0.08, 0.08));
+const mj = bone('Bip01 MUpperLip'), mp = new THREE.Vector3(); if (mj) mj.getWorldPosition(mp); else mp.copy(hp);
+const cams = { eyes: [[0.04, ep.y + 0.01, ep.z + 0.5], [0, ep.y, ep.z], 16], face: [[0.12, hp.y + 0.07, hp.z + 0.95], [0, hp.y + 0.075, hp.z + 0.02], 20],
+  mouth: [[0.04, mp.y, mp.z + 0.5], [0, mp.y - 0.01, mp.z], 18], side: [[0.6, ep.y, ep.z + 0.25], [0, ep.y - 0.02, ep.z], 20] };
+const cv = cams[q.get('cam') || 'face'];
+const cam = new THREE.PerspectiveCamera(cv[2], TW / TH, 0.02, 20); cam.position.set(...cv[0]); cam.lookAt(...cv[1]);
+const names = (q.get('bones') || 'Bip01 LEyeBlinkTop,Bip01 REyeBlinkTop').split(',');
+const mode = q.get('mode') || 'rot', amt = Number(q.get('amt') || 0.3);
+let tiles;
+if (q.get('set')) { const pose = q.get('set').split(';').map(s => { const [n, v] = s.split(':'); return [n, v.split(',').map(Number)]; });
+  tiles = [['rest', []], ['set', pose]]; }
+else tiles = [['rest', []], ...['x', 'y', 'z'].flatMap((ax, i) => [1, -1].map(sg => [`${mode} ${sg > 0 ? '+' : '-'}${ax} ${amt}`, names.map(n => { const v = [0, 0, 0, 0, 0, 0]; v[(mode === 'pos' ? 3 : 0) + i] = sg * amt; return [n, v]; })]))];
+const grid = document.getElementById('grid'); grid.width = cols * TW; grid.height = Math.ceil(tiles.length / cols) * (TH + 18);
+const g2 = grid.getContext('2d'); g2.fillStyle = '#20242a'; g2.fillRect(0, 0, grid.width, grid.height);
+const rest = new Map(); gltf.scene.traverse(o => { if (o.isBone) rest.set(o, [o.quaternion.clone(), o.position.clone()]); });
+const missing = names.filter(n => !bone(n));
+for (let i = 0; i < tiles.length; i++) {
+  for (const [o, [qq, pp]] of rest) { o.quaternion.copy(qq); o.position.copy(pp); }
+  for (const [n, v] of tiles[i][1]) { const o = bone(n); if (!o) continue;
+    o.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(v[0] || 0, v[1] || 0, v[2] || 0)));
+    if (v.length > 3) o.position.add(new THREE.Vector3(v[3] || 0, v[4] || 0, v[5] || 0).applyQuaternion(rest.get(o)[0])); }
+  gltf.scene.updateMatrixWorld(true); renderer.render(scene, cam); await new Promise(r => setTimeout(r, 20)); renderer.render(scene, cam);
+  const x = (i % cols) * TW, y = Math.floor(i / cols) * (TH + 18);
+  g2.drawImage(renderer.domElement, x, y + 18, TW, TH); g2.fillStyle = '#e8edf2'; g2.font = '13px system-ui'; g2.fillText(tiles[i][0], x + 4, y + 13);
+}
+const lb = bone(names[0]); hud.textContent = `${ch.id} · ${names.join(', ')} · ${mode} ${amt}` + (missing.length ? ' · MISSING: ' + missing.join(', ') : '') + (lb ? ` · local position of first bone: ${lb.position.toArray().map(v => v.toFixed(4)).join(', ')} · parent scale ${lb.parent.getWorldScale(new THREE.Vector3()).x.toFixed(4)}` : '');
+} catch (e) { hud.textContent = 'Failed: ' + (e && e.message || e); console.error(e); }
+</script></body></html>
