@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "branch": "people-2k",
  "notes": "Full-detail (2,048-pixel) colour pictures for the characters on the people branch: body_color and head_color. Load them only at high quality and only for characters near the camera; everything else about a character (model, bumps, roughness, the 1,024 and 512-pixel pictures) is on the people branch. Same rules: sRGB, do not flip vertically. Source: Microsoft Rocketbox Avatar Library, MIT.",
  "textures_2k": {
@@ -75,6 +75,18 @@
     "sha256": "cb0a04aaee5ef72eec19ca0294bb49fe8d89699f0afe6582eda80b7d71e587b0"
    }
   },
+  "construction_male_03": {
+   "body_color": {
+    "path": "characters/construction_male_03/2k/body_color.webp",
+    "bytes": 415134,
+    "sha256": "ba051b186a4bd9d205b8454f5df4ba710ea6845c8a81699fc6008d84ee9012b5"
+   },
+   "head_color": {
+    "path": "characters/construction_male_03/2k/head_color.webp",
+    "bytes": 348384,
+    "sha256": "d9c4b6228ea2523ba8ee3259fab296034854997d24b97989510fa49243ca6dcc"
+   }
+  },
   "construction_male_04": {
    "body_color": {
     "path": "characters/construction_male_04/2k/body_color.webp",
@@ -97,6 +109,18 @@
     "path": "characters/construction_male_05/2k/head_color.webp",
     "bytes": 374336,
     "sha256": "a7de1465a7a5f40857f2fc98cbebe6d41dad73e43ad60cdf21060599b68ed3e1"
+   }
+  },
+  "construction_male_06": {
+   "body_color": {
+    "path": "characters/construction_male_06/2k/body_color.webp",
+    "bytes": 342090,
+    "sha256": "6aad25806176f9c5d0fde5551009bf34da92b581f5abc699a3c69c64cba07765"
+   },
+   "head_color": {
+    "path": "characters/construction_male_06/2k/head_color.webp",
+    "bytes": 271258,
+    "sha256": "2df942cb5a4944bc546e2a67f941855b74664c4b5a400a46cd36d4a4c103fafe"
    }
   },
   "construction_male_07": {
@@ -219,6 +243,30 @@
     "sha256": "681c5a85238562cb8ef06292a79eb9de3d64c63d988a8772dffd3e6720966bc9"
    }
   },
+  "female_adult_13": {
+   "body_color": {
+    "path": "characters/female_adult_13/2k/body_color.webp",
+    "bytes": 378212,
+    "sha256": "f4a378be86ebf999c20b81a1625a70cf0670646631575f5e5e2e2c63ebcb82b7"
+   },
+   "head_color": {
+    "path": "characters/female_adult_13/2k/head_color.webp",
+    "bytes": 363226,
+    "sha256": "2b61f330bb4138ebcf97da61e09e790fa9fcb4a2561b64964dff200a26f1a966"
+   }
+  },
+  "female_adult_14": {
+   "body_color": {
+    "path": "characters/female_adult_14/2k/body_color.webp",
+    "bytes": 861130,
+    "sha256": "4fcec6bc753764fe251778ca5ea67582320d731ac299f742099273a898f2094e"
+   },
+   "head_color": {
+    "path": "characters/female_adult_14/2k/head_color.webp",
+    "bytes": 379062,
+    "sha256": "a2d250263f4e54a06608ad43d5abec364f73d51855d264f7ee7768b0f5dd6fdb"
+   }
+  },
   "female_adult_15": {
    "body_color": {
     "path": "characters/female_adult_15/2k/body_color.webp",
@@ -265,6 +313,30 @@
     "path": "characters/gardener_male_01/2k/head_color.webp",
     "bytes": 544086,
     "sha256": "0a31fc37d8a5ca6ffdd388956a2ddfd3038dcc046c88f3e783f93e5165e7c115"
+   }
+  },
+  "male_adult_04": {
+   "body_color": {
+    "path": "characters/male_adult_04/2k/body_color.webp",
+    "bytes": 319380,
+    "sha256": "9368dd794717f7d1fb6fead1658f2b7af23293c3f3bfb235f91a48d08ee6f86b"
+   },
+   "head_color": {
+    "path": "characters/male_adult_04/2k/head_color.webp",
+    "bytes": 471880,
+    "sha256": "e7ecb28c338adf68da1bc280dae6252b69c41711d461a2309ba5f8dedce9fb8e"
+   }
+  },
+  "male_adult_05": {
+   "body_color": {
+    "path": "characters/male_adult_05/2k/body_color.webp",
+    "bytes": 485562,
+    "sha256": "7c256554ab88644f7a7ffc48f2eed7b2b16fdd209f5c7fcf0f43b212716ef45a"
+   },
+   "head_color": {
+    "path": "characters/male_adult_05/2k/head_color.webp",
+    "bytes": 557578,
+    "sha256": "84d8747dc46c19f735ea21f62bb87303507b0a0d764b11e9d09196189b9d8621"
    }
   },
   "male_adult_06": {
@@ -361,6 +433,18 @@
     "path": "characters/male_adult_16/2k/head_color.webp",
     "bytes": 372630,
     "sha256": "28ddb7afd3c72a0d2851432db696101c7d69675f8af6c40a6485c51d421bfb93"
+   }
+  },
+  "male_adult_17": {
+   "body_color": {
+    "path": "characters/male_adult_17/2k/body_color.webp",
+    "bytes": 430756,
+    "sha256": "1020dfd41902e77f2c996f9d9954a66888c1fb8f0f4a427a4faeb623601b169c"
+   },
+   "head_color": {
+    "path": "characters/male_adult_17/2k/head_color.webp",
+    "bytes": 348522,
+    "sha256": "1f2d00ab56fec7598bb301382828af5dc75f56d2a71aece3db6cb5a88e7d7025"
    }
   },
   "male_adult_20": {
