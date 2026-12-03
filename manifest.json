@@ -1,0 +1,1297 @@
+{
+ "version": 1,
+ "branch": "people-winter",
+ "notes": "Winter clothing for the characters on the main and people branches. Each model here is the SAME character model as on its own branch (origin says which), byte for byte the same body, head and hair, with extra parts added to the same skinned mesh: jacket (a padded jacket to the hip), gloves, hat (a knitted hat) and scarf. Not every character has every part: someone who already wears a jacket, a hard hat or a cap does not get another. A part is a mesh whose material name ends in _jacket, _gloves, _hat or _scarf. Use this model in place of the character's usual one, keep its usual pictures for body, head and opacity, and show the winter parts only when the person is outdoors in winter: hide them indoors and in summer. Winter parts have no pictures of their own. Give each a plain matte material in the colour listed (sRGB). The jacket also takes the quilting picture 'bands' as its colour map, multiplied by the colour, repeating in both directions, not flipped: its texture coordinates run once per quilted band. The jacket and gloves are the character's own surface pushed outward with the same bone weights, so they follow every clip; the hat is fixed to the head bone and the scarf to the neck bone. Colours were chosen per person as a set (jacket, hat, scarf, gloves): do not shuffle or tint them. Characters with season 'summer' are not listed; keep them indoors or out of the game in winter.",
+ "bands": {
+  "path": "winter/puffer_bands.webp",
+  "bytes": 134,
+  "sha256": "db5b0fa0baddde54c2ddd37c4234c4a6a8bb9aab12a40efa9b5f2c0680747fa5"
+ },
+ "characters": [
+  {
+   "id": "business_male_01",
+   "origin": "main",
+   "model_png": "characters/business_male_01/business_male_01.glb.png",
+   "model_png_bytes": 233731,
+   "model_bytes": 474796,
+   "model_sha256": "1fde5b64b7d95bf6cbd9e85c90e810aa3d319f902fb00ee442a920d90af32dd4",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1241
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1778
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "business_male_02",
+   "origin": "main",
+   "model_png": "characters/business_male_02/business_male_02.glb.png",
+   "model_png_bytes": 233181,
+   "model_bytes": 471872,
+   "model_sha256": "c52affc0bfbc2a735f9fe60435e189b1466136620f148f3cfedac053e959c050",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#1c2a44",
+     "color_name": "navy",
+     "triangles": 1291
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1690
+    },
+    "scarf": {
+     "color_srgb": "#6d1f2a",
+     "color_name": "burgundy",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "business_male_03",
+   "origin": "main",
+   "model_png": "characters/business_male_03/business_male_03.glb.png",
+   "model_png_bytes": 239003,
+   "model_bytes": 507456,
+   "model_sha256": "563ef8a2a12f7e6d621d636543191b35a403f0cb8fc28fab6e1918d3caf907e5",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#33363b",
+     "color_name": "charcoal",
+     "triangles": 1364
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1762
+    },
+    "scarf": {
+     "color_srgb": "#b08a5b",
+     "color_name": "camel",
+     "triangles": 320
+    },
+    "hat": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 360
+    }
+   }
+  },
+  {
+   "id": "business_male_05",
+   "origin": "people",
+   "model_png": "characters/business_male_05/business_male_05.glb.png",
+   "model_png_bytes": 222897,
+   "model_bytes": 465256,
+   "model_sha256": "29bb6f7bf867f2b4b0a74b160f38b3a6eaf2a0d53d6e0975d552d0b7eaaedd83",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1362
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1672
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "business_male_06",
+   "origin": "people",
+   "model_png": "characters/business_male_06/business_male_06.glb.png",
+   "model_png_bytes": 200054,
+   "model_bytes": 449992,
+   "model_sha256": "946b8f2b158bd420b3a69fd81dd29a41ad4bd264b5a98896794e4a5581eb1226",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#1c2a44",
+     "color_name": "navy",
+     "triangles": 1228
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1704
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    },
+    "hat": {
+     "color_srgb": "#6d1f2a",
+     "color_name": "burgundy",
+     "triangles": 360
+    }
+   }
+  },
+  {
+   "id": "business_female_01",
+   "origin": "main",
+   "model_png": "characters/business_female_01/business_female_01.glb.png",
+   "model_png_bytes": 290066,
+   "model_bytes": 593552,
+   "model_sha256": "c2c3085fddaef58d02a4cbc06b4c6538388657443361b4e397b06c8979555b04",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1952
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1742
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "business_female_02",
+   "origin": "main",
+   "model_png": "characters/business_female_02/business_female_02.glb.png",
+   "model_png_bytes": 274727,
+   "model_bytes": 568088,
+   "model_sha256": "94eb4621517b6be86a310e828dc1bd2ec0f4eea402790e3fdccd82bd49d12bf2",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#b08a5b",
+     "color_name": "camel",
+     "triangles": 1562
+    },
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1704
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    },
+    "hat": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 360
+    }
+   }
+  },
+  {
+   "id": "business_female_03",
+   "origin": "main",
+   "model_png": "characters/business_female_03/business_female_03.glb.png",
+   "model_png_bytes": 275282,
+   "model_bytes": 551304,
+   "model_sha256": "ade3ac9c2b1305225b880e8a52d0bd4ca570562e0120c162a960eed95a66aedf",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#6d1f2a",
+     "color_name": "burgundy",
+     "triangles": 1452
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1726
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "business_female_04",
+   "origin": "people",
+   "model_png": "characters/business_female_04/business_female_04.glb.png",
+   "model_png_bytes": 262346,
+   "model_bytes": 523472,
+   "model_sha256": "c3e1c2cbbd1300d0bb11ffa812410b72beb8c84caa8b1cc5e34644f8dc1e6e40",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1570
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1742
+    },
+    "scarf": {
+     "color_srgb": "#b08a5b",
+     "color_name": "camel",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_05",
+   "origin": "people",
+   "model_png": "characters/female_adult_05/female_adult_05.glb.png",
+   "model_png_bytes": 275905,
+   "model_bytes": 566468,
+   "model_sha256": "341d9b56002f96087ee667dc54ec450a6f8640b9b0392e4f449b0a2da7e28d94",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#1c2a44",
+     "color_name": "navy",
+     "triangles": 1718
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1706
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    },
+    "hat": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 360
+    }
+   }
+  },
+  {
+   "id": "female_adult_09",
+   "origin": "people",
+   "model_png": "characters/female_adult_09/female_adult_09.glb.png",
+   "model_png_bytes": 266407,
+   "model_bytes": 579548,
+   "model_sha256": "e217efea9468d0054896030e86dff124206c4575e1e5a35c1c9dcaf7b593ad99",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#33363b",
+     "color_name": "charcoal",
+     "triangles": 1823
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1872
+    },
+    "scarf": {
+     "color_srgb": "#6d1f2a",
+     "color_name": "burgundy",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_15",
+   "origin": "people",
+   "model_png": "characters/female_adult_15/female_adult_15.glb.png",
+   "model_png_bytes": 291325,
+   "model_bytes": 619884,
+   "model_sha256": "02257592b574140e382dbaee5808cf581c2d7b580a66eb805c4efc69d791d30a",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#b08a5b",
+     "color_name": "camel",
+     "triangles": 1476
+    },
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1822
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    },
+    "hat": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 360
+    }
+   }
+  },
+  {
+   "id": "male_adult_07",
+   "origin": "people",
+   "model_png": "characters/male_adult_07/male_adult_07.glb.png",
+   "model_png_bytes": 229543,
+   "model_bytes": 487060,
+   "model_sha256": "5bd51312d9cbc255469cfdf5cfaa5ac17dc6ee00e81f4964ef325d7bf1e3a1d4",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#4a5233",
+     "color_name": "olive",
+     "triangles": 1618
+    },
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1654
+    },
+    "scarf": {
+     "color_srgb": "#b79a6c",
+     "color_name": "tan",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_08",
+   "origin": "people",
+   "model_png": "characters/male_adult_08/male_adult_08.glb.png",
+   "model_png_bytes": 218316,
+   "model_bytes": 476160,
+   "model_sha256": "b74e8ec196d543bfc64cf58d47c9e32e9b2460a36ee9a21977a27c784353ada3",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#1c2a44",
+     "color_name": "navy",
+     "triangles": 1381
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1646
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    },
+    "hat": {
+     "color_srgb": "#33363b",
+     "color_name": "charcoal",
+     "triangles": 360
+    }
+   }
+  },
+  {
+   "id": "security_male_01",
+   "origin": "main",
+   "model_png": "characters/security_male_01/security_male_01.glb.png",
+   "model_png_bytes": 265799,
+   "model_bytes": 581848,
+   "model_sha256": "cc12b99dda5507870bf574c3211058d2488244d77a445f0cb647ba2040f51a5b",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1504
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1552
+    }
+   }
+  },
+  {
+   "id": "security_female_01",
+   "origin": "people",
+   "model_png": "characters/security_female_01/security_female_01.glb.png",
+   "model_png_bytes": 275027,
+   "model_bytes": 559760,
+   "model_sha256": "3f9418525f8d45bd65b9e1a6761f033b99564519b78e189fca45d024b8b647c7",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1532
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1744
+    }
+   }
+  },
+  {
+   "id": "construction_female_01",
+   "origin": "people",
+   "model_png": "characters/construction_female_01/construction_female_01.glb.png",
+   "model_png_bytes": 276122,
+   "model_bytes": 551768,
+   "model_sha256": "aa4fabb7d31e62c105b4d4462317f8289a8374e9499aa73402c5354c15d90d5f",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#23395b",
+     "color_name": "work_blue",
+     "triangles": 2135
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1526
+    }
+   }
+  },
+  {
+   "id": "construction_male_01",
+   "origin": "people",
+   "model_png": "characters/construction_male_01/construction_male_01.glb.png",
+   "model_png_bytes": 277625,
+   "model_bytes": 624576,
+   "model_sha256": "84511c28340b1064fa0e10c812aa3a78b34763c641512f875e8085c78c4d7e75",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#23395b",
+     "color_name": "work_blue",
+     "triangles": 994
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1656
+    }
+   }
+  },
+  {
+   "id": "construction_male_02",
+   "origin": "people",
+   "model_png": "characters/construction_male_02/construction_male_02.glb.png",
+   "model_png_bytes": 214285,
+   "model_bytes": 438324,
+   "model_sha256": "d988cf080e9c5931f5cb3d88de4e849d5754c421496bd5416a8245673438efe0",
+   "winter_parts": {
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1684
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "construction_male_03",
+   "origin": "people",
+   "model_png": "characters/construction_male_03/construction_male_03.glb.png",
+   "model_png_bytes": 263527,
+   "model_bytes": 570148,
+   "model_sha256": "981ba646c3de93a430ccdf9e7e1415cf385e9eac1262d3797b52349ef4d7fee3",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#23395b",
+     "color_name": "work_blue",
+     "triangles": 1242
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1701
+    }
+   }
+  },
+  {
+   "id": "construction_male_04",
+   "origin": "people",
+   "model_png": "characters/construction_male_04/construction_male_04.glb.png",
+   "model_png_bytes": 288607,
+   "model_bytes": 609424,
+   "model_sha256": "dd458262d3ab9cdc67838973efaa5b233047fb0a6029b23ea3eba9c6ebf36f37",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#23395b",
+     "color_name": "work_blue",
+     "triangles": 1753
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1554
+    }
+   }
+  },
+  {
+   "id": "construction_male_05",
+   "origin": "people",
+   "model_png": "characters/construction_male_05/construction_male_05.glb.png",
+   "model_png_bytes": 234464,
+   "model_bytes": 467488,
+   "model_sha256": "6e14e74e263a8248737c1b3f2a7714159a96225878068c7407fc5339f4609ce1",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#23395b",
+     "color_name": "work_blue",
+     "triangles": 1322
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1684
+    }
+   }
+  },
+  {
+   "id": "construction_male_06",
+   "origin": "people",
+   "model_png": "characters/construction_male_06/construction_male_06.glb.png",
+   "model_png_bytes": 243961,
+   "model_bytes": 530060,
+   "model_sha256": "50304ab09517bb5754f021ec0d35c59f135bd5475d64f1c42a0b7dd014c00322",
+   "winter_parts": {
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1674
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "wood_male_01",
+   "origin": "people",
+   "model_png": "characters/wood_male_01/wood_male_01.glb.png",
+   "model_png_bytes": 210473,
+   "model_bytes": 431420,
+   "model_sha256": "73127cf103bc03c2c4cf101af936a1ceecceb4ac49028d711be42626f6a6e676",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#4a5233",
+     "color_name": "olive",
+     "triangles": 1320
+    },
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1668
+    }
+   }
+  },
+  {
+   "id": "gardener_male_01",
+   "origin": "people",
+   "model_png": "characters/gardener_male_01/gardener_male_01.glb.png",
+   "model_png_bytes": 191883,
+   "model_bytes": 403912,
+   "model_sha256": "20ff29d0afdeb65b7301b2b53fa03e66f9ab5d5d92933e69a69abb2c284b5966",
+   "winter_parts": {
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1508
+    },
+    "scarf": {
+     "color_srgb": "#b79a6c",
+     "color_name": "tan",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "construction_male_07",
+   "origin": "people",
+   "model_png": "characters/construction_male_07/construction_male_07.glb.png",
+   "model_png_bytes": 231374,
+   "model_bytes": 488120,
+   "model_sha256": "3e91d2dd5d5979248e1b3d4ee54911526ac91ffa9912f1fb3cdf61373ad83083",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#ff6a13",
+     "color_name": "hivis_orange",
+     "triangles": 1492
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1671
+    }
+   }
+  },
+  {
+   "id": "construction_male_08",
+   "origin": "people",
+   "model_png": "characters/construction_male_08/construction_male_08.glb.png",
+   "model_png_bytes": 262246,
+   "model_bytes": 542044,
+   "model_sha256": "2a47647e2756458c96f505bea3853b2d7a19878f57a429db71aad50c5251539e",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#d2e31a",
+     "color_name": "hivis_yellow",
+     "triangles": 2131
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1510
+    }
+   }
+  },
+  {
+   "id": "delivery_male_01",
+   "origin": "people",
+   "model_png": "characters/delivery_male_01/delivery_male_01.glb.png",
+   "model_png_bytes": 198416,
+   "model_bytes": 424344,
+   "model_sha256": "838c84507e833e739cac2ca574da1288e83d52b2012893a2be2909977ab3c34a",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1014
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1656
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_01",
+   "origin": "main",
+   "model_png": "characters/female_adult_01/female_adult_01.glb.png",
+   "model_png_bytes": 285716,
+   "model_bytes": 566132,
+   "model_sha256": "29d36007b395489c5672f44ea10ac1cd2305ab222b5d7e9250982146800062e5",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#6d1f2a",
+     "color_name": "burgundy",
+     "triangles": 2031
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1596
+    },
+    "hat": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_03",
+   "origin": "people",
+   "model_png": "characters/female_adult_03/female_adult_03.glb.png",
+   "model_png_bytes": 312182,
+   "model_bytes": 617936,
+   "model_sha256": "83bd730962334554dc4b844bec6ee948b50667eb0cf05313287c1410c216b5b8",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 2195
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1592
+    },
+    "hat": {
+     "color_srgb": "#6d1f2a",
+     "color_name": "burgundy",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_04",
+   "origin": "people",
+   "model_png": "characters/female_adult_04/female_adult_04.glb.png",
+   "model_png_bytes": 244178,
+   "model_bytes": 521276,
+   "model_sha256": "68b0a691268fc9746243c10ce73b34770892564d79d6c58e554cf36aa8c8e2a5",
+   "winter_parts": {
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1719
+    },
+    "hat": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#b79a6c",
+     "color_name": "tan",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_07",
+   "origin": "people",
+   "model_png": "characters/female_adult_07/female_adult_07.glb.png",
+   "model_png_bytes": 231338,
+   "model_bytes": 476052,
+   "model_sha256": "f3ef3cd192b4336c120beff4e6ae0af0c26dc32210650440b8d19275929d2547",
+   "winter_parts": {
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1742
+    },
+    "hat": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_08",
+   "origin": "people",
+   "model_png": "characters/female_adult_08/female_adult_08.glb.png",
+   "model_png_bytes": 265427,
+   "model_bytes": 531844,
+   "model_sha256": "e4ada45b80bc125cbaa19bddb6133ababa7a2d0940d15b94875050083223cfc3",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#1f4634",
+     "color_name": "forest",
+     "triangles": 1524
+    },
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1604
+    },
+    "hat": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_11",
+   "origin": "people",
+   "model_png": "characters/female_adult_11/female_adult_11.glb.png",
+   "model_png_bytes": 289906,
+   "model_bytes": 632184,
+   "model_sha256": "2c10a76fa60c6dfbcfee9cd7cf09e0e11ab57a934ec389f25cfa3e0d8ad38093",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#b08a5b",
+     "color_name": "camel",
+     "triangles": 1645
+    },
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1732
+    },
+    "hat": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_13",
+   "origin": "people",
+   "model_png": "characters/female_adult_13/female_adult_13.glb.png",
+   "model_png_bytes": 287130,
+   "model_bytes": 584144,
+   "model_sha256": "8e111c48b9e98ed13b1945c60bb3825a0ed1cf42f7c967405d6a7074ab3e05c3",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#1f5b62",
+     "color_name": "teal",
+     "triangles": 2017
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1624
+    },
+    "hat": {
+     "color_srgb": "#1c2a44",
+     "color_name": "navy",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_14",
+   "origin": "people",
+   "model_png": "characters/female_adult_14/female_adult_14.glb.png",
+   "model_png_bytes": 287986,
+   "model_bytes": 586632,
+   "model_sha256": "0c34c7e12d476ead798307852c48014fcce81e14eed37dad740f80cb4f1e37f9",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#33363b",
+     "color_name": "charcoal",
+     "triangles": 1919
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1762
+    },
+    "hat": {
+     "color_srgb": "#c2962e",
+     "color_name": "mustard",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#33363b",
+     "color_name": "charcoal",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_adult_17",
+   "origin": "people",
+   "model_png": "characters/female_adult_17/female_adult_17.glb.png",
+   "model_png_bytes": 262530,
+   "model_bytes": 532036,
+   "model_sha256": "3fdb3f11a38fb14dfe4acbfab930a2aa6f091b0ed76e262509bb50a50cf26365",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#a3202a",
+     "color_name": "red",
+     "triangles": 1606
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1604
+    },
+    "hat": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "female_party_02",
+   "origin": "people",
+   "model_png": "characters/female_party_02/female_party_02.glb.png",
+   "model_png_bytes": 291024,
+   "model_bytes": 611664,
+   "model_sha256": "6a434aa4a051b92e7e4c0ff1ba41bc5005d3247bf0a05de4f402f5e8da227665",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1618
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1608
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "sports_female_02",
+   "origin": "people",
+   "model_png": "characters/sports_female_02/sports_female_02.glb.png",
+   "model_png_bytes": 270626,
+   "model_bytes": 556888,
+   "model_sha256": "3faa4e8f511022fe42113b9b1d4471332f7f59f4d6f848d35f803b436897101e",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#1f5b62",
+     "color_name": "teal",
+     "triangles": 1853
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1605
+    },
+    "hat": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_02",
+   "origin": "main",
+   "model_png": "characters/male_adult_02/male_adult_02.glb.png",
+   "model_png_bytes": 216377,
+   "model_bytes": 448372,
+   "model_sha256": "c4e02c2560e62fbfb365c5435399e7df4ecc24de9c69a5f7ec3ad9af86199e74",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#4a5233",
+     "color_name": "olive",
+     "triangles": 886
+    },
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1620
+    },
+    "hat": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#b79a6c",
+     "color_name": "tan",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_04",
+   "origin": "people",
+   "model_png": "characters/male_adult_04/male_adult_04.glb.png",
+   "model_png_bytes": 229936,
+   "model_bytes": 462756,
+   "model_sha256": "c7c9ee409b58e39b52cf8cad51a01b9aa523c8aba7cccc45fb7f50cb34ec1086",
+   "winter_parts": {
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1648
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_05",
+   "origin": "people",
+   "model_png": "characters/male_adult_05/male_adult_05.glb.png",
+   "model_png_bytes": 215339,
+   "model_bytes": 442832,
+   "model_sha256": "00235c6921f0faabfb9ff35e180da032e944a4e31e639b4e99780c14cd428272",
+   "winter_parts": {
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1669
+    },
+    "hat": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#b79a6c",
+     "color_name": "tan",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_06",
+   "origin": "people",
+   "model_png": "characters/male_adult_06/male_adult_06.glb.png",
+   "model_png_bytes": 226644,
+   "model_bytes": 470992,
+   "model_sha256": "cf2b7086494c8e281c6d6ab143ab347d7250befabac625816206a617324fb637",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#33363b",
+     "color_name": "charcoal",
+     "triangles": 1131
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1605
+    },
+    "hat": {
+     "color_srgb": "#c2962e",
+     "color_name": "mustard",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#33363b",
+     "color_name": "charcoal",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_09",
+   "origin": "people",
+   "model_png": "characters/male_adult_09/male_adult_09.glb.png",
+   "model_png_bytes": 232801,
+   "model_bytes": 463316,
+   "model_sha256": "379c2b506c94de5c4d86d2838b78747c2af420728ecd303ba01573e93a5dc363",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1194
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1554
+    },
+    "hat": {
+     "color_srgb": "#33363b",
+     "color_name": "charcoal",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_10",
+   "origin": "people",
+   "model_png": "characters/male_adult_10/male_adult_10.glb.png",
+   "model_png_bytes": 229210,
+   "model_bytes": 464476,
+   "model_sha256": "ba6eda9a745cea92d379f1348190000ff8afcfe37d2e78b37b118f7bc2b7dd54",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#1c2a44",
+     "color_name": "navy",
+     "triangles": 935
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1654
+    },
+    "hat": {
+     "color_srgb": "#6d1f2a",
+     "color_name": "burgundy",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#d8cfb8",
+     "color_name": "cream",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_11",
+   "origin": "people",
+   "model_png": "characters/male_adult_11/male_adult_11.glb.png",
+   "model_png_bytes": 217320,
+   "model_bytes": 434604,
+   "model_sha256": "fcd2189534b9529994e8291fd18df51afcc51a3908968e91cc223c8a9a908d03",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#1f4634",
+     "color_name": "forest",
+     "triangles": 1205
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1550
+    },
+    "hat": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_12",
+   "origin": "people",
+   "model_png": "characters/male_adult_12/male_adult_12.glb.png",
+   "model_png_bytes": 214512,
+   "model_bytes": 436436,
+   "model_sha256": "b330aeb765fdfe6d7060274214ea90044e53e387f014f24c8f45b0d607ba2f10",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#6d1f2a",
+     "color_name": "burgundy",
+     "triangles": 996
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1728
+    },
+    "hat": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_16",
+   "origin": "people",
+   "model_png": "characters/male_adult_16/male_adult_16.glb.png",
+   "model_png_bytes": 228058,
+   "model_bytes": 455056,
+   "model_sha256": "757c1409d77d537e9aa38bbce1b737ee81a12f67e264fa231aaef34b1fc874d1",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#a3202a",
+     "color_name": "red",
+     "triangles": 1346
+    },
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1554
+    },
+    "hat": {
+     "color_srgb": "#33363b",
+     "color_name": "charcoal",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_17",
+   "origin": "people",
+   "model_png": "characters/male_adult_17/male_adult_17.glb.png",
+   "model_png_bytes": 188742,
+   "model_bytes": 395044,
+   "model_sha256": "d9789a8471a2d4893f280ca3f58f0d8a79d27bda4e5900ddbd3b8c5a6366d76a",
+   "winter_parts": {
+    "gloves": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 1686
+    },
+    "scarf": {
+     "color_srgb": "#8b8f96",
+     "color_name": "grey",
+     "triangles": 320
+    }
+   }
+  },
+  {
+   "id": "male_adult_20",
+   "origin": "people",
+   "model_png": "characters/male_adult_20/male_adult_20.glb.png",
+   "model_png_bytes": 210674,
+   "model_bytes": 458104,
+   "model_sha256": "d3fa6290864e9615c7f304352d85d54dadb796e448bc0ea04df558cb74c3f5c8",
+   "winter_parts": {
+    "jacket": {
+     "color_srgb": "#4a5233",
+     "color_name": "olive",
+     "triangles": 1426
+    },
+    "gloves": {
+     "color_srgb": "#5a4032",
+     "color_name": "brown",
+     "triangles": 1600
+    },
+    "hat": {
+     "color_srgb": "#15161a",
+     "color_name": "black",
+     "triangles": 360
+    },
+    "scarf": {
+     "color_srgb": "#b79a6c",
+     "color_name": "tan",
+     "triangles": 320
+    }
+   }
+  }
+ ]
+}
