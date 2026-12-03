@@ -55,7 +55,7 @@ const M = car.materials, ao = tex(M.palette.ao_map, { channel: 1 }), lin = (c) =
 const lamps = {};
 const make = {
   palette: () => { const orm = tex(M.palette.roughness_metalness_map, { strip: true });
-    return new THREE.MeshStandardMaterial({ map: tex(M.palette.map, { srgb: true, strip: true }), roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: 1, aoMap: ao }); },
+    return new THREE.MeshStandardMaterial({ map: tex(M.palette.map, { srgb: true, strip: true }), roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: 1, aoMap: ao, aoMapIntensity: Number(q.get('ao') ?? M.palette.ao_intensity ?? 1) }); },
   paint1: () => new THREE.MeshPhysicalMaterial({ color: lin(preset.paint1), metalness: M.paint1.metalness, roughness: M.paint1.roughness, clearcoat: M.paint1.clearcoat, clearcoatRoughness: M.paint1.clearcoat_roughness, aoMap: ao }),
   paint2: () => new THREE.MeshPhysicalMaterial({ color: lin(preset.paint2), metalness: M.paint2.metalness, roughness: M.paint2.roughness, clearcoat: M.paint2.clearcoat, clearcoatRoughness: M.paint2.clearcoat_roughness, aoMap: ao }),
   glass: () => new THREE.MeshStandardMaterial({ color: lin(M.glass.color), transparent: true, opacity: M.glass.opacity, roughness: M.glass.roughness, metalness: 0, depthWrite: false }),
@@ -97,5 +97,5 @@ addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.up
 renderer.setAnimationLoop(() => { const dt = clock.getDelta();
   if (state.roll) for (const w of ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr']) { const s = node(w + '_spin'); if (s) s.rotation.x += dt * 6; }
   renderer.render(scene, cam); });
-window.__ready = true;
+window.__dbg = { THREE, scene, gltf, built, lamps, car, cam, ctl, renderer }; window.__ready = true;
 </script></body></html>

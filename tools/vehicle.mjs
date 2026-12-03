@@ -207,7 +207,8 @@ const LODS = [
 const facts = { source_triangles: Math.round(srcTris), lods: [] };
 for (const spec of LODS) {
   const { doc, tris, report } = build(spec.level, spec);
-  await doc.transform(prune(), dedup(), quantize({ quantizePosition: 14, quantizeNormal: 10, quantizeTexcoord: 12 }));
+  // keepAttributes: without it, prune() throws away UV sets that no embedded picture uses, and these models embed none.
+  await doc.transform(prune({ keepAttributes: true }), dedup(), quantize({ quantizePosition: 14, quantizeNormal: 10, quantizeTexcoord: 12, cleanup: false }), prune({ keepAttributes: true }), dedup());
   const file = `${outDir}/car_concept_lod${spec.level}.glb`; const bytes = await io.writeBinary(doc); fs.writeFileSync(file, bytes);
   const r = doc.getRoot();
   facts.lods.push({ level: spec.level, use: spec.use, file: `car_concept_lod${spec.level}.glb`, bytes: bytes.length, triangles: tris,
