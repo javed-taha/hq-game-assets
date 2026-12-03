@@ -1,0 +1,17 @@
+# Credits
+
+The pictures in `surfaces/` are made by `tools/surfaces_photo.py` from photographed surface sets published under CC0 by Poly Haven and ambientCG. CC0 asks for no credit; the sources are named here anyway.
+
+| Asset | Source | Licence | Changes made |
+| --- | --- | --- | --- |
+| `surfaces/snow_*` | Poly Haven: `snow_02` (https://polyhaven.com/a/snow_02) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/snow_trodden_*` | Poly Haven: `snow_03` (https://polyhaven.com/a/snow_03) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/snow_tracks_*` | Poly Haven: `snow_05` (https://polyhaven.com/a/snow_05) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/road_snow_*` | Poly Haven: `asphalt_snow` (https://polyhaven.com/a/asphalt_snow) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/gritted_*` | Poly Haven: `snow_floor` (https://polyhaven.com/a/snow_floor) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/ice_*` | ambientCG: `Ice003` (https://ambientcg.com/a/Ice003) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/brick_*` | Poly Haven: `red_brick_03` (https://polyhaven.com/a/red_brick_03) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/cladding_*` | Poly Haven: `box_profile_metal_sheet` (https://polyhaven.com/a/box_profile_metal_sheet) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/corrugated_*` | Poly Haven: `corrugated_iron` (https://polyhaven.com/a/corrugated_iron) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/factory_wall_*` | Poly Haven: `factory_wall` (https://polyhaven.com/a/factory_wall) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |
+| `surfaces/roof_tiles_*` | Poly Haven: `grey_roof_01` (https://polyhaven.com/a/grey_roof_01) | CC0 | Resized to 1,024 pixels; colour divided by its own average so it can be laid over a base colour; converted to WebP |

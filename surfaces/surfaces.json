@@ -1,0 +1,225 @@
+{
+ "note": "Detail pictures made from photographed CC0 surface sets (Poly Haven, ambientCG) by tools/surfaces_photo.py. Multiply <id>_color with the surface's base colour and divide that base colour by mean_linear to keep its brightness. base_srgb is the photograph's own average colour: use it as the base colour where the game has none of its own. tile_m is the size in metres of one repeat, [width, height]. Normal pictures use the ordinary OpenGL convention; load all three the default way (flipped).",
+ "surfaces": [
+  {
+   "id": "snow",
+   "tile_m": [
+    2.0,
+    2.0
+   ],
+   "use": "fresh snow: lawns, open ground, roofs, tops of hedges and cars",
+   "mean_linear": [
+    0.84,
+    0.84,
+    0.84
+   ],
+   "base_srgb": "#eef2f7",
+   "color": "surfaces/snow_color.webp",
+   "normal": "surfaces/snow_normal.webp",
+   "rough": "surfaces/snow_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "snow_02",
+   "licence": "CC0"
+  },
+  {
+   "id": "snow_trodden",
+   "tile_m": [
+    2.0,
+    2.0
+   ],
+   "use": "thin, worn snow with ground showing: trodden paths across lawns, under trees, around benches",
+   "mean_linear": [
+    0.536,
+    0.536,
+    0.536
+   ],
+   "base_srgb": "#d6d8d4",
+   "color": "surfaces/snow_trodden_color.webp",
+   "normal": "surfaces/snow_trodden_normal.webp",
+   "rough": "surfaces/snow_trodden_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "snow_03",
+   "licence": "CC0"
+  },
+  {
+   "id": "snow_tracks",
+   "tile_m": [
+    3.0,
+    3.0
+   ],
+   "use": "snow with tyre tracks running along the picture: car park lanes, lay-bys, the edges of roads",
+   "mean_linear": [
+    0.54,
+    0.54,
+    0.54
+   ],
+   "base_srgb": "#dcdfe1",
+   "color": "surfaces/snow_tracks_color.webp",
+   "normal": "surfaces/snow_tracks_normal.webp",
+   "rough": "surfaces/snow_tracks_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "snow_05",
+   "licence": "CC0"
+  },
+  {
+   "id": "road_snow",
+   "tile_m": [
+    2.0,
+    2.0
+   ],
+   "use": "ploughed road and car park: asphalt showing through packed snow",
+   "mean_linear": [
+    0.319,
+    0.319,
+    0.318
+   ],
+   "base_srgb": "#7e7a7d",
+   "color": "surfaces/road_snow_color.webp",
+   "normal": "surfaces/road_snow_normal.webp",
+   "rough": "surfaces/road_snow_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "asphalt_snow",
+   "licence": "CC0"
+  },
+  {
+   "id": "gritted",
+   "tile_m": [
+    2.0,
+    2.0
+   ],
+   "use": "cleared and gritted hard ground: plaza, pavements, building entrances",
+   "mean_linear": [
+    0.477,
+    0.477,
+    0.477
+   ],
+   "base_srgb": "#6b6b67",
+   "color": "surfaces/gritted_color.webp",
+   "normal": "surfaces/gritted_normal.webp",
+   "rough": "surfaces/gritted_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "snow_floor",
+   "licence": "CC0"
+  },
+  {
+   "id": "ice",
+   "tile_m": [
+    2.0,
+    2.0
+   ],
+   "use": "ice patches on roads and paths (slippery)",
+   "mean_linear": [
+    0.149,
+    0.15,
+    0.15
+   ],
+   "base_srgb": "#b7cbd2",
+   "color": "surfaces/ice_color.webp",
+   "normal": "surfaces/ice_normal.webp",
+   "rough": "surfaces/ice_rough.webp",
+   "source": "ambientCG",
+   "source_id": "Ice003",
+   "licence": "CC0"
+  },
+  {
+   "id": "brick",
+   "tile_m": [
+    1.0,
+    1.0
+   ],
+   "use": "office and plant walls: brick",
+   "mean_linear": [
+    0.185,
+    0.184,
+    0.183
+   ],
+   "base_srgb": "#6e5951",
+   "color": "surfaces/brick_color.webp",
+   "normal": "surfaces/brick_normal.webp",
+   "rough": "surfaces/brick_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "red_brick_03",
+   "licence": "CC0"
+  },
+  {
+   "id": "cladding",
+   "tile_m": [
+    2.0,
+    2.0
+   ],
+   "use": "plant walls and pitched roofs: box-profile steel sheet",
+   "mean_linear": [
+    0.636,
+    0.633,
+    0.628
+   ],
+   "base_srgb": "#6a2617",
+   "color": "surfaces/cladding_color.webp",
+   "normal": "surfaces/cladding_normal.webp",
+   "rough": "surfaces/cladding_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "box_profile_metal_sheet",
+   "licence": "CC0"
+  },
+  {
+   "id": "corrugated",
+   "tile_m": [
+    1.12,
+    1.12
+   ],
+   "use": "sheds, canopies, fences: corrugated steel",
+   "mean_linear": [
+    0.686,
+    0.686,
+    0.686
+   ],
+   "base_srgb": "#aab3af",
+   "color": "surfaces/corrugated_color.webp",
+   "normal": "surfaces/corrugated_normal.webp",
+   "rough": "surfaces/corrugated_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "corrugated_iron",
+   "licence": "CC0"
+  },
+  {
+   "id": "factory_wall",
+   "tile_m": [
+    3.0,
+    3.0
+   ],
+   "use": "long plant walls: ribbed steel panels",
+   "mean_linear": [
+    0.455,
+    0.455,
+    0.454
+   ],
+   "base_srgb": "#63774d",
+   "color": "surfaces/factory_wall_color.webp",
+   "normal": "surfaces/factory_wall_normal.webp",
+   "rough": "surfaces/factory_wall_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "factory_wall",
+   "licence": "CC0"
+  },
+  {
+   "id": "roof_tiles",
+   "tile_m": [
+    8.0,
+    8.0
+   ],
+   "use": "pitched office roofs: grey interlocking tiles",
+   "mean_linear": [
+    0.315,
+    0.314,
+    0.315
+   ],
+   "base_srgb": "#5d5c58",
+   "color": "surfaces/roof_tiles_color.webp",
+   "normal": "surfaces/roof_tiles_normal.webp",
+   "rough": "surfaces/roof_tiles_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "grey_roof_01",
+   "licence": "CC0"
+  }
+ ]
+}
