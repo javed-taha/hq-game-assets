@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>World art check</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}html,body{margin:0;height:100%;background:#cfd6dd;color:#16202a;font:14px system-ui,sans-serif}
+#hud{position:fixed;left:12px;top:10px;background:#fff;color:#16202a;padding:8px 10px;border-radius:6px;line-height:1.6;max-width:46ch}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body><div id="hud">Loading…</div>
+<script type="module">
+// A small page for judging the world branch by eye: the winter sky, the snow ground, and the trees, lit as the sky's own measurements say.
+// Address options:  ?c=<commit of the world branch>  ?t=all|<tree id>  ?lod=0|1|2  ?snow=0  ?view=walk|wide|close|top  ?ground=<surface id>
+// Materials are built from the manifest exactly as its notes describe, so this page is also a worked example for a game.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const q = new URLSearchParams(location.search), commit = q.get('c') || 'world';
+const base = `https://cdn.jsdelivr.net/gh/javed-taha/hq-game-assets@${commit}/`;
+const hud = document.getElementById('hud');
+try {
+const man = await (await fetch(base + 'manifest.json', { cache: 'no-cache' })).json();
+const sky = man.sky[0], lod = Number(q.get('lod') || 0), withSnow = q.get('snow') !== '0';
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = Number(q.get('exp') || 1); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+const hex = (h) => new THREE.Color(h);
+
+// the sky: background picture, soft light and reflections from the same picture, the sun as its own light
+const skyTex = await loader.loadAsync(base + sky.sky); skyTex.mapping = THREE.EquirectangularReflectionMapping; skyTex.colorSpace = THREE.SRGBColorSpace;
+scene.background = skyTex; scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(skyTex).texture; scene.environmentIntensity = Number(q.get('env') || 0.55);
+const sd = new THREE.Vector3(...sky.sun_direction);
+const sun = new THREE.DirectionalLight(hex(sky.sun_color_srgb), Number(q.get('sun') || 3.2)); sun.position.copy(sd).multiplyScalar(60); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
+Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 160 }); scene.add(sun);
+scene.add(new THREE.HemisphereLight(hex(sky.sky_color_srgb), hex(sky.ground_srgb), Number(q.get('hemi') || 0.9)));
+
+// a surface from the manifest: the detail picture times a base colour divided by the picture's own average
+const surf = (id) => man.surfaces.find(s => s.id === id);
+function surfaceMaterial(id, baseHex, sizeX, sizeY, extra = {}) {
+  const s = surf(id), rep = (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(sizeX / s.tile_m[0], sizeY / s.tile_m[1]); t.anisotropy = 8; return t; };
+  const map = rep(loader.load(base + s.color)); map.colorSpace = THREE.SRGBColorSpace;
+  const c = hex(baseHex || s.base_srgb); c.r /= s.mean_linear[0]; c.g /= s.mean_linear[1]; c.b /= s.mean_linear[2];
+  return new THREE.MeshStandardMaterial({ map, color: c, normalMap: rep(loader.load(base + s.normal)), roughnessMap: rep(loader.load(base + s.rough)), roughness: 1, metalness: 0, ...extra });
+}
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), surfaceMaterial(q.get('ground') || 'snow', null, 400, 400));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const person = new THREE.Mesh(new THREE.CapsuleGeometry(0.25, 1.3, 4, 12), new THREE.MeshStandardMaterial({ color: 0x2b3a55, roughness: 0.8 }));
+person.position.set(2.5, 0.9, 3); person.castShadow = true; scene.add(person);          // someone 1.8 m tall, for scale
+
+async function fromPng(path, sha) {   // the same route a game must use: a PNG picture that holds the file's bytes
+  const img = new Image(); img.crossOrigin = 'anonymous'; img.src = base + path; await img.decode();
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+  const px = g.getImageData(0, 0, c.width, c.height).data, raw = new Uint8Array(px.length / 4 * 3);
+  for (let i = 0, j = 0; i < px.length; i += 4) { raw[j++] = px[i]; raw[j++] = px[i + 1]; raw[j++] = px[i + 2]; }
+  if (String.fromCharCode(raw[0], raw[1], raw[2], raw[3]) !== 'HQB1') throw new Error('Not a wrapped file: ' + path);
+  const len = (raw[4] | raw[5] << 8 | raw[6] << 16 | raw[7] << 24) >>> 0, buf = raw.slice(8, 8 + len).buffer;
+  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (h !== sha) throw new Error('Checksum mismatch: ' + path);
+  return buf;
+}
+const pic = (path) => { const t = loader.load(base + path); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; return t; };
+const cache = {};
+function materialFor(tree, name) {
+  const key = tree.species + ':' + name; if (cache[key]) return cache[key];
+  const m = tree.materials[name]; let mat;
+  if (m.surface) { mat = surfaceMaterial(m.surface, m.base_srgb, 1, 1); for (const k of ['map', 'normalMap', 'roughnessMap']) { mat[k].flipY = false; mat[k].repeat.set(1 / surf(m.surface).tile_m[0], 1 / surf(m.surface).tile_m[1]); } }
+  else mat = new THREE.MeshStandardMaterial({ map: pic(m.color), alphaTest: m.alpha_cutoff, side: THREE.DoubleSide, alphaToCoverage: true, roughness: 0.85, metalness: 0,
+    color: hex(q.get('frost') === '1' && m.frost_tint_srgb ? '#ffffff' : (m.tint_srgb || '#ffffff')) });
+  if (q.get('frost') === '1' && name === 'twigs') mat.color.setRGB(3.2, 3.3, 3.5);                                                   // hoar frost: the same twigs, lightened
+  return (cache[key] = mat);
+}
+const want = q.get('t') || 'all', trees = man.trees.filter(t => want === 'all' || t.id === want);
+let tris = 0, calls = 0; const gl = new GLTFLoader();
+for (let i = 0; i < trees.length; i++) {
+  const t = trees[i], l = t.lods.find(x => x.lod === lod);
+  const gltf = await new Promise(async (ok, bad) => gl.parse(await fromPng(l.glb_png, l.sha256), '', ok, bad));
+  gltf.scene.traverse(o => { if (!o.isMesh) return; const n = o.material.name; o.material = materialFor(t, n); o.castShadow = true; o.receiveShadow = true; tris += o.geometry.index.count / 3; calls++; });
+  const snow = gltf.scene.getObjectByName('snow'); if (snow) snow.visible = withSnow;
+  if (trees.length > 1) gltf.scene.position.set((i % 5 - 2) * 13, 0, -Math.floor(i / 5) * 16 - 6);
+  gltf.scene.rotation.y = i * 1.3; scene.add(gltf.scene);
+}
+const one = trees.length === 1, H = one ? trees[0].height_m : 14;
+const cam = new THREE.PerspectiveCamera(Number(q.get('fov') || 50), innerWidth / innerHeight, 0.1, 600);
+const views = { walk: [[3, 1.7, 16], [0, H * 0.42, -6]], wide: [[10, 6, 34], [0, 5, -12]], close: [[1.5, 1.7, 5], [0, 2.6, 0]], top: [[0.1, 40, 4], [0, 0, -10]], up: [[1.2, 1.2, 2.2], [0, H * 0.7, 0]] };
+const v = views[q.get('view')] || (one ? [[H * 0.25, 1.7, H * 1.25], [0, H * 0.45, 0]] : views.walk);
+cam.position.set(...v[0]); const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(...v[1]); ctl.update();
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+hud.textContent = `${trees.map(t => t.id).join(', ')} · level ${lod} · ${Math.round(tris).toLocaleString()} triangles in ${calls} parts · sun ${sky.sun_elevation_deg}° up · commit ${commit.slice(0, 7)}`;
+window.__dbg = { scene, cam, renderer, man };
+renderer.setAnimationLoop(() => renderer.render(scene, cam));
+} catch (e) { hud.textContent = 'Failed: ' + (e && e.message || e); console.error(e); }
+</script></body></html>
