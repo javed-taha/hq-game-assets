@@ -1,0 +1,639 @@
+{
+ "note": "Winter trees grown by tools/trees.py. Every model: y up, metres, origin where the trunk meets the ground. Parts: trunk, cards (and cards_side on spruce), snow. Hide the snow part for a tree without snow. The models hold no pictures: give each material the pictures listed under materials. 'surface' names a surface in this branch's surfaces list (use it with base_srgb as the base colour). Card materials are cut-outs: draw both sides, use the alpha cut-off given, and switch on alpha-to-coverage if the renderer has multisampling, so thin twigs do not shimmer. Use lod0 within about 25 m, lod1 to about 70 m, lod2 beyond. Each tree is one model, so many copies can be drawn as instances; turn and scale copies a little so no two look alike.",
+ "trees": [
+  {
+   "id": "elm_a",
+   "species": "elm",
+   "variant": "a",
+   "height_m": 13.23,
+   "spread_m": 12.9,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/elm_a/elm_a_lod0.glb.png",
+     "triangles": 4966,
+     "triangles_by_part": {
+      "trunk": 4004,
+      "cards": 512,
+      "snow": 450
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/elm_a/elm_a_lod1.glb.png",
+     "triangles": 3112,
+     "triangles_by_part": {
+      "trunk": 2534,
+      "cards": 128,
+      "snow": 450
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/elm_a/elm_a_lod2.glb.png",
+     "triangles": 478,
+     "triangles_by_part": {
+      "trunk": 414,
+      "cards": 64
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.345,
+    "height_m": 4.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_furrowed",
+     "base_srgb": "#5b5148",
+     "tile_m": 1.0
+    },
+    "twigs": {
+     "color": "trees/twigs_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "tint_srgb": "#ffffff",
+     "frost_tint_srgb": "#e6ebf0"
+    },
+    "snow": {
+     "surface": "snow",
+     "base_srgb": "#eef2f7"
+    }
+   }
+  },
+  {
+   "id": "elm_b",
+   "species": "elm",
+   "variant": "b",
+   "height_m": 14.03,
+   "spread_m": 13.63,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/elm_b/elm_b_lod0.glb.png",
+     "triangles": 4966,
+     "triangles_by_part": {
+      "trunk": 4004,
+      "cards": 512,
+      "snow": 450
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/elm_b/elm_b_lod1.glb.png",
+     "triangles": 3112,
+     "triangles_by_part": {
+      "trunk": 2534,
+      "cards": 128,
+      "snow": 450
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/elm_b/elm_b_lod2.glb.png",
+     "triangles": 478,
+     "triangles_by_part": {
+      "trunk": 414,
+      "cards": 64
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.345,
+    "height_m": 4.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_furrowed",
+     "base_srgb": "#5b5148",
+     "tile_m": 1.0
+    },
+    "twigs": {
+     "color": "trees/twigs_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "tint_srgb": "#ffffff",
+     "frost_tint_srgb": "#e6ebf0"
+    },
+    "snow": {
+     "surface": "snow",
+     "base_srgb": "#eef2f7"
+    }
+   }
+  },
+  {
+   "id": "poplar_a",
+   "species": "poplar",
+   "variant": "a",
+   "height_m": 16.56,
+   "spread_m": 6.65,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/poplar_a/poplar_a_lod0.glb.png",
+     "triangles": 4840,
+     "triangles_by_part": {
+      "trunk": 4004,
+      "cards": 620,
+      "snow": 216
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/poplar_a/poplar_a_lod1.glb.png",
+     "triangles": 3166,
+     "triangles_by_part": {
+      "trunk": 2794,
+      "cards": 156,
+      "snow": 216
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/poplar_a/poplar_a_lod2.glb.png",
+     "triangles": 1282,
+     "triangles_by_part": {
+      "trunk": 1204,
+      "cards": 78
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.241,
+    "height_m": 4.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_smooth",
+     "base_srgb": "#b9b7a6",
+     "tile_m": 1.0
+    },
+    "twigs": {
+     "color": "trees/twigs_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "tint_srgb": "#ffffff",
+     "frost_tint_srgb": "#e6ebf0"
+    },
+    "snow": {
+     "surface": "snow",
+     "base_srgb": "#eef2f7"
+    }
+   }
+  },
+  {
+   "id": "poplar_b",
+   "species": "poplar",
+   "variant": "b",
+   "height_m": 16.61,
+   "spread_m": 6.63,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/poplar_b/poplar_b_lod0.glb.png",
+     "triangles": 4834,
+     "triangles_by_part": {
+      "trunk": 4004,
+      "cards": 620,
+      "snow": 210
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/poplar_b/poplar_b_lod1.glb.png",
+     "triangles": 3160,
+     "triangles_by_part": {
+      "trunk": 2794,
+      "cards": 156,
+      "snow": 210
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/poplar_b/poplar_b_lod2.glb.png",
+     "triangles": 1282,
+     "triangles_by_part": {
+      "trunk": 1204,
+      "cards": 78
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.241,
+    "height_m": 4.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_smooth",
+     "base_srgb": "#b9b7a6",
+     "tile_m": 1.0
+    },
+    "twigs": {
+     "color": "trees/twigs_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "tint_srgb": "#ffffff",
+     "frost_tint_srgb": "#e6ebf0"
+    },
+    "snow": {
+     "surface": "snow",
+     "base_srgb": "#eef2f7"
+    }
+   }
+  },
+  {
+   "id": "birch_a",
+   "species": "birch",
+   "variant": "a",
+   "height_m": 12.72,
+   "spread_m": 7.17,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/birch_a/birch_a_lod0.glb.png",
+     "triangles": 5210,
+     "triangles_by_part": {
+      "trunk": 4552,
+      "cards": 580,
+      "snow": 78
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/birch_a/birch_a_lod1.glb.png",
+     "triangles": 3372,
+     "triangles_by_part": {
+      "trunk": 3148,
+      "cards": 146,
+      "snow": 78
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/birch_a/birch_a_lod2.glb.png",
+     "triangles": 1286,
+     "triangles_by_part": {
+      "trunk": 1212,
+      "cards": 74
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.149,
+    "height_m": 4.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_smooth",
+     "base_srgb": "#dedbd0",
+     "tile_m": 1.0
+    },
+    "twigs": {
+     "color": "trees/twigs_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "tint_srgb": "#ffffff",
+     "frost_tint_srgb": "#e6ebf0"
+    },
+    "snow": {
+     "surface": "snow",
+     "base_srgb": "#eef2f7"
+    }
+   }
+  },
+  {
+   "id": "birch_b",
+   "species": "birch",
+   "variant": "b",
+   "height_m": 12.49,
+   "spread_m": 6.97,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/birch_b/birch_b_lod0.glb.png",
+     "triangles": 5216,
+     "triangles_by_part": {
+      "trunk": 4552,
+      "cards": 580,
+      "snow": 84
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/birch_b/birch_b_lod1.glb.png",
+     "triangles": 3378,
+     "triangles_by_part": {
+      "trunk": 3148,
+      "cards": 146,
+      "snow": 84
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/birch_b/birch_b_lod2.glb.png",
+     "triangles": 1286,
+     "triangles_by_part": {
+      "trunk": 1212,
+      "cards": 74
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.149,
+    "height_m": 4.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_smooth",
+     "base_srgb": "#dedbd0",
+     "tile_m": 1.0
+    },
+    "twigs": {
+     "color": "trees/twigs_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "tint_srgb": "#ffffff",
+     "frost_tint_srgb": "#e6ebf0"
+    },
+    "snow": {
+     "surface": "snow",
+     "base_srgb": "#eef2f7"
+    }
+   }
+  },
+  {
+   "id": "spruce_tall_a",
+   "species": "spruce",
+   "variant": "a",
+   "height_m": 13.1,
+   "spread_m": 6.99,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod0.glb.png",
+     "triangles": 2556,
+     "triangles_by_part": {
+      "trunk": 260,
+      "cards": 1012,
+      "cards_side": 312,
+      "snow": 972
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod1.glb.png",
+     "triangles": 998,
+     "triangles_by_part": {
+      "trunk": 84,
+      "cards": 384,
+      "cards_side": 170,
+      "snow": 360
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod2.glb.png",
+     "triangles": 124,
+     "triangles_by_part": {
+      "trunk": 32,
+      "cards": 92
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.228,
+    "height_m": 3.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_pine",
+     "base_srgb": "#4e4239",
+     "tile_m": 1.0
+    },
+    "needles": {
+     "color": "trees/spruce_fan_color.webp",
+     "alpha_cutoff": 0.45,
+     "double_sided": true
+    },
+    "needles_side": {
+     "color": "trees/spruce_side_color.webp",
+     "alpha_cutoff": 0.45,
+     "double_sided": true
+    },
+    "needles_snow": {
+     "color": "trees/spruce_snow_color.webp",
+     "alpha_cutoff": 0.5,
+     "double_sided": true
+    }
+   }
+  },
+  {
+   "id": "spruce_tall_b",
+   "species": "spruce",
+   "variant": "b",
+   "height_m": 13.1,
+   "spread_m": 7.04,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod0.glb.png",
+     "triangles": 2556,
+     "triangles_by_part": {
+      "trunk": 260,
+      "cards": 1012,
+      "cards_side": 312,
+      "snow": 972
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod1.glb.png",
+     "triangles": 1008,
+     "triangles_by_part": {
+      "trunk": 84,
+      "cards": 384,
+      "cards_side": 180,
+      "snow": 360
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod2.glb.png",
+     "triangles": 124,
+     "triangles_by_part": {
+      "trunk": 32,
+      "cards": 92
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.228,
+    "height_m": 3.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_pine",
+     "base_srgb": "#4e4239",
+     "tile_m": 1.0
+    },
+    "needles": {
+     "color": "trees/spruce_fan_color.webp",
+     "alpha_cutoff": 0.45,
+     "double_sided": true
+    },
+    "needles_side": {
+     "color": "trees/spruce_side_color.webp",
+     "alpha_cutoff": 0.45,
+     "double_sided": true
+    },
+    "needles_snow": {
+     "color": "trees/spruce_snow_color.webp",
+     "alpha_cutoff": 0.5,
+     "double_sided": true
+    }
+   }
+  },
+  {
+   "id": "spruce_young_a",
+   "species": "spruce",
+   "variant": "a",
+   "height_m": 6.1,
+   "spread_m": 4.33,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/spruce_young_a/spruce_young_a_lod0.glb.png",
+     "triangles": 1512,
+     "triangles_by_part": {
+      "trunk": 260,
+      "cards": 544,
+      "cards_side": 168,
+      "snow": 540
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/spruce_young_a/spruce_young_a_lod1.glb.png",
+     "triangles": 608,
+     "triangles_by_part": {
+      "trunk": 84,
+      "cards": 224,
+      "cards_side": 100,
+      "snow": 200
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/spruce_young_a/spruce_young_a_lod2.glb.png",
+     "triangles": 84,
+     "triangles_by_part": {
+      "trunk": 32,
+      "cards": 52
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.12,
+    "height_m": 3.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_pine",
+     "base_srgb": "#4e4239",
+     "tile_m": 1.0
+    },
+    "needles": {
+     "color": "trees/spruce_fan_color.webp",
+     "alpha_cutoff": 0.45,
+     "double_sided": true
+    },
+    "needles_side": {
+     "color": "trees/spruce_side_color.webp",
+     "alpha_cutoff": 0.45,
+     "double_sided": true
+    },
+    "needles_snow": {
+     "color": "trees/spruce_snow_color.webp",
+     "alpha_cutoff": 0.5,
+     "double_sided": true
+    }
+   }
+  },
+  {
+   "id": "spruce_young_b",
+   "species": "spruce",
+   "variant": "b",
+   "height_m": 6.1,
+   "spread_m": 4.38,
+   "lods": [
+    {
+     "lod": 0,
+     "glb_png": "trees/spruce_young_b/spruce_young_b_lod0.glb.png",
+     "triangles": 1560,
+     "triangles_by_part": {
+      "trunk": 260,
+      "cards": 580,
+      "cards_side": 180,
+      "snow": 540
+     }
+    },
+    {
+     "lod": 1,
+     "glb_png": "trees/spruce_young_b/spruce_young_b_lod1.glb.png",
+     "triangles": 608,
+     "triangles_by_part": {
+      "trunk": 84,
+      "cards": 224,
+      "cards_side": 100,
+      "snow": 200
+     }
+    },
+    {
+     "lod": 2,
+     "glb_png": "trees/spruce_young_b/spruce_young_b_lod2.glb.png",
+     "triangles": 84,
+     "triangles_by_part": {
+      "trunk": 32,
+      "cards": 52
+     }
+    }
+   ],
+   "collider": {
+    "shape": "cylinder",
+    "radius_m": 0.12,
+    "height_m": 3.0
+   },
+   "materials": {
+    "bark": {
+     "surface": "bark_pine",
+     "base_srgb": "#4e4239",
+     "tile_m": 1.0
+    },
+    "needles": {
+     "color": "trees/spruce_fan_color.webp",
+     "alpha_cutoff": 0.45,
+     "double_sided": true
+    },
+    "needles_side": {
+     "color": "trees/spruce_side_color.webp",
+     "alpha_cutoff": 0.45,
+     "double_sided": true
+    },
+    "needles_snow": {
+     "color": "trees/spruce_snow_color.webp",
+     "alpha_cutoff": 0.5,
+     "double_sided": true
+    }
+   }
+  }
+ ]
+}

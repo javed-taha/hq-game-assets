@@ -220,6 +220,66 @@
    "source": "Poly Haven",
    "source_id": "grey_roof_01",
    "licence": "CC0"
+  },
+  {
+   "id": "bark_furrowed",
+   "tile_m": [
+    1.0,
+    1.0
+   ],
+   "use": "tree trunks with deep furrows: elm, old poplar",
+   "mean_linear": [
+    0.342,
+    0.342,
+    0.341
+   ],
+   "base_srgb": "#43372c",
+   "color": "surfaces/bark_furrowed_color.webp",
+   "normal": "surfaces/bark_furrowed_normal.webp",
+   "rough": "surfaces/bark_furrowed_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "bark_willow",
+   "licence": "CC0"
+  },
+  {
+   "id": "bark_smooth",
+   "tile_m": [
+    1.0,
+    1.0
+   ],
+   "use": "smooth, patchy bark laid over a pale base colour: birch, aspen, young poplar",
+   "mean_linear": [
+    0.343,
+    0.343,
+    0.343
+   ],
+   "base_srgb": "#584a3e",
+   "color": "surfaces/bark_smooth_color.webp",
+   "normal": "surfaces/bark_smooth_normal.webp",
+   "rough": "surfaces/bark_smooth_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "bark_platanus",
+   "licence": "CC0"
+  },
+  {
+   "id": "bark_pine",
+   "tile_m": [
+    1.0,
+    1.0
+   ],
+   "use": "scaly conifer bark: spruce, pine",
+   "mean_linear": [
+    0.315,
+    0.314,
+    0.312
+   ],
+   "base_srgb": "#685442",
+   "color": "surfaces/bark_pine_color.webp",
+   "normal": "surfaces/bark_pine_normal.webp",
+   "rough": "surfaces/bark_pine_rough.webp",
+   "source": "Poly Haven",
+   "source_id": "pine_bark",
+   "licence": "CC0"
   }
  ]
 }

@@ -39,6 +39,9 @@ SETS = [
     ("corrugated",    "polyhaven", "corrugated_iron",         1.12, "sheds, canopies, fences: corrugated steel"),
     ("factory_wall",  "polyhaven", "factory_wall",            3.0,  "long plant walls: ribbed steel panels"),
     ("roof_tiles",    "polyhaven", "grey_roof_01",            8.0,  "pitched office roofs: grey interlocking tiles"),
+    ("bark_furrowed", "polyhaven", "bark_willow",             1.0,  "tree trunks with deep furrows: elm, old poplar"),
+    ("bark_smooth",   "polyhaven", "bark_platanus",           1.0,  "smooth, patchy bark laid over a pale base colour: birch, aspen, young poplar"),
+    ("bark_pine",     "polyhaven", "pine_bark",               1.0,  "scaly conifer bark: spruce, pine"),
 ]
 
 
