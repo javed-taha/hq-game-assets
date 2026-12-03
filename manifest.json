@@ -984,14 +984,13 @@
     {
      "lod": 2,
      "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod2.glb.png",
-     "triangles": 140,
+     "triangles": 4,
      "triangles_by_part": {
-      "trunk": 32,
-      "cards": 108
+      "cards": 4
      },
-     "png_bytes": 5046,
-     "sha256": "1ddf176cf9ddb13cc3b34b041b99678ed8fd217063ef8a97e8075d09114143fe",
-     "bytes": 10944
+     "png_bytes": 804,
+     "sha256": "9525e822ef7a406add0fb07a105e4712fef590942c14f937b14f25b4cdc67807",
+     "bytes": 1596
     }
    ],
    "collider": {
@@ -1019,6 +1018,13 @@
      "color": "trees/spruce_snow_color.webp",
      "alpha_cutoff": 0.5,
      "double_sided": true
+    },
+    "needles_far": {
+     "color": "trees/spruce_tall_far_snow_color.webp",
+     "color_without_snow": "trees/spruce_tall_far_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "note": "used only by lod2, which is two crossed cards showing the whole tree; it has no separate snow part, so swap the picture instead"
     }
    }
   },
@@ -1060,14 +1066,13 @@
     {
      "lod": 2,
      "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod2.glb.png",
-     "triangles": 132,
+     "triangles": 4,
      "triangles_by_part": {
-      "trunk": 32,
-      "cards": 100
+      "cards": 4
      },
-     "png_bytes": 4769,
-     "sha256": "354acdce2761e91a7984c05cdb293e3ba298518001a6d82ab0ae688f34bbc79b",
-     "bytes": 10384
+     "png_bytes": 804,
+     "sha256": "2f305b1a2e145e36f56ec488ed5af7bc4b31d5b45f8afd0cec8a086e8f027219",
+     "bytes": 1596
     }
    ],
    "collider": {
@@ -1095,6 +1100,13 @@
      "color": "trees/spruce_snow_color.webp",
      "alpha_cutoff": 0.5,
      "double_sided": true
+    },
+    "needles_far": {
+     "color": "trees/spruce_tall_far_snow_color.webp",
+     "color_without_snow": "trees/spruce_tall_far_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "note": "used only by lod2, which is two crossed cards showing the whole tree; it has no separate snow part, so swap the picture instead"
     }
    }
   },
@@ -1136,14 +1148,13 @@
     {
      "lod": 2,
      "glb_png": "trees/spruce_young_a/spruce_young_a_lod2.glb.png",
-     "triangles": 92,
+     "triangles": 4,
      "triangles_by_part": {
-      "trunk": 32,
-      "cards": 60
+      "cards": 4
      },
-     "png_bytes": 3568,
-     "sha256": "dbcba589ae11186340776cad873f1f1c8856b322ad4e9b7da8c4d7b51e198389",
-     "bytes": 7580
+     "png_bytes": 809,
+     "sha256": "61ddede26a7437f6dec39355c23627403faf87c1c1d7be330812e68378b0a0e4",
+     "bytes": 1596
     }
    ],
    "collider": {
@@ -1171,6 +1182,13 @@
      "color": "trees/spruce_snow_color.webp",
      "alpha_cutoff": 0.5,
      "double_sided": true
+    },
+    "needles_far": {
+     "color": "trees/spruce_young_far_snow_color.webp",
+     "color_without_snow": "trees/spruce_young_far_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "note": "used only by lod2, which is two crossed cards showing the whole tree; it has no separate snow part, so swap the picture instead"
     }
    }
   },
@@ -1212,14 +1230,13 @@
     {
      "lod": 2,
      "glb_png": "trees/spruce_young_b/spruce_young_b_lod2.glb.png",
-     "triangles": 92,
+     "triangles": 4,
      "triangles_by_part": {
-      "trunk": 32,
-      "cards": 60
+      "cards": 4
      },
-     "png_bytes": 3566,
-     "sha256": "1712b1de48cd582c2a18fbc829b456eb7070e15ae856ff6cfd5a1f2bc4534f3c",
-     "bytes": 7584
+     "png_bytes": 809,
+     "sha256": "8c705e21af94acc1916a6c24ac421e64d61739d49ddccbae7fa192d71f31fd4f",
+     "bytes": 1596
     }
    ],
    "collider": {
@@ -1247,6 +1264,13 @@
      "color": "trees/spruce_snow_color.webp",
      "alpha_cutoff": 0.5,
      "double_sided": true
+    },
+    "needles_far": {
+     "color": "trees/spruce_young_far_snow_color.webp",
+     "color_without_snow": "trees/spruce_young_far_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "note": "used only by lod2, which is two crossed cards showing the whole tree; it has no separate snow part, so swap the picture instead"
     }
    }
   }
@@ -1324,6 +1348,26 @@
    "path": "trees/spruce_snow_color.webp",
    "bytes": 66962,
    "sha256": "ba94e7d6e85585cacf504717a63a79449570798669103aa39999591dd9388cbb"
+  },
+  {
+   "path": "trees/spruce_tall_far_color.webp",
+   "bytes": 126736,
+   "sha256": "52f8786c9a5246d29f3c2c818ff05998fc77b09dbb9930a8280b24f027041534"
+  },
+  {
+   "path": "trees/spruce_tall_far_snow_color.webp",
+   "bytes": 127190,
+   "sha256": "76306c2d0719acacf72156db5fe0257deaf4cb7bae572fec49387f6a9a6bd0ca"
+  },
+  {
+   "path": "trees/spruce_young_far_color.webp",
+   "bytes": 145238,
+   "sha256": "079cd88ab27d86f27da4179f40bec6bb8e52b8a8a693bfbd762ed6ce90a5b291"
+  },
+  {
+   "path": "trees/spruce_young_far_snow_color.webp",
+   "bytes": 145126,
+   "sha256": "0f2b9a6abad479423632d87b3e1a58b1756ca8bd2d4a1379a640c46bb1691fc7"
   },
   {
    "path": "trees/twigs_color.webp",

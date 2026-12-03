@@ -9,6 +9,7 @@ Writes into trees/:
   spruce_fan_color.webp       one spruce branch seen from above, base at the bottom centre, with transparency
   spruce_side_color.webp      what hangs below a spruce branch seen from the side, branch along the top edge
   spruce_snow_color.webp      the snow lying on that spruce branch, with transparency
+  <spruce>_far_snow_color.webp, <spruce>_far_color.webp   a whole spruce seen from the side, with and without snow, for the far version
   trees.json                  sizes, parts, materials, triangle counts
 
 Every model: y is up, metres, the origin is where the trunk meets the ground.
@@ -115,6 +116,39 @@ def draw_spruce_side(rng, W=2048, H=512):
     for s in segs[1:]: d.line(s, fill=brown, width=3)
     d.line(segs[0], fill=brown, width=7)
     return im.resize((W // 2, H // 2), Image.LANCZOS)
+
+
+def draw_spruce_far(rng, P, W=768, H=1536):
+    """A whole spruce seen from the side, for the far version: drooping tiers of needles with snow lying on them."""
+    im = Image.new("RGBA", (W, H), (30, 50, 38, 0)); d = ImageDraw.Draw(im)
+    greens = [(22, 42, 32, 255), (28, 52, 38, 255), (34, 60, 46, 255), (26, 48, 44, 255), (40, 68, 52, 255)]
+    brown = (60, 46, 36, 255); cx = W / 2
+    half_m = P["reach"] * 1.12; sx = (W / 2 - 8) / half_m; sy = (H - 16) / P["height"]       # pixels per metre, across and up
+    ground = H - 8; Y = lambda m: ground - m * sy
+    d.line([cx, ground, cx, Y(P["height"] - 0.4)], fill=brown, width=int(max(4, P["radius"] * 2 * sx)))
+    snow = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(snow)
+    h = P["clear"]
+    while h < P["height"] - 0.3:
+        t = (h - P["clear"]) / (P["height"] - P["clear"]); L = P["reach"] * ((1 - t) ** 0.85) + 0.22
+        for side in (1, -1):
+            for depth in (1.0, 0.72, 0.45):                                # branches pointing more toward or away from the eye look shorter
+                Lk = L * depth * rng.uniform(0.9, 1.08); y0 = Y(h + rng.uniform(-0.1, 0.1))
+                pitch = math.tan(math.radians(18 * t - 14 * (1 - t))); droop = 0.30 * (1 - t) + 0.05
+                pts = []
+                for i in range(9):
+                    s_ = i / 8; pts.append((cx + side * Lk * s_ * sx, y0 - Lk * (pitch * s_ - droop * 1.6 * s_ * s_ + droop * 0.75 * s_ ** 3) * sy))
+                for i in range(8):
+                    needles(d, rng, *pts[i], *pts[i + 1], step=4, length=20, cols=greens)
+                    x0_, y0_ = pts[i]; hang = Lk * 0.30 * sy * math.sin(math.pi * (i + 0.5) / 8) ** 0.7 * rng.uniform(0.5, 1.0)
+                    needles(d, rng, x0_, y0_, x0_ + side * 6, y0_ + hang, step=4, length=18, cols=greens)   # what hangs below
+                    if depth > 0.5 and 0.15 < i / 8 < 0.9 and rng.random() < 0.45:
+                        r = rng.uniform(7, 15); sd.ellipse([x0_ - r * 1.5, y0_ - r - 5, x0_ + r * 1.5, y0_ + r * 0.4 - 5], fill=255)
+        h += P["whorl"] * (1 - 0.35 * t) * rng.uniform(0.9, 1.1)
+    top = Y(P["height"]); needles(d, rng, cx, Y(P["height"] - 1.0), cx, top, step=4, length=16, cols=greens)
+    snow = snow.filter(ImageFilter.GaussianBlur(4)).point(lambda v: 0 if v < 90 else min(255, int((v - 90) * 3.4)))
+    white = Image.new("RGBA", (W, H), (236, 241, 250, 255)); white.putalpha(snow)
+    plain = im.copy(); im.alpha_composite(white)
+    return im.resize((W // 2, H // 2), Image.LANCZOS), plain.resize((W // 2, H // 2), Image.LANCZOS)
 
 
 def draw_twigs(rng, W=1024, H=1024):
@@ -257,7 +291,17 @@ def build_broadleaf(P, seed, lod):
     return [trunk, cards, snow], T
 
 
+def build_spruce_far(P):
+    far = Part("cards", "needles_far"); H = P["height"]; half = P["reach"] * 1.12
+    for az in (0.4, 0.4 + math.pi / 2):
+        s_ = np.array([math.cos(az), 0, math.sin(az)]); n = np.array([-math.sin(az), 0, math.cos(az)])
+        a_, b_ = -s_ * half, s_ * half
+        far.quad(a_, b_, a_ + UP * H, b_ + UP * H, unit(n * 0.5 + UP * 0.5), (0, 1), (1, 1), (0, 0), (1, 0))
+    return [far]
+
+
 def build_spruce(P, seed, lod):
+    if lod == 2: return build_spruce_far(P)
     rng = np.random.default_rng(seed)
     H, R = P["height"], P["radius"]; h0 = P["clear"]
     trunk = Part("trunk", "bark"); fans = Part("cards", "needles"); side = Part("cards_side", "needles_side"); snow = Part("snow", "needles_snow")
@@ -376,6 +420,10 @@ if __name__ == "__main__":
     draw_spruce_snow(prng, segs).save(f"{OUT}/spruce_snow_color.webp", "WEBP", quality=88, method=6, exact=True)
     draw_spruce_side(prng).save(f"{OUT}/spruce_side_color.webp", "WEBP", quality=88, method=6, exact=True)
     draw_twigs(prng).save(f"{OUT}/twigs_color.webp", "WEBP", quality=88, method=6, exact=True)
+    for tid, P in SPRUCE.items():
+        with_snow, plain = draw_spruce_far(prng, P)
+        with_snow.save(f"{OUT}/{tid}_far_snow_color.webp", "WEBP", quality=88, method=6, exact=True)
+        plain.save(f"{OUT}/{tid}_far_color.webp", "WEBP", quality=88, method=6, exact=True)
 
     entries = []
     def add(tid, species, variant, lods, mats, extra):
@@ -401,13 +449,16 @@ if __name__ == "__main__":
         for variant, seed in (("a", 21), ("b", 34)):
             lods = [build_spruce(P, seed, l) for l in range(3)]
             mats = {"bark": {"factor": [1, 1, 1, 1], "rough": 0.95}, "needles": {"factor": [1, 1, 1, 1], "rough": 0.8, "cut": 0.45},
-                    "needles_side": {"factor": [1, 1, 1, 1], "rough": 0.8, "cut": 0.45}, "needles_snow": {"factor": [1, 1, 1, 1], "rough": 0.85, "cut": 0.5}}
+                    "needles_side": {"factor": [1, 1, 1, 1], "rough": 0.8, "cut": 0.45}, "needles_snow": {"factor": [1, 1, 1, 1], "rough": 0.85, "cut": 0.5},
+                    "needles_far": {"factor": [1, 1, 1, 1], "rough": 0.85, "cut": 0.4}}
             add(f"{tid}_{variant}", "spruce", variant, lods, mats, {
                 "collider": {"shape": "cylinder", "radius_m": round(P["radius"] * 1.2, 3), "height_m": 3.0},
                 "materials": {"bark": {"surface": "bark_pine", "base_srgb": "#4e4239", "tile_m": 1.0},
                               "needles": {"color": f"{OUT}/spruce_fan_color.webp", "alpha_cutoff": 0.45, "double_sided": True},
                               "needles_side": {"color": f"{OUT}/spruce_side_color.webp", "alpha_cutoff": 0.45, "double_sided": True},
-                              "needles_snow": {"color": f"{OUT}/spruce_snow_color.webp", "alpha_cutoff": 0.5, "double_sided": True}}})
+                              "needles_snow": {"color": f"{OUT}/spruce_snow_color.webp", "alpha_cutoff": 0.5, "double_sided": True},
+                              "needles_far": {"color": f"{OUT}/{tid}_far_snow_color.webp", "color_without_snow": f"{OUT}/{tid}_far_color.webp", "alpha_cutoff": 0.4, "double_sided": True,
+                                              "note": "used only by lod2, which is two crossed cards showing the whole tree; it has no separate snow part, so swap the picture instead"}}})
     json.dump({"note": ("Winter trees grown by tools/trees.py. Every model: y up, metres, origin where the trunk meets the ground. Parts: trunk, cards "
                         "(and cards_side on spruce), snow. Hide the snow part for a tree without snow. The models hold no pictures: give each material the "
                         "pictures listed under materials. 'surface' names a surface in this branch's surfaces list (use it with base_srgb as the base colour). "

@@ -399,10 +399,9 @@
     {
      "lod": 2,
      "glb_png": "trees/spruce_tall_a/spruce_tall_a_lod2.glb.png",
-     "triangles": 140,
+     "triangles": 4,
      "triangles_by_part": {
-      "trunk": 32,
-      "cards": 108
+      "cards": 4
      }
     }
    ],
@@ -431,6 +430,13 @@
      "color": "trees/spruce_snow_color.webp",
      "alpha_cutoff": 0.5,
      "double_sided": true
+    },
+    "needles_far": {
+     "color": "trees/spruce_tall_far_snow_color.webp",
+     "color_without_snow": "trees/spruce_tall_far_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "note": "used only by lod2, which is two crossed cards showing the whole tree; it has no separate snow part, so swap the picture instead"
     }
    }
   },
@@ -466,10 +472,9 @@
     {
      "lod": 2,
      "glb_png": "trees/spruce_tall_b/spruce_tall_b_lod2.glb.png",
-     "triangles": 132,
+     "triangles": 4,
      "triangles_by_part": {
-      "trunk": 32,
-      "cards": 100
+      "cards": 4
      }
     }
    ],
@@ -498,6 +503,13 @@
      "color": "trees/spruce_snow_color.webp",
      "alpha_cutoff": 0.5,
      "double_sided": true
+    },
+    "needles_far": {
+     "color": "trees/spruce_tall_far_snow_color.webp",
+     "color_without_snow": "trees/spruce_tall_far_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "note": "used only by lod2, which is two crossed cards showing the whole tree; it has no separate snow part, so swap the picture instead"
     }
    }
   },
@@ -533,10 +545,9 @@
     {
      "lod": 2,
      "glb_png": "trees/spruce_young_a/spruce_young_a_lod2.glb.png",
-     "triangles": 92,
+     "triangles": 4,
      "triangles_by_part": {
-      "trunk": 32,
-      "cards": 60
+      "cards": 4
      }
     }
    ],
@@ -565,6 +576,13 @@
      "color": "trees/spruce_snow_color.webp",
      "alpha_cutoff": 0.5,
      "double_sided": true
+    },
+    "needles_far": {
+     "color": "trees/spruce_young_far_snow_color.webp",
+     "color_without_snow": "trees/spruce_young_far_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "note": "used only by lod2, which is two crossed cards showing the whole tree; it has no separate snow part, so swap the picture instead"
     }
    }
   },
@@ -600,10 +618,9 @@
     {
      "lod": 2,
      "glb_png": "trees/spruce_young_b/spruce_young_b_lod2.glb.png",
-     "triangles": 92,
+     "triangles": 4,
      "triangles_by_part": {
-      "trunk": 32,
-      "cards": 60
+      "cards": 4
      }
     }
    ],
@@ -632,6 +649,13 @@
      "color": "trees/spruce_snow_color.webp",
      "alpha_cutoff": 0.5,
      "double_sided": true
+    },
+    "needles_far": {
+     "color": "trees/spruce_young_far_snow_color.webp",
+     "color_without_snow": "trees/spruce_young_far_color.webp",
+     "alpha_cutoff": 0.4,
+     "double_sided": true,
+     "note": "used only by lod2, which is two crossed cards showing the whole tree; it has no separate snow part, so swap the picture instead"
     }
    }
   }
