@@ -167,12 +167,15 @@ function build(level, spec) {
         .setIndices(doc.createAccessor().setType('SCALAR').setArray(idx).setBuffer(buffer));
       if (cls === 'palette' || cls === 'dashboard') prim.setAttribute('TEXCOORD_0', doc.createAccessor().setType('VEC2').setArray(uv0).setBuffer(buffer));
       weldPrimitive(prim, {});
-      if (n.ratio < 1 && cls !== 'dashboard') {
-        if (spec.level === 0) simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: n.ratio, error: n.error, lockBorder: false });
+      // Painted panels are smooth and glossy, so every lost triangle shows as a ripple in the reflections: keep most of them
+      // and take the saving from parts where it does not show (wheels, wipers, interior, underside).
+      const paint = cls === 'paint1' || cls === 'paint2', ratio = paint && n.paintRatio ? n.paintRatio : n.ratio, error = paint && n.paintRatio ? n.error / 3 : n.error;
+      if (ratio < 1 && cls !== 'dashboard') {
+        if (spec.level === 0) simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio, error, lockBorder: false });
         else { // harder: also drop small loose pieces (bolts, wiper blades) that cannot be seen from afar
           const I = prim.getIndices(), src = I.getArray(), indices = src instanceof Uint32Array ? src : new Uint32Array(src);
-          const target = Math.max(3, Math.floor(indices.length * n.ratio / 3) * 3);
-          const [out] = MeshoptSimplifier.simplify(indices, prim.getAttribute('POSITION').getArray(), 3, target, n.error, ['Prune']);
+          const target = Math.max(3, Math.floor(indices.length * ratio / 3) * 3);
+          const [out] = MeshoptSimplifier.simplify(indices, prim.getAttribute('POSITION').getArray(), 3, target, error, ['Prune']);
           I.setArray(out); if (out.length >= 3) compactPrimitive(prim);
         }
       }
@@ -193,13 +196,13 @@ const wheelNodes = (ratioSpin, ratioCal, error) => Object.values(WHEELS).flatMap
   { name: id + '_caliper', parent: id, take: (b) => b.part === id + '.caliper', ratio: ratioCal, error }]);
 const LODS = [
   { level: 0, use: 'the car being driven, or seen from a few metres', nodes: [
-      { name: 'body', pivot: 'body', take: (b) => b.part === 'body', ratio: 0.36, error: 0.0012 },
-      { name: 'door_l', pivot: 'door_l', take: (b) => b.part === 'door_l', ratio: 0.5, error: 0.0012 },
-      { name: 'door_r', pivot: 'door_r', take: (b) => b.part === 'door_r', ratio: 0.5, error: 0.0012 },
+      { name: 'body', pivot: 'body', take: (b) => b.part === 'body', ratio: 0.2, paintRatio: 0.8, error: 0.0015 },
+      { name: 'door_l', pivot: 'door_l', take: (b) => b.part === 'door_l', ratio: 0.3, paintRatio: 0.9, error: 0.0015 },
+      { name: 'door_r', pivot: 'door_r', take: (b) => b.part === 'door_r', ratio: 0.3, paintRatio: 0.9, error: 0.0015 },
       { name: 'steering', pivot: 'steering' }, { name: 'steering_spin', parent: 'steering', take: (b) => b.part === 'steering', ratio: 0.6, error: 0.001 },
       ...wheelNodes(0.24, 0.2, 0.002)] },
   { level: 1, use: 'parked cars at middle distance (about 12 to 40 metres)', nodes: [
-      { name: 'body', pivot: 'body', take: (b) => !b.part.startsWith('wheel'), ratio: 0.07, error: 0.008 },
+      { name: 'body', pivot: 'body', take: (b) => !b.part.startsWith('wheel'), ratio: 0.05, paintRatio: 0.22, error: 0.008 },
       ...Object.values(WHEELS).map(id => ({ name: id, pivot: id, take: (b) => b.part.startsWith(id), ratio: 0.05, error: 0.012 }))] },
   { level: 2, use: 'far cars (beyond about 40 metres)', flat: true, nodes: [
       { name: 'body', pivot: 'body', take: (b) => !b.interior || b.part.startsWith('wheel'), ratio: 0.012, error: 0.04 }] },
