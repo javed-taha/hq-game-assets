@@ -1,0 +1,91 @@
+{
+ "note": "Open-source JavaScript libraries, unchanged, for pages that may load pictures but not scripts. rows_png is a PNG-wrapped JSON list (layout as for models: letters HQB1, 4-byte length, then the file); bytes and sha256 describe that JSON file. Each entry of the list has name, path, version, chars, sha256, imports and source: sha256 is the checksum of that file's source text as UTF-8; imports lists what it imports, as the bare package name or as the path of another entry in the same list. Entries are in loading order: a file comes after everything it imports.",
+ "libraries": [
+  {
+   "id": "three",
+   "version": "0.187.0",
+   "licence": "MIT",
+   "homepage": "https://threejs.org",
+   "purpose": "3D drawing engine",
+   "source": "npm package three@0.187.0, unchanged",
+   "rows_png": "engine/three-0.187.0.rows.json.png",
+   "rows_png_bytes": 475642,
+   "bytes": 2540002,
+   "sha256": "e82b655b966c591bb9678a8d10d72e97e3b3e1ef3070cc9d3b95a9755386c204",
+   "licence_text": "LICENSES/three-0.187.0-LICENSE.txt",
+   "files": [
+    {
+     "name": "three.core",
+     "path": "build/three.core.js",
+     "chars": 1474762,
+     "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+     "imports": ""
+    },
+    {
+     "name": "three",
+     "path": "build/three.module.js",
+     "chars": 658900,
+     "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+     "imports": "build/three.core.js"
+    },
+    {
+     "name": "BufferGeometryUtils",
+     "path": "examples/jsm/utils/BufferGeometryUtils.js",
+     "chars": 39153,
+     "sha256": "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7",
+     "imports": "three"
+    },
+    {
+     "name": "SkeletonUtils",
+     "path": "examples/jsm/utils/SkeletonUtils.js",
+     "chars": 11535,
+     "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+     "imports": "three"
+    },
+    {
+     "name": "GLTFLoader",
+     "path": "examples/jsm/loaders/GLTFLoader.js",
+     "chars": 119861,
+     "sha256": "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1",
+     "imports": "examples/jsm/utils/BufferGeometryUtils.js,examples/jsm/utils/SkeletonUtils.js,three"
+    },
+    {
+     "name": "Sky",
+     "path": "examples/jsm/objects/Sky.js",
+     "chars": 11526,
+     "sha256": "34121b60a3bd9adc004a5a637f6135e9d2b72757eeb9e476ae1988fe2db6a9fb",
+     "imports": "three"
+    },
+    {
+     "name": "RoundedBoxGeometry",
+     "path": "examples/jsm/geometries/RoundedBoxGeometry.js",
+     "chars": 6470,
+     "sha256": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3",
+     "imports": "three"
+    }
+   ]
+  },
+  {
+   "id": "cannon-es",
+   "version": "0.20.0",
+   "licence": "MIT",
+   "homepage": "https://github.com/pmndrs/cannon-es",
+   "purpose": "rigid-body physics (collisions, vehicles)",
+   "source": "npm package cannon-es@0.20.0, unchanged",
+   "rows_png": "engine/cannon-es-0.20.0.rows.json.png",
+   "rows_png_bytes": 76604,
+   "bytes": 359581,
+   "sha256": "2295f64d6054fdcd93dfbd3aad1a58c993e656d62b431461cd3577df7dcc7353",
+   "licence_text": "LICENSES/cannon-es-0.20.0-LICENSE.txt",
+   "files": [
+    {
+     "name": "cannon-es",
+     "path": "dist/cannon-es.js",
+     "chars": 346255,
+     "sha256": "f0700cbd3a482954949b9d58c1b0f76dcc74767750297647a39d8c40dd63d37c",
+     "imports": ""
+    }
+   ]
+  }
+ ]
+}

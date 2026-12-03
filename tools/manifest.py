@@ -67,7 +67,7 @@ for f in sorted(glob.glob("animations/*.glb.png")):
     anims.append({**a, **SRC})
 
 manifest = {
-    "version": 6, "units": "metres, Y up, characters face +Z, feet at the origin",
+    "version": 7, "units": "metres, Y up, characters face +Z, feet at the origin",
     "notes": (
         "Models carry no embedded pictures. The part of a mesh is the last word of its material name (body, head, opacity, "
         "and on some characters equipment or glasses). A part's pictures are <part>_color, <part>_normal and <part>_rough in "
@@ -86,5 +86,8 @@ manifest = {
 if os.path.exists("surfaces/surfaces.json"):
     sf = json.load(open("surfaces/surfaces.json"))
     manifest["surfaces_note"] = sf["note"]; manifest["surfaces"] = sf["surfaces"]
+if os.path.exists("engine/engine.json"):
+    en = json.load(open("engine/engine.json"))
+    manifest["engine_note"] = en["note"]; manifest["engine"] = en["libraries"]
 json.dump(manifest, open("manifest.json", "w"), indent=1)
 print(len(chars), "characters,", len(anims), "animations")

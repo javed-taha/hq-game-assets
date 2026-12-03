@@ -36,6 +36,9 @@ done
 # Without that access, use the plainer stand-ins instead: (cd "$OUT" && python3 "$HERE/surfaces.py")
 (cd "$OUT" && python3 "$HERE/surfaces_photo.py" "$TMP/surface-downloads")
 
+# Engine libraries (three.js, cannon-es): fetched from npm through jsDelivr and wrapped as pictures.
+(cd "$OUT" && python3 "$HERE/engine.py")
+
 # PNG-wrapped copies, the list of files, and the wrapped list.
 python3 -I "$HERE/pack_png.py" "$OUT"/characters/*/*.glb "$CLIPS"/*.glb
 mv "$CLIPS"/*.glb.png "$OUT/animations/"

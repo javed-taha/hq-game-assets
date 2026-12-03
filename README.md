@@ -7,6 +7,7 @@ Open-licence 3D characters, animations and pictures, converted to web formats (g
 - `characters/<id>/` : one rigged character per folder: the model (`.glb`, no embedded pictures), a PNG-wrapped copy of the model, and its pictures (`.webp`) in three sizes (1,024 pixels in the folder, full detail in `2k/`, small in `512/`).
 - `animations/` : motion clips that play on every character, as PNG-wrapped files (see below).
 - `surfaces/` : tileable detail pictures for ground, walls and floors (asphalt, paving, grass, floor tiles, carpet, wood and so on), made from photographed CC0 surface sets by `tools/surfaces_photo.py`. Each is meant to be multiplied with a base colour. `tools/surfaces.py` makes plainer stand-ins without any source art.
+- `engine/` : open-source JavaScript libraries (the three.js drawing engine and the cannon-es physics engine), unchanged from their npm packages, each wrapped as one PNG picture so a page that may only load pictures can still get them. The source inside each picture is byte for byte what npm publishes (the manifest carries a checksum per file); `tools/engine.py` fetches and wraps them again, and their licences are in `LICENSES/`.
 - `manifest.json` and `manifest.json.png` : the list of characters and clips, with sizes, checksums, which pictures belong to which part, and how fast each walk and run travels.
 - `viewer/` : a small page for checking how a character looks and moves. Live copy: https://javed-taha.github.io/hq-game-assets/viewer/ (pick a character, an animation, a picture size and a look at the top left).
 - `tools/` : the scripts that produced these files.
@@ -18,7 +19,7 @@ Each mesh in a model has a material whose name ends in the part it belongs to: `
 
 ## Rules for this repository
 
-Only two kinds of art belong here: third-party art under an open licence, together with its licence and credit, and pictures made by the scripts in `tools/`. No application code, no company names, logos, data or documents, and no passwords, keys or tokens.
+Three kinds of file belong here: third-party art under an open licence, together with its licence and credit; pictures made by the scripts in `tools/`; and third-party open-source libraries, unchanged, together with their licence. No application code (nothing written for a particular game or product), no company names, logos, data or documents, and no passwords, keys or tokens.
 
 ## Loading the files from a web page
 
@@ -27,6 +28,12 @@ Every file is also served by the jsDelivr content network, which sends the heade
     https://cdn.jsdelivr.net/gh/javed-taha/hq-game-assets@<commit>/<path>
 
 Put the full 40-character commit id in place of `<commit>` rather than `main`, so a page keeps getting exactly the files it was tested with. A commit id never changes; `main` does.
+
+jsDelivr refuses GitHub repositories larger than 50 MB. GitHub itself serves the same files, with the same headers, and has no such limit:
+
+    https://raw.githubusercontent.com/javed-taha/hq-game-assets/<commit>/<path>
+
+A page should try one and fall back to the other, and check each file against the checksum in the manifest.
 
 ## Rebuilding
 
