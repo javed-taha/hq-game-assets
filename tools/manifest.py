@@ -38,10 +38,13 @@ for d in sorted(glob.glob("characters/*/")):
         "textures": tex, "textures_2k": pics("2k"), "textures_512": pics("512"),
         "texture_bytes": {k: sum(os.path.getsize(p) for p in v.values()) for k, v in (("1k", tex), ("2k", pics("2k")), ("512", pics("512")))},
         **SRC})
-chars.sort(key=lambda c: (["business", "workwear", "security", "everyday", "sportswear"].index(c["dress"]), c["id"]))
+cast = json.load(open("tools/cast.json"))
+for c in chars:
+    c.update(cast["characters"][c["id"]]); c.setdefault("season", "any")
+chars.sort(key=lambda c: (["office", "plant", "roadside", "security", "civilian"].index(c["role"]), c["id"]))
 
 manifest = {
-    "version": 1, "branch": "people", "units": "metres, Y up, characters face +Z, feet at the origin",
+    "version": 2, "branch": "people", "units": "metres, Y up, characters face +Z, feet at the origin",
     "notes": (
         "More characters for the same game, on their own branch so that each branch stays under the 50 MB limit of the content network. "
         "Every entry has the same shape as a character on the main branch, uses the same 80-bone skeleton and plays the same motion clips "
@@ -49,7 +52,8 @@ manifest = {
         "pictures vertically; colour pictures are sRGB. Models exist only as model_png: the file byte for byte inside a PNG picture "
         "(read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length, little-endian, and the "
         "file follows). model_sha256 and model_bytes describe the file you get back. This branch holds the 1,024-pixel pictures and the "
-        "512-pixel colour pictures; textures_2k is empty here."),
-    "characters": chars}
+        "512-pixel colour pictures; textures_2k is empty here. New in version 2: each character has role, age, outfit and season; "
+        "characters_on_main gives role and outfit for the eleven characters on the main branch; face says how to move the face bones."),
+    "cast_note": cast["note"], "characters": chars, "characters_on_main": cast["characters_on_main"], "face": cast["face"]}
 json.dump(manifest, open("manifest.json", "w"), indent=1)
 print(len(chars), "characters;", sorted({c["dress"] for c in chars}))
