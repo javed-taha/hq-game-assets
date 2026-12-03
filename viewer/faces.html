@@ -33,7 +33,7 @@ const grid = document.getElementById('grid'), rows = Math.ceil(list.length / col
 grid.width = cols * TW; grid.height = rows * (TH + 18); const g2 = grid.getContext('2d'); g2.fillStyle = '#20242a'; g2.fillRect(0, 0, grid.width, grid.height);
 const loader = new GLTFLoader(), tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
 async function fromPng(path) {
-  const img = new Image(); img.crossOrigin = 'anonymous'; img.src = base + path; await img.decode();
+  const img = new Image(); img.crossOrigin = 'anonymous'; await new Promise((ok, bad) => { img.onload = ok; img.onerror = () => bad(new Error('Could not load ' + path)); img.src = base + path; });   // onload, not decode(): decode() stalls while the page is hidden
   const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
   const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
   const px = g.getImageData(0, 0, c.width, c.height).data, raw = new Uint8Array(px.length / 4 * 3);
@@ -60,7 +60,7 @@ for (let i = 0; i < list.length; i++) {
   if (view === 'face') { cam.position.set(hp.x + 0.16, hp.y + 0.07, hp.z + 0.95); cam.lookAt(hp.x, hp.y + 0.075, hp.z + 0.02); }
   else if (view === 'half') { cam.position.set(hp.x + 0.3, hp.y - 0.1, hp.z + 1.9); cam.lookAt(hp.x, hp.y - 0.22, hp.z); }
   else { cam.position.set(0.5, 1.0, 4.3); cam.lookAt(0, 0.92, 0); }
-  renderer.render(scene, cam); await new Promise(r => requestAnimationFrame(r)); renderer.render(scene, cam);
+  renderer.render(scene, cam); await new Promise(r => setTimeout(r, 20)); renderer.render(scene, cam);   // a timer, not an animation frame: frames stop while the page is hidden
   const x = (i % cols) * TW, y = Math.floor(i / cols) * (TH + 18);
   g2.drawImage(renderer.domElement, x, y + 18, TW, TH); g2.fillStyle = '#e8edf2'; g2.font = '13px system-ui'; g2.fillText(ch.id, x + 4, y + 13);
   scene.remove(gltf.scene); gltf.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const k of ['map', 'normalMap', 'roughnessMap']) if (o.material[k]) o.material[k].dispose(); o.material.dispose(); } });
