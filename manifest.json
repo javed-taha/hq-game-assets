@@ -1,0 +1,427 @@
+{
+ "version": 1,
+ "branch": "people-2k",
+ "notes": "Full-detail (2,048-pixel) colour pictures for the characters on the people branch: body_color and head_color. Load them only at high quality and only for characters near the camera; everything else about a character (model, bumps, roughness, the 1,024 and 512-pixel pictures) is on the people branch. Same rules: sRGB, do not flip vertically. Source: Microsoft Rocketbox Avatar Library, MIT.",
+ "textures_2k": {
+  "business_female_04": {
+   "body_color": {
+    "path": "characters/business_female_04/2k/body_color.webp",
+    "bytes": 168044,
+    "sha256": "cb258aa797ed4169114c87a7e93c044a46b6c834617aae735e2ed4a4f89d835a"
+   },
+   "head_color": {
+    "path": "characters/business_female_04/2k/head_color.webp",
+    "bytes": 305934,
+    "sha256": "cb4965cb949ebd51e9a86dcd7672b92ffbb737084b46ea2717a86ccb2dd245f1"
+   }
+  },
+  "business_male_05": {
+   "body_color": {
+    "path": "characters/business_male_05/2k/body_color.webp",
+    "bytes": 165302,
+    "sha256": "dba2daf34de6dc527f4fa231f0021ee9fdfbc136d4f290da46507cc44b2508b3"
+   },
+   "head_color": {
+    "path": "characters/business_male_05/2k/head_color.webp",
+    "bytes": 460734,
+    "sha256": "287dd8f0c16c714fc53fa13a16f29fc17406d985c3e10c1f55f9a6500fe37983"
+   }
+  },
+  "business_male_06": {
+   "body_color": {
+    "path": "characters/business_male_06/2k/body_color.webp",
+    "bytes": 154620,
+    "sha256": "116be8fa85bde8e5550c05c275db3a2646ef84a607fa5a485ccc74465322a450"
+   },
+   "head_color": {
+    "path": "characters/business_male_06/2k/head_color.webp",
+    "bytes": 270052,
+    "sha256": "d0f2b7e84cee4f306c19a91f9509bd599a3cc17f0a21e2b91bf657e546e36f67"
+   }
+  },
+  "construction_female_01": {
+   "body_color": {
+    "path": "characters/construction_female_01/2k/body_color.webp",
+    "bytes": 480144,
+    "sha256": "2aa4debed0ee69953c0d1a08dcaad1ee5dc83cd5f548265a820cc8e7f4b1cbbf"
+   },
+   "head_color": {
+    "path": "characters/construction_female_01/2k/head_color.webp",
+    "bytes": 370764,
+    "sha256": "16a517c3946051529b8a5a9379b566f20d857b8da30bf08181ef312ba6093328"
+   }
+  },
+  "construction_male_01": {
+   "body_color": {
+    "path": "characters/construction_male_01/2k/body_color.webp",
+    "bytes": 861060,
+    "sha256": "0c10b7f712743353e60dd7e4cead044b152d92f28bcfd02e0ea2fdebbe48e917"
+   },
+   "head_color": {
+    "path": "characters/construction_male_01/2k/head_color.webp",
+    "bytes": 565864,
+    "sha256": "29a301bd74af236b9ecaeee3b0dde41006b1f6869a4bc7e38eac1003d93b1742"
+   }
+  },
+  "construction_male_02": {
+   "body_color": {
+    "path": "characters/construction_male_02/2k/body_color.webp",
+    "bytes": 385222,
+    "sha256": "6b610690733001ec8e26adcf891b849998be2355f758bc16881df391a0b59dd7"
+   },
+   "head_color": {
+    "path": "characters/construction_male_02/2k/head_color.webp",
+    "bytes": 530890,
+    "sha256": "cb0a04aaee5ef72eec19ca0294bb49fe8d89699f0afe6582eda80b7d71e587b0"
+   }
+  },
+  "construction_male_04": {
+   "body_color": {
+    "path": "characters/construction_male_04/2k/body_color.webp",
+    "bytes": 301808,
+    "sha256": "143d293042b0627ba8c224f97a736db39779abec14d0ab13bb677c47145866da"
+   },
+   "head_color": {
+    "path": "characters/construction_male_04/2k/head_color.webp",
+    "bytes": 309224,
+    "sha256": "75e14c81978272761d6487bfd0f2013ceb14f0ed93f50b5e410e3c4b6d75c9e0"
+   }
+  },
+  "construction_male_05": {
+   "body_color": {
+    "path": "characters/construction_male_05/2k/body_color.webp",
+    "bytes": 363694,
+    "sha256": "28ec50ffbfcb4250fdfc545395747e10aeaaa5ee13eda3dd1c1652f875c9f785"
+   },
+   "head_color": {
+    "path": "characters/construction_male_05/2k/head_color.webp",
+    "bytes": 374336,
+    "sha256": "a7de1465a7a5f40857f2fc98cbebe6d41dad73e43ad60cdf21060599b68ed3e1"
+   }
+  },
+  "construction_male_07": {
+   "body_color": {
+    "path": "characters/construction_male_07/2k/body_color.webp",
+    "bytes": 498686,
+    "sha256": "5af67214bcbf97c502dde24453fc15e55fb0ac9417962c8d99d98a37023753a5"
+   },
+   "head_color": {
+    "path": "characters/construction_male_07/2k/head_color.webp",
+    "bytes": 296868,
+    "sha256": "2e42a294af0fa84395133853e2e36d28ad261b34d35fc638175ec45268b253e8"
+   }
+  },
+  "construction_male_08": {
+   "body_color": {
+    "path": "characters/construction_male_08/2k/body_color.webp",
+    "bytes": 480144,
+    "sha256": "2aa4debed0ee69953c0d1a08dcaad1ee5dc83cd5f548265a820cc8e7f4b1cbbf"
+   },
+   "head_color": {
+    "path": "characters/construction_male_08/2k/head_color.webp",
+    "bytes": 559052,
+    "sha256": "97412a22fd641b9c6c149d5a9307f909e4a9940e6333db7a7df33567f000a84b"
+   }
+  },
+  "delivery_male_01": {
+   "body_color": {
+    "path": "characters/delivery_male_01/2k/body_color.webp",
+    "bytes": 847094,
+    "sha256": "a2e9d66484102935a4e3ad34c7acb3eb6d0384b8574d8c6d931a25edaeb2c6e1"
+   },
+   "head_color": {
+    "path": "characters/delivery_male_01/2k/head_color.webp",
+    "bytes": 445060,
+    "sha256": "06679ef97a74b44a7eb2a9ef6f6415e9148aedcdb5a517a2daebfd760f35d239"
+   }
+  },
+  "female_adult_03": {
+   "body_color": {
+    "path": "characters/female_adult_03/2k/body_color.webp",
+    "bytes": 265924,
+    "sha256": "2a45e3fe5caa16e71d6246a61fa69aa63d2f4dbb868fb8822e0eb25e7861af85"
+   },
+   "head_color": {
+    "path": "characters/female_adult_03/2k/head_color.webp",
+    "bytes": 337174,
+    "sha256": "12b24dfa09c6055bfce7636c853f57fc10bc93fde964f7de95bcf349222bc070"
+   }
+  },
+  "female_adult_04": {
+   "body_color": {
+    "path": "characters/female_adult_04/2k/body_color.webp",
+    "bytes": 268422,
+    "sha256": "a7814734ea0536327d5712ef6a3a4b4b5dd3fc53d7afd5cf10416a7be7db6188"
+   },
+   "head_color": {
+    "path": "characters/female_adult_04/2k/head_color.webp",
+    "bytes": 493058,
+    "sha256": "101cc4cc3df5ae95e61ef267c8ed1ccc36231760880ab8d26a5e5073a56dac2f"
+   }
+  },
+  "female_adult_05": {
+   "body_color": {
+    "path": "characters/female_adult_05/2k/body_color.webp",
+    "bytes": 915004,
+    "sha256": "bbcc16012f027d6cd123ad48300aad24065fd1795b7665e2a93c263f072c4581"
+   },
+   "head_color": {
+    "path": "characters/female_adult_05/2k/head_color.webp",
+    "bytes": 330764,
+    "sha256": "598ac331f7e7b3cd133cb4fe492dd813c9b1b93590a8a2535b0fe64400db3509"
+   }
+  },
+  "female_adult_07": {
+   "body_color": {
+    "path": "characters/female_adult_07/2k/body_color.webp",
+    "bytes": 369114,
+    "sha256": "8da141f7cc6c5d87324a094c03ac43e046f9faf1f13978ffa63080e588326bf2"
+   },
+   "head_color": {
+    "path": "characters/female_adult_07/2k/head_color.webp",
+    "bytes": 365210,
+    "sha256": "e8c64ac56f0afc14ab47ef151956dbd57cd0264419ebdd17dd48926595cd1a4f"
+   }
+  },
+  "female_adult_08": {
+   "body_color": {
+    "path": "characters/female_adult_08/2k/body_color.webp",
+    "bytes": 402824,
+    "sha256": "73cf51deeae22140ddd5a7c7d12db842baceb06e0e466ab1eba4914f4f16f8ba"
+   },
+   "head_color": {
+    "path": "characters/female_adult_08/2k/head_color.webp",
+    "bytes": 328234,
+    "sha256": "2dd2d0de846119a916899992076c4969fc8db426d498d3c513cc2da1192f7776"
+   }
+  },
+  "female_adult_09": {
+   "body_color": {
+    "path": "characters/female_adult_09/2k/body_color.webp",
+    "bytes": 553756,
+    "sha256": "898867f93d6545748348e695c03d0c234ad375e7f72625a46502971049674028"
+   },
+   "head_color": {
+    "path": "characters/female_adult_09/2k/head_color.webp",
+    "bytes": 331666,
+    "sha256": "ed7add3ad9144e312587985845190d12ea8da649c75987474fae520eb4c693df"
+   }
+  },
+  "female_adult_11": {
+   "body_color": {
+    "path": "characters/female_adult_11/2k/body_color.webp",
+    "bytes": 529780,
+    "sha256": "9a049d3558d6a168b5d51bd0d1c2abbc8d2c19e8c69c78ae7fef5d3eee9b3079"
+   },
+   "head_color": {
+    "path": "characters/female_adult_11/2k/head_color.webp",
+    "bytes": 398574,
+    "sha256": "681c5a85238562cb8ef06292a79eb9de3d64c63d988a8772dffd3e6720966bc9"
+   }
+  },
+  "female_adult_15": {
+   "body_color": {
+    "path": "characters/female_adult_15/2k/body_color.webp",
+    "bytes": 227726,
+    "sha256": "4e15f656d3539985785cc4cef49054b098bc4f0be43936f9898053018e581846"
+   },
+   "head_color": {
+    "path": "characters/female_adult_15/2k/head_color.webp",
+    "bytes": 679522,
+    "sha256": "93783115fa739104d14ee4352534718eaf860af2f2bdebafbcbabcb518b5bc22"
+   }
+  },
+  "female_adult_17": {
+   "body_color": {
+    "path": "characters/female_adult_17/2k/body_color.webp",
+    "bytes": 322568,
+    "sha256": "7fe734be03ee1cc61f252a095ae9d8e29cb3837bdf6626e22aa3e06fc77d5afe"
+   },
+   "head_color": {
+    "path": "characters/female_adult_17/2k/head_color.webp",
+    "bytes": 392278,
+    "sha256": "73ab32ac380f86b1e431ab9d6f342175fc6fc69e57efcb1c874df691506b6f1d"
+   }
+  },
+  "female_party_02": {
+   "body_color": {
+    "path": "characters/female_party_02/2k/body_color.webp",
+    "bytes": 567870,
+    "sha256": "36ede7a4581f37a19be35bc86b4100eb99663f085389feadbb813ae19cd94235"
+   },
+   "head_color": {
+    "path": "characters/female_party_02/2k/head_color.webp",
+    "bytes": 672754,
+    "sha256": "345d2f5b60df84562fcd3cd71e6702abe88130f306289dc20f85714dea6be3e6"
+   }
+  },
+  "gardener_male_01": {
+   "body_color": {
+    "path": "characters/gardener_male_01/2k/body_color.webp",
+    "bytes": 299394,
+    "sha256": "19027c7465ef5afdc97d0731d0e37791e36881be6845061f09593fe05d10fd43"
+   },
+   "head_color": {
+    "path": "characters/gardener_male_01/2k/head_color.webp",
+    "bytes": 544086,
+    "sha256": "0a31fc37d8a5ca6ffdd388956a2ddfd3038dcc046c88f3e783f93e5165e7c115"
+   }
+  },
+  "male_adult_06": {
+   "body_color": {
+    "path": "characters/male_adult_06/2k/body_color.webp",
+    "bytes": 513224,
+    "sha256": "3a5383ab2ae522a506dc8bc76dfe3f984b3283df6c67e5f9b687fb8b8022a8d8"
+   },
+   "head_color": {
+    "path": "characters/male_adult_06/2k/head_color.webp",
+    "bytes": 343246,
+    "sha256": "4dc6fbe2a4ec59837a5a24db46adc553c856efbf3c420c4e8627c8ab6870eb37"
+   }
+  },
+  "male_adult_07": {
+   "body_color": {
+    "path": "characters/male_adult_07/2k/body_color.webp",
+    "bytes": 679426,
+    "sha256": "0d5397f6c79ad598c5aca1f162fa596d3f75e2d0e0b08c8e83fc9cec7b7c0d08"
+   },
+   "head_color": {
+    "path": "characters/male_adult_07/2k/head_color.webp",
+    "bytes": 382924,
+    "sha256": "c921100bca12afe4848b0db809cd6c3d5675a3bde3c78de146fe560209e47f83"
+   }
+  },
+  "male_adult_08": {
+   "body_color": {
+    "path": "characters/male_adult_08/2k/body_color.webp",
+    "bytes": 196456,
+    "sha256": "0f16a43613ed975ad37cb651a5258aa3d0480fc07c07528f5db0436e91d58a21"
+   },
+   "head_color": {
+    "path": "characters/male_adult_08/2k/head_color.webp",
+    "bytes": 367692,
+    "sha256": "c49d06ac9d1f79a707fcb7301718f74651163e5ebd6cb30222f730f093f08b17"
+   }
+  },
+  "male_adult_09": {
+   "body_color": {
+    "path": "characters/male_adult_09/2k/body_color.webp",
+    "bytes": 467756,
+    "sha256": "7e588539658534a826dbfffb6bb9e509dc417f3606a47e0e0e65669ccf60ebd2"
+   },
+   "head_color": {
+    "path": "characters/male_adult_09/2k/head_color.webp",
+    "bytes": 324708,
+    "sha256": "680a3e3299c2d7b1d44d0618398f5b20865b52b944514f00bc41e9c595711c9f"
+   }
+  },
+  "male_adult_10": {
+   "body_color": {
+    "path": "characters/male_adult_10/2k/body_color.webp",
+    "bytes": 202822,
+    "sha256": "b71c268dbd1e242828c0d68df4c9095231d2c1e76f3655638a6c1052d903d1cd"
+   },
+   "head_color": {
+    "path": "characters/male_adult_10/2k/head_color.webp",
+    "bytes": 288934,
+    "sha256": "357db5ace1abf5b44ea210fed633cad8fe00bedde106ddfcf5ad5222ec2211d9"
+   }
+  },
+  "male_adult_11": {
+   "body_color": {
+    "path": "characters/male_adult_11/2k/body_color.webp",
+    "bytes": 446110,
+    "sha256": "877fa11e26fe4fcc12d3ea24413c11489a1b56607d3409fee56d8a725e88a7d7"
+   },
+   "head_color": {
+    "path": "characters/male_adult_11/2k/head_color.webp",
+    "bytes": 370780,
+    "sha256": "97bb91621078bff5a585fa0dbbc8093ad6ee750431defd6a7b6f6d03c302af32"
+   }
+  },
+  "male_adult_12": {
+   "body_color": {
+    "path": "characters/male_adult_12/2k/body_color.webp",
+    "bytes": 906638,
+    "sha256": "eef04ebd89de3f5efb0b4d080d61ed9f73ab1b8bd166ce6f588bfdb4d675a9e6"
+   },
+   "head_color": {
+    "path": "characters/male_adult_12/2k/head_color.webp",
+    "bytes": 405168,
+    "sha256": "09768bcac05b5708d5cf91256e9dda29ff16c9a28aa5c3803141365c74e7ce39"
+   }
+  },
+  "male_adult_16": {
+   "body_color": {
+    "path": "characters/male_adult_16/2k/body_color.webp",
+    "bytes": 565102,
+    "sha256": "6651927aaa9f8a717465ee841ec855e27e6c2af057efaf24395f6dd7677fb87b"
+   },
+   "head_color": {
+    "path": "characters/male_adult_16/2k/head_color.webp",
+    "bytes": 372630,
+    "sha256": "28ddb7afd3c72a0d2851432db696101c7d69675f8af6c40a6485c51d421bfb93"
+   }
+  },
+  "male_adult_20": {
+   "body_color": {
+    "path": "characters/male_adult_20/2k/body_color.webp",
+    "bytes": 393000,
+    "sha256": "46643fcde0b469b82e5156ebaa3ec682778e29d834aa5923f8d570c987e09717"
+   },
+   "head_color": {
+    "path": "characters/male_adult_20/2k/head_color.webp",
+    "bytes": 358510,
+    "sha256": "abbda43bd6bc66a93612227d6a2dc317a3a010023031b499a840ebc87e7a99e5"
+   }
+  },
+  "security_female_01": {
+   "body_color": {
+    "path": "characters/security_female_01/2k/body_color.webp",
+    "bytes": 138464,
+    "sha256": "634cdcf7914f438ff9e662e9ed044999df9c3a6b19e4fc221b65f8b557f56415"
+   },
+   "head_color": {
+    "path": "characters/security_female_01/2k/head_color.webp",
+    "bytes": 349294,
+    "sha256": "5db5409fb0d0d78378549337c5997fd4dce8e9f2c9cc7208ce7ac6d2ae70d411"
+   }
+  },
+  "sports_female_02": {
+   "body_color": {
+    "path": "characters/sports_female_02/2k/body_color.webp",
+    "bytes": 206516,
+    "sha256": "1f8f8636b0737e3fd6810f3cca87db157c9b018743c6ad28bd7b87ae1b6b070a"
+   },
+   "head_color": {
+    "path": "characters/sports_female_02/2k/head_color.webp",
+    "bytes": 273038,
+    "sha256": "84d6fbb19ed27e084351ee0f179458870d1bb16c9c76c2630246633c3fbb158d"
+   }
+  },
+  "sports_male_04": {
+   "body_color": {
+    "path": "characters/sports_male_04/2k/body_color.webp",
+    "bytes": 294118,
+    "sha256": "7f84f51901e9d4e7c127e117d7161cd8315b2d2239f21782aa87a3a58f52ef06"
+   },
+   "head_color": {
+    "path": "characters/sports_male_04/2k/head_color.webp",
+    "bytes": 407524,
+    "sha256": "82bf8d4ffbc16fb5c1e7605da0be61fc538b602841fb1dccb6b825b30986d79d"
+   }
+  },
+  "wood_male_01": {
+   "body_color": {
+    "path": "characters/wood_male_01/2k/body_color.webp",
+    "bytes": 472758,
+    "sha256": "c482141d97808fb79bfdc4db82c38485af1c063e50edc7d39878ddafc12caad8"
+   },
+   "head_color": {
+    "path": "characters/wood_male_01/2k/head_color.webp",
+    "bytes": 501444,
+    "sha256": "113e671b228d38c8c4a0520010debe75ce393d2f5dc821dfab533bf6e31840b6"
+   }
+  }
+ }
+}
