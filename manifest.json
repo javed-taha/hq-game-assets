@@ -10,7 +10,7 @@
    "sex": "m",
    "dress": "business",
    "model_bytes": 298292,
-   "model_sha256": "623cb76b4972c95566b4e2660aada6308d387bac9ab8a54044a85766a2c205f0",
+   "model_sha256": "946b8f2b158bd420b3a69fd81dd29a41ad4bd264b5a98896794e4a5581eb1226",
    "model_png": "characters/business_male_06/business_male_06_winter.glb.png",
    "model_png_bytes": 144490,
    "triangles": 6950,
@@ -54,7 +54,7 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 423024,
-   "model_sha256": "4469652e36bcca4fa7acced745757fae0c6ec363994f1703fcd85b37dd685ca9",
+   "model_sha256": "83bd730962334554dc4b844bec6ee948b50667eb0cf05313287c1410c216b5b8",
    "model_png": "characters/female_adult_03/female_adult_03_winter.glb.png",
    "model_png_bytes": 226526,
    "triangles": 9208,
@@ -104,7 +104,7 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 370460,
-   "model_sha256": "be8f3318ce89cf3ab7fe80746beb8cab2dadb914879ea693f166045254e966e1",
+   "model_sha256": "e4ada45b80bc125cbaa19bddb6133ababa7a2d0940d15b94875050083223cfc3",
    "model_png": "characters/female_adult_08/female_adult_08_winter.glb.png",
    "model_png_bytes": 197139,
    "triangles": 8276,
@@ -154,7 +154,7 @@
    "sex": "m",
    "dress": "everyday",
    "model_bytes": 303776,
-   "model_sha256": "0b0f42f4702a2303f6c6bf8581f335173c63494f27f5f05555a94c973ac7b4a9",
+   "model_sha256": "757c1409d77d537e9aa38bbce1b737ee81a12f67e264fa231aaef34b1fc874d1",
    "model_png": "characters/male_adult_16/male_adult_16_winter.glb.png",
    "model_png_bytes": 164942,
    "triangles": 7064,
@@ -324,5 +324,12 @@
    "Bip01 LCheek",
    "Bip01 RCheek"
   ]
+ },
+ "winter": {
+  "bands": "winter/puffer_bands.webp",
+  "jacket": "#1c2a44",
+  "hat": "#7a1f25",
+  "scarf": "#cfc6b0",
+  "gloves": "#141416"
  }
 }
