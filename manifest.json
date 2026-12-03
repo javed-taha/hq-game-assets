@@ -1,0 +1,351 @@
+{
+ "version": 1,
+ "branch": "animals",
+ "units": "metres",
+ "notes": "Animals for the game, made by the scripts in tools/. A separate branch of the same repository; pin it by its own commit. Each animal is ONE file: a skinned mesh with its skeleton and all of its motion clips inside, wrapped in a PNG the same way as every other model (sha256 and bytes describe the file inside the PNG). Unwrap it and give it to the glTF loader; the clips arrive as the file's animations, by name. The coat is stored as vertex colours (COLOR_0), not as a picture: build one material with vertexColors on, roughness 0.9, metalness 0 (roughness 0.55 for the magpie, whose feathers have a sheen). No pictures, no second UV set. Every clip was made with the feet placed on the ground and then checked frame by frame: lowest_point_m is the lowest any part of the body reaches in that clip, and it is never below 0. So an animal whose origin is put on the ground surface has nothing under the surface, in any clip. Clips are made on the spot: move the animal along its heading at the clip's speed_m_s and the feet will not slide. Cross-fade between clips over about 0.2 seconds.",
+ "animals": [
+  {
+   "id": "dog",
+   "name": "Medium dog (retriever build)",
+   "kind": "pet",
+   "where_it_belongs": "on a lead with a walker, or sitting by a door; never loose on the road",
+   "source": "made in this repository by tools/ (Blender used as a Python library)",
+   "licence": "CC0-1.0",
+   "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
+   "file_png": "animals/dog/dog.glb.png",
+   "file_png_bytes": 143333,
+   "bytes": 297544,
+   "sha256": "dadd41d58b99eed79719fd07dc590a0b868784a7b1598a0cf68527ff0586ba62",
+   "triangles": 5640,
+   "draw_calls": 1,
+   "bones": 26,
+   "size_m": {
+    "length": 1.31,
+    "width": 0.364,
+    "height": 0.81,
+    "front_z": 0.648,
+    "rear_z": -0.662
+   },
+   "collider": {
+    "shape": "capsule along z",
+    "radius": 0.243,
+    "half_length": 0.655,
+    "centre": [
+     0,
+     0.446,
+     -0.007
+    ]
+   },
+   "clips": [
+    {
+     "name": "idle",
+     "what": "standing, looking about, tail wagging",
+     "seconds": 3.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "walk",
+     "what": "walk",
+     "seconds": 0.8,
+     "loop": true,
+     "speed_m_s": 0.55,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "run",
+     "what": "trot",
+     "seconds": 0.467,
+     "loop": true,
+     "speed_m_s": 1.87,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "sit",
+     "what": "sitting on its haunches, front legs straight",
+     "seconds": 3.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": 0.0005
+    }
+   ]
+  },
+  {
+   "id": "cat",
+   "name": "Domestic cat, grey tabby with white chest and paws",
+   "kind": "pet",
+   "where_it_belongs": "on a window sill, a step or a wall; slips away when approached",
+   "source": "made in this repository by tools/ (Blender used as a Python library)",
+   "licence": "CC0-1.0",
+   "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
+   "file_png": "animals/cat/cat.glb.png",
+   "file_png_bytes": 148141,
+   "bytes": 304600,
+   "sha256": "d6219e32cc79120b713924e55df45f5bab89d85cf9e4e1fa4a869ca515f2d50e",
+   "triangles": 6112,
+   "draw_calls": 1,
+   "bones": 26,
+   "size_m": {
+    "length": 0.781,
+    "width": 0.18,
+    "height": 0.409,
+    "front_z": 0.324,
+    "rear_z": -0.457
+   },
+   "collider": {
+    "shape": "capsule along z",
+    "radius": 0.123,
+    "half_length": 0.391,
+    "centre": [
+     0,
+     0.225,
+     -0.067
+    ]
+   },
+   "clips": [
+    {
+     "name": "idle",
+     "what": "standing, tail swaying",
+     "seconds": 3.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": -0.0
+    },
+    {
+     "name": "walk",
+     "what": "walk",
+     "seconds": 0.7,
+     "loop": true,
+     "speed_m_s": 0.314,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "run",
+     "what": "trot",
+     "seconds": 0.4,
+     "loop": true,
+     "speed_m_s": 1.25,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "sit",
+     "what": "sitting upright, tail curled round",
+     "seconds": 3.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": 0.0005
+    }
+   ]
+  },
+  {
+   "id": "hare",
+   "name": "White-tailed jackrabbit in its white winter coat",
+   "kind": "wild",
+   "where_it_belongs": "on snow-covered grass and under spruces, often quite still; bolts when someone comes within a few metres",
+   "source": "made in this repository by tools/ (Blender used as a Python library)",
+   "licence": "CC0-1.0",
+   "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
+   "file_png": "animals/hare/hare.glb.png",
+   "file_png_bytes": 149503,
+   "bytes": 297844,
+   "sha256": "f6cb355a08501598a261f5806c6af89689ccddd6b33703a147e2cd278af322ce",
+   "triangles": 6016,
+   "draw_calls": 1,
+   "bones": 27,
+   "size_m": {
+    "length": 0.598,
+    "width": 0.258,
+    "height": 0.515,
+    "front_z": 0.357,
+    "rear_z": -0.241
+   },
+   "collider": {
+    "shape": "capsule along z",
+    "radius": 0.154,
+    "half_length": 0.299,
+    "centre": [
+     0,
+     0.283,
+     0.058
+    ]
+   },
+   "clips": [
+    {
+     "name": "idle",
+     "what": "crouched, ears turning",
+     "seconds": 3.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": 0.0
+    },
+    {
+     "name": "hop",
+     "what": "slow hop",
+     "seconds": 0.533,
+     "loop": true,
+     "speed_m_s": 0.818,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "run",
+     "what": "full bound",
+     "seconds": 0.367,
+     "loop": true,
+     "speed_m_s": 3.611,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "alert",
+     "what": "upright on its hind legs, watching",
+     "seconds": 3.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": 0.0081
+    }
+   ]
+  },
+  {
+   "id": "squirrel",
+   "name": "Red squirrel",
+   "kind": "wild",
+   "where_it_belongs": "at the foot of trees and along fences; runs up the nearest trunk when approached",
+   "source": "made in this repository by tools/ (Blender used as a Python library)",
+   "licence": "CC0-1.0",
+   "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
+   "file_png": "animals/squirrel/squirrel.glb.png",
+   "file_png_bytes": 123008,
+   "bytes": 261560,
+   "sha256": "5ec48e67a5d7c29b708bd85306160b686d08a97b5842dadbde421f2e042de2cd",
+   "triangles": 4976,
+   "draw_calls": 1,
+   "bones": 26,
+   "size_m": {
+    "length": 0.329,
+    "width": 0.102,
+    "height": 0.261,
+    "front_z": 0.145,
+    "rear_z": -0.184
+   },
+   "collider": {
+    "shape": "capsule along z",
+    "radius": 0.078,
+    "half_length": 0.164,
+    "centre": [
+     0,
+     0.144,
+     -0.02
+    ]
+   },
+   "clips": [
+    {
+     "name": "idle",
+     "what": "on all fours, tail flicking",
+     "seconds": 3.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": 0.0
+    },
+    {
+     "name": "hop",
+     "what": "hop",
+     "seconds": 0.4,
+     "loop": true,
+     "speed_m_s": 0.4,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "run",
+     "what": "fast bound",
+     "seconds": 0.267,
+     "loop": true,
+     "speed_m_s": 1.615,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "eat",
+     "what": "sitting up with something held to its mouth",
+     "seconds": 3.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": 0.0035
+    }
+   ]
+  },
+  {
+   "id": "magpie",
+   "name": "Black-billed magpie",
+   "kind": "wild bird",
+   "where_it_belongs": "on the ground in ones and twos, on roof edges, fences and lamp posts; flies off when approached",
+   "source": "made in this repository by tools/ (Blender used as a Python library)",
+   "licence": "CC0-1.0",
+   "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
+   "file_png": "animals/magpie/magpie.glb.png",
+   "file_png_bytes": 99246,
+   "bytes": 256880,
+   "sha256": "6a519fb020f7f7bc5399e95410ea27c73ae4f773448f64cb7c49aa7801f177ac",
+   "triangles": 5124,
+   "draw_calls": 1,
+   "bones": 22,
+   "size_m": {
+    "length": 0.505,
+    "width": 0.128,
+    "height": 0.209,
+    "front_z": 0.151,
+    "rear_z": -0.354
+   },
+   "collider": {
+    "shape": "capsule along z",
+    "radius": 0.064,
+    "half_length": 0.253,
+    "centre": [
+     0,
+     0.115,
+     -0.101
+    ]
+   },
+   "clips": [
+    {
+     "name": "idle",
+     "what": "standing, head turning sharply, tail flicking up",
+     "seconds": 3.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": 0.0
+    },
+    {
+     "name": "walk",
+     "what": "strutting walk",
+     "seconds": 0.5,
+     "loop": true,
+     "speed_m_s": 0.22,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "hop",
+     "what": "two-footed hop",
+     "seconds": 0.4,
+     "loop": true,
+     "speed_m_s": 0.4,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "peck",
+     "what": "pecking at the ground",
+     "seconds": 2.0,
+     "loop": true,
+     "speed_m_s": 0.0,
+     "lowest_point_m": 0.0005
+    },
+    {
+     "name": "fly",
+     "what": "flapping flight, legs tucked; move it along its path at the given speed",
+     "seconds": 0.3,
+     "loop": true,
+     "speed_m_s": 9.0,
+     "lowest_point_m": 0.0005
+    }
+   ]
+  }
+ ]
+}
