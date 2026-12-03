@@ -1,0 +1,3 @@
+__pycache__/
+characters/*/*.glb
+node_modules/

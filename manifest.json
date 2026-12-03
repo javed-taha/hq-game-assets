@@ -1,0 +1,1590 @@
+{
+ "version": 1,
+ "branch": "people",
+ "units": "metres, Y up, characters face +Z, feet at the origin",
+ "notes": "More characters for the same game, on their own branch so that each branch stays under the 50 MB limit of the content network. Every entry has the same shape as a character on the main branch, uses the same 80-bone skeleton and plays the same motion clips (the clips are on main). Models carry no embedded pictures; the part of a mesh is the last word of its material name; do not flip pictures vertically; colour pictures are sRGB. Models exist only as model_png: the file byte for byte inside a PNG picture (read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length, little-endian, and the file follows). model_sha256 and model_bytes describe the file you get back. This branch holds the 1,024-pixel pictures and the 512-pixel colour pictures; textures_2k is empty here.",
+ "characters": [
+  {
+   "id": "business_female_04",
+   "sex": "f",
+   "dress": "business",
+   "model_bytes": 364644,
+   "model_sha256": "5444d6145637795a22d95410ae1d0b6bfde25e1e9dd1c698fd13560857d66ff8",
+   "model_png": "characters/business_female_04/business_female_04.glb.png",
+   "model_png_bytes": 191765,
+   "triangles": 8270,
+   "bones": 80,
+   "materials": [
+    "f020_body",
+    "f020_head",
+    "f020_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/business_female_04/body_color.webp",
+    "body_normal": "characters/business_female_04/body_normal.webp",
+    "body_rough": "characters/business_female_04/body_rough.webp",
+    "head_color": "characters/business_female_04/head_color.webp",
+    "head_normal": "characters/business_female_04/head_normal.webp",
+    "head_rough": "characters/business_female_04/head_rough.webp",
+    "opacity_color": "characters/business_female_04/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/business_female_04/512/body_color.webp",
+    "head_color": "characters/business_female_04/512/head_color.webp",
+    "opacity_color": "characters/business_female_04/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 478022,
+    "2k": 0,
+    "512": 103174
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "business_male_05",
+   "sex": "m",
+   "dress": "business",
+   "model_bytes": 316268,
+   "model_sha256": "2b2e9f819585d0b62b39f0921d40ce094c898feedd961e8b920ae9f1e91c8a60",
+   "model_png": "characters/business_male_05/business_male_05.glb.png",
+   "model_png_bytes": 161910,
+   "triangles": 7164,
+   "bones": 80,
+   "materials": [
+    "m016_body",
+    "m016_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/business_male_05/body_color.webp",
+    "body_normal": "characters/business_male_05/body_normal.webp",
+    "body_rough": "characters/business_male_05/body_rough.webp",
+    "head_color": "characters/business_male_05/head_color.webp",
+    "head_normal": "characters/business_male_05/head_normal.webp",
+    "head_rough": "characters/business_male_05/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/business_male_05/512/body_color.webp",
+    "head_color": "characters/business_male_05/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 525656,
+    "2k": 0,
+    "512": 40410
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "business_male_06",
+   "sex": "m",
+   "dress": "business",
+   "model_bytes": 298292,
+   "model_sha256": "152a1092b190f322b89c7451c7206caa9df17cea489fdfb1d6900592166137a1",
+   "model_png": "characters/business_male_06/business_male_06.glb.png",
+   "model_png_bytes": 144490,
+   "triangles": 6950,
+   "bones": 81,
+   "materials": [
+    "m025_body",
+    "m025_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/business_male_06/body_color.webp",
+    "body_normal": "characters/business_male_06/body_normal.webp",
+    "body_rough": "characters/business_male_06/body_rough.webp",
+    "head_color": "characters/business_male_06/head_color.webp",
+    "head_normal": "characters/business_male_06/head_normal.webp",
+    "head_rough": "characters/business_male_06/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/business_male_06/512/body_color.webp",
+    "head_color": "characters/business_male_06/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 412560,
+    "2k": 0,
+    "512": 35386
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "construction_female_01",
+   "sex": "f",
+   "dress": "workwear",
+   "model_bytes": 387556,
+   "model_sha256": "d07c558064c4bbbf1de536301fda309dcdae3e9574ad9cf2b03d9a2fab1e05a5",
+   "model_png": "characters/construction_female_01/construction_female_01.glb.png",
+   "model_png_bytes": 200605,
+   "triangles": 8662,
+   "bones": 80,
+   "materials": [
+    "f101_body",
+    "f101_head",
+    "f101_helmet"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "helmet"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/construction_female_01/body_color.webp",
+    "body_normal": "characters/construction_female_01/body_normal.webp",
+    "body_rough": "characters/construction_female_01/body_rough.webp",
+    "head_color": "characters/construction_female_01/head_color.webp",
+    "head_normal": "characters/construction_female_01/head_normal.webp",
+    "head_rough": "characters/construction_female_01/head_rough.webp",
+    "helmet_color": "characters/construction_female_01/helmet_color.webp",
+    "helmet_normal": "characters/construction_female_01/helmet_normal.webp",
+    "helmet_rough": "characters/construction_female_01/helmet_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/construction_female_01/512/body_color.webp",
+    "head_color": "characters/construction_female_01/512/head_color.webp",
+    "helmet_color": "characters/construction_female_01/512/helmet_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 490752,
+    "2k": 0,
+    "512": 60242
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "construction_male_01",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 513196,
+   "model_sha256": "32c667dc3706400257f1c302baac9ded5c70078ab237d4870f13bc202e1b67ed",
+   "model_png": "characters/construction_male_01/construction_male_01.glb.png",
+   "model_png_bytes": 233155,
+   "triangles": 10260,
+   "bones": 80,
+   "materials": [
+    "m111_body",
+    "m111_head",
+    "m111_helmet",
+    "m111_tools",
+    "m111_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "helmet",
+    "tools",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/construction_male_01/body_color.webp",
+    "body_normal": "characters/construction_male_01/body_normal.webp",
+    "body_rough": "characters/construction_male_01/body_rough.webp",
+    "head_color": "characters/construction_male_01/head_color.webp",
+    "head_normal": "characters/construction_male_01/head_normal.webp",
+    "head_rough": "characters/construction_male_01/head_rough.webp",
+    "helmet_color": "characters/construction_male_01/helmet_color.webp",
+    "helmet_normal": "characters/construction_male_01/helmet_normal.webp",
+    "helmet_rough": "characters/construction_male_01/helmet_rough.webp",
+    "opacity_color": "characters/construction_male_01/opacity_color.webp",
+    "opacity_normal": "characters/construction_male_01/opacity_normal.webp",
+    "opacity_rough": "characters/construction_male_01/opacity_rough.webp",
+    "tools_color": "characters/construction_male_01/tools_color.webp",
+    "tools_normal": "characters/construction_male_01/tools_normal.webp",
+    "tools_rough": "characters/construction_male_01/tools_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/construction_male_01/512/body_color.webp",
+    "head_color": "characters/construction_male_01/512/head_color.webp",
+    "helmet_color": "characters/construction_male_01/512/helmet_color.webp",
+    "opacity_color": "characters/construction_male_01/512/opacity_color.webp",
+    "tools_color": "characters/construction_male_01/512/tools_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 1362814,
+    "2k": 0,
+    "512": 198782
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "construction_male_02",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 356464,
+   "model_sha256": "fe4865cf14d6b0fcb43f164e6a536ad23834bc3d6115e784e6ed3479d1f91c04",
+   "model_png": "characters/construction_male_02/construction_male_02.glb.png",
+   "model_png_bytes": 186107,
+   "triangles": 8152,
+   "bones": 80,
+   "materials": [
+    "m101_body",
+    "m101_head",
+    "m101_helmet"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "helmet"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/construction_male_02/body_color.webp",
+    "body_normal": "characters/construction_male_02/body_normal.webp",
+    "body_rough": "characters/construction_male_02/body_rough.webp",
+    "head_color": "characters/construction_male_02/head_color.webp",
+    "head_normal": "characters/construction_male_02/head_normal.webp",
+    "head_rough": "characters/construction_male_02/head_rough.webp",
+    "helmet_color": "characters/construction_male_02/helmet_color.webp",
+    "helmet_normal": "characters/construction_male_02/helmet_normal.webp",
+    "helmet_rough": "characters/construction_male_02/helmet_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/construction_male_02/512/body_color.webp",
+    "head_color": "characters/construction_male_02/512/head_color.webp",
+    "helmet_color": "characters/construction_male_02/512/helmet_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 637624,
+    "2k": 0,
+    "512": 52008
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "construction_male_04",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 468620,
+   "model_sha256": "ae54a1f6ae707ef3d8bd61f658cf14fdba555827706eae61cf17e88cdb580766",
+   "model_png": "characters/construction_male_04/construction_male_04.glb.png",
+   "model_png_bytes": 229920,
+   "triangles": 9988,
+   "bones": 80,
+   "materials": [
+    "m103_body",
+    "m103_head",
+    "m103_helmet",
+    "m103_tools"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "helmet",
+    "tools"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/construction_male_04/body_color.webp",
+    "body_normal": "characters/construction_male_04/body_normal.webp",
+    "body_rough": "characters/construction_male_04/body_rough.webp",
+    "head_color": "characters/construction_male_04/head_color.webp",
+    "head_normal": "characters/construction_male_04/head_normal.webp",
+    "head_rough": "characters/construction_male_04/head_rough.webp",
+    "helmet_color": "characters/construction_male_04/helmet_color.webp",
+    "helmet_normal": "characters/construction_male_04/helmet_normal.webp",
+    "helmet_rough": "characters/construction_male_04/helmet_rough.webp",
+    "tools_color": "characters/construction_male_04/tools_color.webp",
+    "tools_normal": "characters/construction_male_04/tools_normal.webp",
+    "tools_rough": "characters/construction_male_04/tools_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/construction_male_04/512/body_color.webp",
+    "head_color": "characters/construction_male_04/512/head_color.webp",
+    "helmet_color": "characters/construction_male_04/512/helmet_color.webp",
+    "tools_color": "characters/construction_male_04/512/tools_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 883126,
+    "2k": 0,
+    "512": 83880
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "construction_male_05",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 340136,
+   "model_sha256": "978766989ccb7d723ec33f71671aab957ae431e2f21b8b3c12f05b941d0adf6f",
+   "model_png": "characters/construction_male_05/construction_male_05.glb.png",
+   "model_png_bytes": 180637,
+   "triangles": 7848,
+   "bones": 80,
+   "materials": [
+    "m104_body",
+    "m104_head",
+    "m104_helmet"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "helmet"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/construction_male_05/body_color.webp",
+    "body_normal": "characters/construction_male_05/body_normal.webp",
+    "body_rough": "characters/construction_male_05/body_rough.webp",
+    "head_color": "characters/construction_male_05/head_color.webp",
+    "head_normal": "characters/construction_male_05/head_normal.webp",
+    "head_rough": "characters/construction_male_05/head_rough.webp",
+    "helmet_color": "characters/construction_male_05/helmet_color.webp",
+    "helmet_normal": "characters/construction_male_05/helmet_normal.webp",
+    "helmet_rough": "characters/construction_male_05/helmet_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/construction_male_05/512/body_color.webp",
+    "head_color": "characters/construction_male_05/512/head_color.webp",
+    "helmet_color": "characters/construction_male_05/512/helmet_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 559680,
+    "2k": 0,
+    "512": 51878
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "construction_male_07",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 351816,
+   "model_sha256": "25bf7358bb2ab4be6cea82e4f0a4b9b9d536be4e2a7041404a399ec3b751fc60",
+   "model_png": "characters/construction_male_07/construction_male_07.glb.png",
+   "model_png_bytes": 175401,
+   "triangles": 8058,
+   "bones": 80,
+   "materials": [
+    "m107_body",
+    "m107_head",
+    "m107_helmet"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "helmet"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/construction_male_07/body_color.webp",
+    "body_normal": "characters/construction_male_07/body_normal.webp",
+    "body_rough": "characters/construction_male_07/body_rough.webp",
+    "head_color": "characters/construction_male_07/head_color.webp",
+    "head_normal": "characters/construction_male_07/head_normal.webp",
+    "head_rough": "characters/construction_male_07/head_rough.webp",
+    "helmet_color": "characters/construction_male_07/helmet_color.webp",
+    "helmet_normal": "characters/construction_male_07/helmet_normal.webp",
+    "helmet_rough": "characters/construction_male_07/helmet_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/construction_male_07/512/body_color.webp",
+    "head_color": "characters/construction_male_07/512/head_color.webp",
+    "helmet_color": "characters/construction_male_07/512/helmet_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 590648,
+    "2k": 0,
+    "512": 57614
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "construction_male_08",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 377900,
+   "model_sha256": "bf4668083b2f1ef420e1b7d8e515f064f8790abb528b2812eaaa5e1faf08ed0e",
+   "model_png": "characters/construction_male_08/construction_male_08.glb.png",
+   "model_png_bytes": 188899,
+   "triangles": 8474,
+   "bones": 80,
+   "materials": [
+    "m108_body",
+    "m108_head",
+    "m108_helmet"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "helmet"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/construction_male_08/body_color.webp",
+    "body_normal": "characters/construction_male_08/body_normal.webp",
+    "body_rough": "characters/construction_male_08/body_rough.webp",
+    "head_color": "characters/construction_male_08/head_color.webp",
+    "head_normal": "characters/construction_male_08/head_normal.webp",
+    "head_rough": "characters/construction_male_08/head_rough.webp",
+    "helmet_color": "characters/construction_male_08/helmet_color.webp",
+    "helmet_normal": "characters/construction_male_08/helmet_normal.webp",
+    "helmet_rough": "characters/construction_male_08/helmet_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/construction_male_08/512/body_color.webp",
+    "head_color": "characters/construction_male_08/512/head_color.webp",
+    "helmet_color": "characters/construction_male_08/512/helmet_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 614930,
+    "2k": 0,
+    "512": 64244
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "delivery_male_01",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 298160,
+   "model_sha256": "d9864e6ca58a6b1a920c26098c7d028b50bf00ce0dfcf0dfd0d9d1f35071aee9",
+   "model_png": "characters/delivery_male_01/delivery_male_01.glb.png",
+   "model_png_bytes": 149559,
+   "triangles": 6800,
+   "bones": 81,
+   "materials": [
+    "m112_body",
+    "m112_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/delivery_male_01/body_color.webp",
+    "body_normal": "characters/delivery_male_01/body_normal.webp",
+    "body_rough": "characters/delivery_male_01/body_rough.webp",
+    "head_color": "characters/delivery_male_01/head_color.webp",
+    "head_normal": "characters/delivery_male_01/head_normal.webp",
+    "head_rough": "characters/delivery_male_01/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/delivery_male_01/512/body_color.webp",
+    "head_color": "characters/delivery_male_01/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 726298,
+    "2k": 0,
+    "512": 72398
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "gardener_male_01",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 329500,
+   "model_sha256": "522b8f9db2141362d09b00e4382c4e9fd6452a54984d9c5a04f279ff5b0ee144",
+   "model_png": "characters/gardener_male_01/gardener_male_01.glb.png",
+   "model_png_bytes": 166378,
+   "triangles": 7470,
+   "bones": 80,
+   "materials": [
+    "m106_body",
+    "m106_head",
+    "m106_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/gardener_male_01/body_color.webp",
+    "body_normal": "characters/gardener_male_01/body_normal.webp",
+    "body_rough": "characters/gardener_male_01/body_rough.webp",
+    "head_color": "characters/gardener_male_01/head_color.webp",
+    "head_normal": "characters/gardener_male_01/head_normal.webp",
+    "head_rough": "characters/gardener_male_01/head_rough.webp",
+    "opacity_color": "characters/gardener_male_01/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/gardener_male_01/512/body_color.webp",
+    "head_color": "characters/gardener_male_01/512/head_color.webp",
+    "opacity_color": "characters/gardener_male_01/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 900982,
+    "2k": 0,
+    "512": 149322
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "wood_male_01",
+   "sex": "m",
+   "dress": "workwear",
+   "model_bytes": 306476,
+   "model_sha256": "ac01931092f6048edd6b2cc9d0479d1595d5c5d1140ee717101fd0c07b606ded",
+   "model_png": "characters/wood_male_01/wood_male_01.glb.png",
+   "model_png_bytes": 157681,
+   "triangles": 7108,
+   "bones": 80,
+   "materials": [
+    "m110_body",
+    "m110_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/wood_male_01/body_color.webp",
+    "body_normal": "characters/wood_male_01/body_normal.webp",
+    "body_rough": "characters/wood_male_01/body_rough.webp",
+    "head_color": "characters/wood_male_01/head_color.webp",
+    "head_normal": "characters/wood_male_01/head_normal.webp",
+    "head_rough": "characters/wood_male_01/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/wood_male_01/512/body_color.webp",
+    "head_color": "characters/wood_male_01/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 644562,
+    "2k": 0,
+    "512": 58514
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "security_female_01",
+   "sex": "f",
+   "dress": "security",
+   "model_bytes": 412248,
+   "model_sha256": "35a3c54d556eda1da215ef3408a7e263ce947bdde748e2647c627c00463a48a7",
+   "model_png": "characters/security_female_01/security_female_01.glb.png",
+   "model_png_bytes": 210458,
+   "triangles": 8973,
+   "bones": 80,
+   "materials": [
+    "f170_head",
+    "f170_body",
+    "f170_hat",
+    "f170_pistol"
+   ],
+   "parts": [
+    "head",
+    "body",
+    "hat",
+    "pistol"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/security_female_01/body_color.webp",
+    "body_normal": "characters/security_female_01/body_normal.webp",
+    "body_rough": "characters/security_female_01/body_rough.webp",
+    "hat_color": "characters/security_female_01/hat_color.webp",
+    "hat_normal": "characters/security_female_01/hat_normal.webp",
+    "hat_rough": "characters/security_female_01/hat_rough.webp",
+    "head_color": "characters/security_female_01/head_color.webp",
+    "head_normal": "characters/security_female_01/head_normal.webp",
+    "head_rough": "characters/security_female_01/head_rough.webp",
+    "pistol_color": "characters/security_female_01/pistol_color.webp",
+    "pistol_normal": "characters/security_female_01/pistol_normal.webp",
+    "pistol_rough": "characters/security_female_01/pistol_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/security_female_01/512/body_color.webp",
+    "hat_color": "characters/security_female_01/512/hat_color.webp",
+    "head_color": "characters/security_female_01/512/head_color.webp",
+    "pistol_color": "characters/security_female_01/512/pistol_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 850256,
+    "2k": 0,
+    "512": 63218
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_03",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 423024,
+   "model_sha256": "9a679ef78e10250f003e615a531a61c492b9bb430ad619e09c6018902c5eea73",
+   "model_png": "characters/female_adult_03/female_adult_03.glb.png",
+   "model_png_bytes": 226526,
+   "triangles": 9208,
+   "bones": 80,
+   "materials": [
+    "f003_body",
+    "f003_head",
+    "f003_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_03/body_color.webp",
+    "body_normal": "characters/female_adult_03/body_normal.webp",
+    "body_rough": "characters/female_adult_03/body_rough.webp",
+    "head_color": "characters/female_adult_03/head_color.webp",
+    "head_normal": "characters/female_adult_03/head_normal.webp",
+    "head_rough": "characters/female_adult_03/head_rough.webp",
+    "opacity_color": "characters/female_adult_03/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_03/512/body_color.webp",
+    "head_color": "characters/female_adult_03/512/head_color.webp",
+    "opacity_color": "characters/female_adult_03/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 888732,
+    "2k": 0,
+    "512": 163002
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_04",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 418348,
+   "model_sha256": "208725d794cb723ea6c9b71a0233654cb10b8878963ace3916f9ddd984f6d996",
+   "model_png": "characters/female_adult_04/female_adult_04.glb.png",
+   "model_png_bytes": 209611,
+   "triangles": 9284,
+   "bones": 80,
+   "materials": [
+    "f004_body",
+    "f004_head",
+    "f004_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_04/body_color.webp",
+    "body_normal": "characters/female_adult_04/body_normal.webp",
+    "body_rough": "characters/female_adult_04/body_rough.webp",
+    "head_color": "characters/female_adult_04/head_color.webp",
+    "head_normal": "characters/female_adult_04/head_normal.webp",
+    "head_rough": "characters/female_adult_04/head_rough.webp",
+    "opacity_color": "characters/female_adult_04/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_04/512/body_color.webp",
+    "head_color": "characters/female_adult_04/512/head_color.webp",
+    "opacity_color": "characters/female_adult_04/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 855642,
+    "2k": 0,
+    "512": 169510
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_05",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 386556,
+   "model_sha256": "c618334952798cd7bb16e5fd96ac0be0300a65e2127ec701ffd772b8f5f0352d",
+   "model_png": "characters/female_adult_05/female_adult_05.glb.png",
+   "model_png_bytes": 199624,
+   "triangles": 8288,
+   "bones": 80,
+   "materials": [
+    "f005_body",
+    "f005_head",
+    "f005_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_05/body_color.webp",
+    "body_normal": "characters/female_adult_05/body_normal.webp",
+    "body_rough": "characters/female_adult_05/body_rough.webp",
+    "head_color": "characters/female_adult_05/head_color.webp",
+    "head_normal": "characters/female_adult_05/head_normal.webp",
+    "head_rough": "characters/female_adult_05/head_rough.webp",
+    "opacity_color": "characters/female_adult_05/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_05/512/body_color.webp",
+    "head_color": "characters/female_adult_05/512/head_color.webp",
+    "opacity_color": "characters/female_adult_05/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 804354,
+    "2k": 0,
+    "512": 133734
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_07",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 372708,
+   "model_sha256": "950eb44dbaccabc1cb53dcb51a415295c405b30832e68ad6fecaed81db3e073a",
+   "model_png": "characters/female_adult_07/female_adult_07.glb.png",
+   "model_png_bytes": 191506,
+   "triangles": 8308,
+   "bones": 81,
+   "materials": [
+    "f007_body",
+    "f007_head",
+    "f007_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_07/body_color.webp",
+    "body_normal": "characters/female_adult_07/body_normal.webp",
+    "body_rough": "characters/female_adult_07/body_rough.webp",
+    "head_color": "characters/female_adult_07/head_color.webp",
+    "head_normal": "characters/female_adult_07/head_normal.webp",
+    "head_rough": "characters/female_adult_07/head_rough.webp",
+    "opacity_color": "characters/female_adult_07/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_07/512/body_color.webp",
+    "head_color": "characters/female_adult_07/512/head_color.webp",
+    "opacity_color": "characters/female_adult_07/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 923078,
+    "2k": 0,
+    "512": 145706
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_08",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 370460,
+   "model_sha256": "ddf429386cb633bd71fd40dd452c84bcfa9ab460efa491ae52889f0c738656d8",
+   "model_png": "characters/female_adult_08/female_adult_08.glb.png",
+   "model_png_bytes": 197139,
+   "triangles": 8276,
+   "bones": 80,
+   "materials": [
+    "f008_body",
+    "f008_head",
+    "f008_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_08/body_color.webp",
+    "body_normal": "characters/female_adult_08/body_normal.webp",
+    "body_rough": "characters/female_adult_08/body_rough.webp",
+    "head_color": "characters/female_adult_08/head_color.webp",
+    "head_normal": "characters/female_adult_08/head_normal.webp",
+    "head_rough": "characters/female_adult_08/head_rough.webp",
+    "opacity_color": "characters/female_adult_08/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_08/512/body_color.webp",
+    "head_color": "characters/female_adult_08/512/head_color.webp",
+    "opacity_color": "characters/female_adult_08/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 880690,
+    "2k": 0,
+    "512": 138914
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_09",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 399320,
+   "model_sha256": "4d6b1f4a9242de9c01deec7fd087bc7582ffdbcfdf56a0c7865a3cd8498390a6",
+   "model_png": "characters/female_adult_09/female_adult_09.glb.png",
+   "model_png_bytes": 195879,
+   "triangles": 9032,
+   "bones": 80,
+   "materials": [
+    "f009_body",
+    "f009_head",
+    "f009_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_09/body_color.webp",
+    "body_normal": "characters/female_adult_09/body_normal.webp",
+    "body_rough": "characters/female_adult_09/body_rough.webp",
+    "head_color": "characters/female_adult_09/head_color.webp",
+    "head_normal": "characters/female_adult_09/head_normal.webp",
+    "head_rough": "characters/female_adult_09/head_rough.webp",
+    "opacity_color": "characters/female_adult_09/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_09/512/body_color.webp",
+    "head_color": "characters/female_adult_09/512/head_color.webp",
+    "opacity_color": "characters/female_adult_09/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 843612,
+    "2k": 0,
+    "512": 143892
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_11",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 425396,
+   "model_sha256": "fc45760ccd8b0adf71ecf8b6c69127e9c2e6ef32dfc9366ced2aca2a599cb7a8",
+   "model_png": "characters/female_adult_11/female_adult_11.glb.png",
+   "model_png_bytes": 206744,
+   "triangles": 8896,
+   "bones": 80,
+   "materials": [
+    "f011_body",
+    "f011_head",
+    "f011_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_11/body_color.webp",
+    "body_normal": "characters/female_adult_11/body_normal.webp",
+    "body_rough": "characters/female_adult_11/body_rough.webp",
+    "head_color": "characters/female_adult_11/head_color.webp",
+    "head_normal": "characters/female_adult_11/head_normal.webp",
+    "head_rough": "characters/female_adult_11/head_rough.webp",
+    "opacity_color": "characters/female_adult_11/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_11/512/body_color.webp",
+    "head_color": "characters/female_adult_11/512/head_color.webp",
+    "opacity_color": "characters/female_adult_11/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 856654,
+    "2k": 0,
+    "512": 122136
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_15",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 450140,
+   "model_sha256": "c56a81220dc29abbd31bd13043cb1e585e12dca883663c5898aa4aad355354c3",
+   "model_png": "characters/female_adult_15/female_adult_15.glb.png",
+   "model_png_bytes": 222207,
+   "triangles": 9832,
+   "bones": 80,
+   "materials": [
+    "f018_body",
+    "f018_head",
+    "f018_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_15/body_color.webp",
+    "body_normal": "characters/female_adult_15/body_normal.webp",
+    "body_rough": "characters/female_adult_15/body_rough.webp",
+    "head_color": "characters/female_adult_15/head_color.webp",
+    "head_normal": "characters/female_adult_15/head_normal.webp",
+    "head_rough": "characters/female_adult_15/head_rough.webp",
+    "opacity_color": "characters/female_adult_15/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_15/512/body_color.webp",
+    "head_color": "characters/female_adult_15/512/head_color.webp",
+    "opacity_color": "characters/female_adult_15/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 809812,
+    "2k": 0,
+    "512": 162302
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_adult_17",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 367800,
+   "model_sha256": "0880cccdd4edf2981fdb426cd1b06f6d5a02ee5e8461ecb8852a471df9b62e29",
+   "model_png": "characters/female_adult_17/female_adult_17.glb.png",
+   "model_png_bytes": 194263,
+   "triangles": 8516,
+   "bones": 80,
+   "materials": [
+    "f006_body",
+    "f006_head",
+    "f006_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_adult_17/body_color.webp",
+    "body_normal": "characters/female_adult_17/body_normal.webp",
+    "body_rough": "characters/female_adult_17/body_rough.webp",
+    "head_color": "characters/female_adult_17/head_color.webp",
+    "head_normal": "characters/female_adult_17/head_normal.webp",
+    "head_rough": "characters/female_adult_17/head_rough.webp",
+    "opacity_color": "characters/female_adult_17/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_adult_17/512/body_color.webp",
+    "head_color": "characters/female_adult_17/512/head_color.webp",
+    "opacity_color": "characters/female_adult_17/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 785698,
+    "2k": 0,
+    "512": 162262
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "female_party_02",
+   "sex": "f",
+   "dress": "everyday",
+   "model_bytes": 461472,
+   "model_sha256": "eda8e753def8a8f0c67e44041503c4d02bf608509391943d2775ed1a561f409e",
+   "model_png": "characters/female_party_02/female_party_02.glb.png",
+   "model_png_bytes": 226985,
+   "triangles": 9874,
+   "bones": 80,
+   "materials": [
+    "f022_body",
+    "f022_head",
+    "f022_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/female_party_02/body_color.webp",
+    "body_normal": "characters/female_party_02/body_normal.webp",
+    "body_rough": "characters/female_party_02/body_rough.webp",
+    "head_color": "characters/female_party_02/head_color.webp",
+    "head_normal": "characters/female_party_02/head_normal.webp",
+    "head_rough": "characters/female_party_02/head_rough.webp",
+    "opacity_color": "characters/female_party_02/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/female_party_02/512/body_color.webp",
+    "head_color": "characters/female_party_02/512/head_color.webp",
+    "opacity_color": "characters/female_party_02/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 1011546,
+    "2k": 0,
+    "512": 179928
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_06",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 326184,
+   "model_sha256": "0aa433c66ba671e29a77894a78554153158d379f09b7da2acb31abec3ea9a12b",
+   "model_png": "characters/male_adult_06/male_adult_06.glb.png",
+   "model_png_bytes": 167742,
+   "triangles": 7456,
+   "bones": 80,
+   "materials": [
+    "m011_body",
+    "m011_head",
+    "m011_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_06/body_color.webp",
+    "body_normal": "characters/male_adult_06/body_normal.webp",
+    "body_rough": "characters/male_adult_06/body_rough.webp",
+    "head_color": "characters/male_adult_06/head_color.webp",
+    "head_normal": "characters/male_adult_06/head_normal.webp",
+    "head_rough": "characters/male_adult_06/head_rough.webp",
+    "opacity_color": "characters/male_adult_06/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_06/512/body_color.webp",
+    "head_color": "characters/male_adult_06/512/head_color.webp",
+    "opacity_color": "characters/male_adult_06/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 1056070,
+    "2k": 0,
+    "512": 197518
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_07",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 330428,
+   "model_sha256": "71098c470572c525980835f2a6d2a1842735c0ba42e5ce5c676490f488e92a8c",
+   "model_png": "characters/male_adult_07/male_adult_07.glb.png",
+   "model_png_bytes": 166904,
+   "triangles": 7588,
+   "bones": 80,
+   "materials": [
+    "m013_body",
+    "m013_head",
+    "m013_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_07/body_color.webp",
+    "body_normal": "characters/male_adult_07/body_normal.webp",
+    "body_rough": "characters/male_adult_07/body_rough.webp",
+    "head_color": "characters/male_adult_07/head_color.webp",
+    "head_normal": "characters/male_adult_07/head_normal.webp",
+    "head_rough": "characters/male_adult_07/head_rough.webp",
+    "opacity_color": "characters/male_adult_07/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_07/512/body_color.webp",
+    "head_color": "characters/male_adult_07/512/head_color.webp",
+    "opacity_color": "characters/male_adult_07/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 775088,
+    "2k": 0,
+    "512": 83024
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_08",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 320480,
+   "model_sha256": "b6669fcc103363f70430b13ab28ff2fb583928a70456fc0bd09adeadb95ca424",
+   "model_png": "characters/male_adult_08/male_adult_08.glb.png",
+   "model_png_bytes": 158012,
+   "triangles": 7364,
+   "bones": 80,
+   "materials": [
+    "m014_body",
+    "m014_head",
+    "m014_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_08/body_color.webp",
+    "body_normal": "characters/male_adult_08/body_normal.webp",
+    "body_rough": "characters/male_adult_08/body_rough.webp",
+    "head_color": "characters/male_adult_08/head_color.webp",
+    "head_normal": "characters/male_adult_08/head_normal.webp",
+    "head_rough": "characters/male_adult_08/head_rough.webp",
+    "opacity_color": "characters/male_adult_08/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_08/512/body_color.webp",
+    "head_color": "characters/male_adult_08/512/head_color.webp",
+    "opacity_color": "characters/male_adult_08/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 865864,
+    "2k": 0,
+    "512": 150766
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_09",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 320512,
+   "model_sha256": "0b3388cae57ee5d92c184d7fd90d4cbd57135fd54a90641c03de081a588ca7ad",
+   "model_png": "characters/male_adult_09/male_adult_09.glb.png",
+   "model_png_bytes": 172017,
+   "triangles": 7428,
+   "bones": 80,
+   "materials": [
+    "m017_body",
+    "m017_head",
+    "m017_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_09/body_color.webp",
+    "body_normal": "characters/male_adult_09/body_normal.webp",
+    "body_rough": "characters/male_adult_09/body_rough.webp",
+    "head_color": "characters/male_adult_09/head_color.webp",
+    "head_normal": "characters/male_adult_09/head_normal.webp",
+    "head_rough": "characters/male_adult_09/head_rough.webp",
+    "opacity_color": "characters/male_adult_09/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_09/512/body_color.webp",
+    "head_color": "characters/male_adult_09/512/head_color.webp",
+    "opacity_color": "characters/male_adult_09/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 904202,
+    "2k": 0,
+    "512": 153258
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_10",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 327152,
+   "model_sha256": "64d133518031c8d02f5e891026a481935d530e4a76ccb230547b444ae138dee0",
+   "model_png": "characters/male_adult_10/male_adult_10.glb.png",
+   "model_png_bytes": 177482,
+   "triangles": 6732,
+   "bones": 80,
+   "materials": [
+    "m024_head",
+    "m024_body",
+    "m024_opacity"
+   ],
+   "parts": [
+    "head",
+    "body",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/male_adult_10/body_color.webp",
+    "body_normal": "characters/male_adult_10/body_normal.webp",
+    "body_rough": "characters/male_adult_10/body_rough.webp",
+    "head_color": "characters/male_adult_10/head_color.webp",
+    "head_normal": "characters/male_adult_10/head_normal.webp",
+    "head_rough": "characters/male_adult_10/head_rough.webp",
+    "opacity_color": "characters/male_adult_10/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_10/512/body_color.webp",
+    "head_color": "characters/male_adult_10/512/head_color.webp",
+    "opacity_color": "characters/male_adult_10/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 727452,
+    "2k": 0,
+    "512": 132090
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_11",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 288452,
+   "model_sha256": "ab9687a47184c62748b02232a539544dc88c965f6799ecc609514bdff3f4db0d",
+   "model_png": "characters/male_adult_11/male_adult_11.glb.png",
+   "model_png_bytes": 157374,
+   "triangles": 6740,
+   "bones": 80,
+   "materials": [
+    "m001_body",
+    "m001_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/male_adult_11/body_color.webp",
+    "body_normal": "characters/male_adult_11/body_normal.webp",
+    "body_rough": "characters/male_adult_11/body_rough.webp",
+    "head_color": "characters/male_adult_11/head_color.webp",
+    "head_normal": "characters/male_adult_11/head_normal.webp",
+    "head_rough": "characters/male_adult_11/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_11/512/body_color.webp",
+    "head_color": "characters/male_adult_11/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 458474,
+    "2k": 0,
+    "512": 44698
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_12",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 291644,
+   "model_sha256": "bf88df7d45d69be335aabe01d948b1c5d4e6658f0ea066f08db23a1bc3421ac7",
+   "model_png": "characters/male_adult_12/male_adult_12.glb.png",
+   "model_png_bytes": 153463,
+   "triangles": 6722,
+   "bones": 80,
+   "materials": [
+    "m007_body",
+    "m007_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/male_adult_12/body_color.webp",
+    "body_normal": "characters/male_adult_12/body_normal.webp",
+    "body_rough": "characters/male_adult_12/body_rough.webp",
+    "head_color": "characters/male_adult_12/head_color.webp",
+    "head_normal": "characters/male_adult_12/head_normal.webp",
+    "head_rough": "characters/male_adult_12/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_12/512/body_color.webp",
+    "head_color": "characters/male_adult_12/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 670932,
+    "2k": 0,
+    "512": 59906
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_16",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 303776,
+   "model_sha256": "08a499103e3fd364a2e0ce5145f763e7a4b4ad62a7013d7e05bc1ff4fe3c4c8f",
+   "model_png": "characters/male_adult_16/male_adult_16.glb.png",
+   "model_png_bytes": 164942,
+   "triangles": 7064,
+   "bones": 80,
+   "materials": [
+    "m019_body",
+    "m019_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/male_adult_16/body_color.webp",
+    "body_normal": "characters/male_adult_16/body_normal.webp",
+    "body_rough": "characters/male_adult_16/body_rough.webp",
+    "head_color": "characters/male_adult_16/head_color.webp",
+    "head_normal": "characters/male_adult_16/head_normal.webp",
+    "head_rough": "characters/male_adult_16/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_16/512/body_color.webp",
+    "head_color": "characters/male_adult_16/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 513604,
+    "2k": 0,
+    "512": 51664
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "male_adult_20",
+   "sex": "m",
+   "dress": "everyday",
+   "model_bytes": 304504,
+   "model_sha256": "089a02417f9a346e8a619ba36bbdcfbf8cc8fd216feed30777dae49728255a6d",
+   "model_png": "characters/male_adult_20/male_adult_20.glb.png",
+   "model_png_bytes": 151746,
+   "triangles": 7120,
+   "bones": 80,
+   "materials": [
+    "m027_body",
+    "m027_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/male_adult_20/body_color.webp",
+    "body_normal": "characters/male_adult_20/body_normal.webp",
+    "body_rough": "characters/male_adult_20/body_rough.webp",
+    "head_color": "characters/male_adult_20/head_color.webp",
+    "head_normal": "characters/male_adult_20/head_normal.webp",
+    "head_rough": "characters/male_adult_20/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/male_adult_20/512/body_color.webp",
+    "head_color": "characters/male_adult_20/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 497668,
+    "2k": 0,
+    "512": 39772
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "sports_female_02",
+   "sex": "f",
+   "dress": "sportswear",
+   "model_bytes": 376996,
+   "model_sha256": "04e690128e16850ae0b0524f64647b7308333dcb039915e0c10458c65ad24123",
+   "model_png": "characters/sports_female_02/sports_female_02.glb.png",
+   "model_png_bytes": 198372,
+   "triangles": 8580,
+   "bones": 80,
+   "materials": [
+    "f013_body",
+    "f013_head",
+    "f013_opacity"
+   ],
+   "parts": [
+    "body",
+    "head",
+    "opacity"
+   ],
+   "alpha_parts": [
+    "opacity"
+   ],
+   "textures": {
+    "body_color": "characters/sports_female_02/body_color.webp",
+    "body_normal": "characters/sports_female_02/body_normal.webp",
+    "body_rough": "characters/sports_female_02/body_rough.webp",
+    "head_color": "characters/sports_female_02/head_color.webp",
+    "head_normal": "characters/sports_female_02/head_normal.webp",
+    "head_rough": "characters/sports_female_02/head_rough.webp",
+    "opacity_color": "characters/sports_female_02/opacity_color.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/sports_female_02/512/body_color.webp",
+    "head_color": "characters/sports_female_02/512/head_color.webp",
+    "opacity_color": "characters/sports_female_02/512/opacity_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 742070,
+    "2k": 0,
+    "512": 120298
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  },
+  {
+   "id": "sports_male_04",
+   "sex": "m",
+   "dress": "sportswear",
+   "model_bytes": 319916,
+   "model_sha256": "315dabf0c5627dec275ec86addc0178245f5fa0657fb09a0e67d8770ec158895",
+   "model_png": "characters/sports_male_04/sports_male_04.glb.png",
+   "model_png_bytes": 165240,
+   "triangles": 7520,
+   "bones": 80,
+   "materials": [
+    "m026_body",
+    "m026_head"
+   ],
+   "parts": [
+    "body",
+    "head"
+   ],
+   "alpha_parts": [],
+   "textures": {
+    "body_color": "characters/sports_male_04/body_color.webp",
+    "body_normal": "characters/sports_male_04/body_normal.webp",
+    "body_rough": "characters/sports_male_04/body_rough.webp",
+    "head_color": "characters/sports_male_04/head_color.webp",
+    "head_normal": "characters/sports_male_04/head_normal.webp",
+    "head_rough": "characters/sports_male_04/head_rough.webp"
+   },
+   "textures_2k": {},
+   "textures_512": {
+    "body_color": "characters/sports_male_04/512/body_color.webp",
+    "head_color": "characters/sports_male_04/512/head_color.webp"
+   },
+   "texture_bytes": {
+    "1k": 526936,
+    "2k": 0,
+    "512": 45508
+   },
+   "source": "Microsoft Rocketbox Avatar Library",
+   "licence": "MIT"
+  }
+ ]
+}
