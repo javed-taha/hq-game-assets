@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "branch": "animals",
  "units": "metres",
- "notes": "Animals for the game, made by the scripts in tools/. A separate branch of the same repository; pin it by its own commit. Each animal is ONE file: a skinned mesh with its skeleton and all of its motion clips inside, wrapped in a PNG the same way as every other model (sha256 and bytes describe the file inside the PNG). Unwrap it and give it to the glTF loader; the clips arrive as the file's animations, by name. The coat is stored as vertex colours (COLOR_0), not as a picture: build one material with vertexColors on, roughness 0.9, metalness 0 (roughness 0.55 for the magpie, whose feathers have a sheen). No pictures, no second UV set. Every clip was made with the feet placed on the ground and then checked frame by frame: lowest_point_m is the lowest any part of the body reaches in that clip, and it is never below 0. So an animal whose origin is put on the ground surface has nothing under the surface, in any clip. Clips are made on the spot: move the animal along its heading at the clip's speed_m_s and the feet will not slide. Cross-fade between clips over about 0.2 seconds.",
+ "notes": "Animals for the game, made by the scripts in tools/. A separate branch of the same repository; pin it by its own commit. Each animal is ONE file: a skinned mesh with its skeleton and all of its motion clips inside, wrapped in a PNG the same way as every other model (sha256 and bytes describe the file inside the PNG). Unwrap it and give it to the glTF loader; the clips arrive as the file's animations, by name. The coat is stored as vertex colours (COLOR_0), not as a picture: build one material with vertexColors on, roughness 0.9, metalness 0 (roughness 0.55 for the magpie, whose feathers have a sheen). No pictures, no second UV set. Every clip was made with the feet placed on the ground and then played back the way a game plays it, in steps of 1/240 s with blending between frames: lowest_point_m is the lowest any part of the body reaches at any instant of that clip, and it is never below 0 (version 1 was only checked on whole frames, and the fast runs dipped below the floor between frames; version 2 lifts the body there: lifted_m says by how much at most). So an animal whose origin is put on the ground surface has nothing under the surface, in any clip. Clips are made on the spot: move the animal along its heading at the clip's speed_m_s and the feet will not slide. Cross-fade between clips over about 0.2 seconds.",
  "animals": [
   {
    "id": "dog",
@@ -13,9 +13,9 @@
    "licence": "CC0-1.0",
    "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
    "file_png": "animals/dog/dog.glb.png",
-   "file_png_bytes": 143333,
-   "bytes": 297544,
-   "sha256": "dadd41d58b99eed79719fd07dc590a0b868784a7b1598a0cf68527ff0586ba62",
+   "file_png_bytes": 143706,
+   "bytes": 298660,
+   "sha256": "724e8a6e567efb0fdc59422dad67ccb55c26f521db5e6d30256a9b494825dc73",
    "triangles": 5640,
    "draw_calls": 1,
    "bones": 26,
@@ -43,7 +43,8 @@
      "seconds": 3.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0
     },
     {
      "name": "walk",
@@ -51,7 +52,8 @@
      "seconds": 0.8,
      "loop": true,
      "speed_m_s": 0.55,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0
     },
     {
      "name": "run",
@@ -59,7 +61,8 @@
      "seconds": 0.467,
      "loop": true,
      "speed_m_s": 1.87,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0007,
+     "lifted_m": 0.0114
     },
     {
      "name": "sit",
@@ -67,7 +70,8 @@
      "seconds": 3.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0
     }
    ]
   },
@@ -80,9 +84,9 @@
    "licence": "CC0-1.0",
    "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
    "file_png": "animals/cat/cat.glb.png",
-   "file_png_bytes": 148141,
-   "bytes": 304600,
-   "sha256": "d6219e32cc79120b713924e55df45f5bab89d85cf9e4e1fa4a869ca515f2d50e",
+   "file_png_bytes": 150299,
+   "bytes": 311532,
+   "sha256": "c8a1ff7e9d431b732f68d7df434f50bd9666f5bd68446725cfcc15e7ceb94815",
    "triangles": 6112,
    "draw_calls": 1,
    "bones": 26,
@@ -110,7 +114,8 @@
      "seconds": 3.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": -0.0
+     "lowest_point_m": 0.0008,
+     "lifted_m": 0.001
     },
     {
      "name": "walk",
@@ -118,7 +123,8 @@
      "seconds": 0.7,
      "loop": true,
      "speed_m_s": 0.314,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0
     },
     {
      "name": "run",
@@ -126,7 +132,8 @@
      "seconds": 0.4,
      "loop": true,
      "speed_m_s": 1.25,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0069
     },
     {
      "name": "sit",
@@ -134,7 +141,8 @@
      "seconds": 3.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0001,
+     "lifted_m": 0.0
     }
    ]
   },
@@ -147,9 +155,9 @@
    "licence": "CC0-1.0",
    "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
    "file_png": "animals/hare/hare.glb.png",
-   "file_png_bytes": 149503,
-   "bytes": 297844,
-   "sha256": "f6cb355a08501598a261f5806c6af89689ccddd6b33703a147e2cd278af322ce",
+   "file_png_bytes": 151860,
+   "bytes": 305880,
+   "sha256": "a63c5eb4cb9833e52c8a9b902a94dcc6d2e158c6ee1589c9db70d1e8f8db8cab",
    "triangles": 6016,
    "draw_calls": 1,
    "bones": 27,
@@ -177,7 +185,8 @@
      "seconds": 3.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": 0.0
+     "lowest_point_m": 0.0008,
+     "lifted_m": 0.001
     },
     {
      "name": "hop",
@@ -185,7 +194,8 @@
      "seconds": 0.533,
      "loop": true,
      "speed_m_s": 0.818,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0007,
+     "lifted_m": 0.0023
     },
     {
      "name": "run",
@@ -193,7 +203,8 @@
      "seconds": 0.367,
      "loop": true,
      "speed_m_s": 3.611,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.1325
     },
     {
      "name": "alert",
@@ -201,7 +212,8 @@
      "seconds": 3.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": 0.0081
+     "lowest_point_m": 0.0081,
+     "lifted_m": 0.0
     }
    ]
   },
@@ -214,9 +226,9 @@
    "licence": "CC0-1.0",
    "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
    "file_png": "animals/squirrel/squirrel.glb.png",
-   "file_png_bytes": 123008,
-   "bytes": 261560,
-   "sha256": "5ec48e67a5d7c29b708bd85306160b686d08a97b5842dadbde421f2e042de2cd",
+   "file_png_bytes": 124878,
+   "bytes": 268196,
+   "sha256": "51bad9d7f4608bcf35e60a0786a2eea440dff8fcbaabda25908c86537734ad77",
    "triangles": 4976,
    "draw_calls": 1,
    "bones": 26,
@@ -244,7 +256,8 @@
      "seconds": 3.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": 0.0
+     "lowest_point_m": 0.0008,
+     "lifted_m": 0.001
     },
     {
      "name": "hop",
@@ -252,7 +265,8 @@
      "seconds": 0.4,
      "loop": true,
      "speed_m_s": 0.4,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0
     },
     {
      "name": "run",
@@ -260,7 +274,8 @@
      "seconds": 0.267,
      "loop": true,
      "speed_m_s": 1.615,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0541
     },
     {
      "name": "eat",
@@ -268,7 +283,8 @@
      "seconds": 3.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": 0.0035
+     "lowest_point_m": 0.0035,
+     "lifted_m": 0.0
     }
    ]
   },
@@ -281,9 +297,9 @@
    "licence": "CC0-1.0",
    "units": "metres, Y up, the animal faces +Z, its feet rest on y = 0, the origin is on the ground under its hips (under its body for the bird)",
    "file_png": "animals/magpie/magpie.glb.png",
-   "file_png_bytes": 99246,
-   "bytes": 256880,
-   "sha256": "6a519fb020f7f7bc5399e95410ea27c73ae4f773448f64cb7c49aa7801f177ac",
+   "file_png_bytes": 101675,
+   "bytes": 263772,
+   "sha256": "7de47c253d23ff2786d98fb73fc376fde582af88de3d95b49277a76d9c1c2401",
    "triangles": 5124,
    "draw_calls": 1,
    "bones": 22,
@@ -311,7 +327,8 @@
      "seconds": 3.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": 0.0
+     "lowest_point_m": 0.0008,
+     "lifted_m": 0.0012
     },
     {
      "name": "walk",
@@ -319,7 +336,8 @@
      "seconds": 0.5,
      "loop": true,
      "speed_m_s": 0.22,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0
     },
     {
      "name": "hop",
@@ -327,7 +345,8 @@
      "seconds": 0.4,
      "loop": true,
      "speed_m_s": 0.4,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0007,
+     "lifted_m": 0.0017
     },
     {
      "name": "peck",
@@ -335,7 +354,8 @@
      "seconds": 2.0,
      "loop": true,
      "speed_m_s": 0.0,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0
     },
     {
      "name": "fly",
@@ -343,7 +363,8 @@
      "seconds": 0.3,
      "loop": true,
      "speed_m_s": 9.0,
-     "lowest_point_m": 0.0005
+     "lowest_point_m": 0.0005,
+     "lifted_m": 0.0
     }
    ]
   }

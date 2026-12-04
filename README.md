@@ -39,3 +39,5 @@ python3 tools/assemble.py && python3 tools/pack_png.py manifest.json
 `python tools/zoo.py <id> look` renders a sheet of poses to `work/look/`. `python tools/check_animal.py <file.glb> <clip> <frame> <out.jpg>` re-opens an exported file part-way through a clip.
 
 See `CREDITS.md`.
+
+Version 2 (3 December 2026): every clip is now checked the way a game plays it, at every instant and with blending between frames, and corrected so that no part of an animal is ever below the floor (`tools/floor_fix.mjs`, applied by `tools/apply_floor_fix.py`). In version 1 the fast runs dipped below the floor between frames (the hare by 12 cm).

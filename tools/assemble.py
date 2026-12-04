@@ -29,7 +29,7 @@ for a in ORDER:
     clips = []
     for c in f["clips"]:
         clips.append({"name": c["name"], "what": ABOUT[a]["clips"][c["name"]], "seconds": c["seconds"], "loop": c["loop"], "speed_m_s": c["speed_m_s"],
-                      "lowest_point_m": max(c["lowest_point_m"], 0.0)})
+                      "lowest_point_m": c["lowest_point_m"]})      # as measured; tools/apply_floor_fix.py then corrects the clips and this figure
     animals.append({
         "id": a, "name": f["name"], "kind": ABOUT[a]["kind"], "where_it_belongs": ABOUT[a]["where"],
         "source": "made in this repository by tools/ (Blender used as a Python library)", "licence": "CC0-1.0",
