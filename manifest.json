@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "branch": "vehicles",
  "units": "metres",
  "notes": "Everyday vehicles for the game, made by the scripts in tools/. A separate branch of the same repository as the characters, clips, engine and concept car (branch main); pin it by its own commit. Each entry has the same shape as the concept car's entry on main (levels of detail as PNG-wrapped glTF files using KHR_mesh_quantization, the same node names, a people block, physics hints, materials by name), so the code that loads and drives the concept car can load and drive these. Differences are stated in each entry: left-hand drive, upright seats, shared palette strips, a second paint colour, and on the tow truck a beacon material, twin rear wheels and no brake calipers. For a wrapped model, sha256 and bytes describe the model inside the PNG, and file_png_bytes the PNG itself.",
@@ -2697,7 +2697,7 @@
    }
   }
  ],
- "motorcycles_note": "Version 2 adds the list 'motorcycles': two supersport motorcycles of generic design. Their entries differ from the four-wheeled ones: two wheels (wheel_f, wheel_r), a fork that tilts and turns, a swingarm, a side stand and a rider block instead of a people block. The four-wheeled entries are unchanged, byte for byte.",
+ "motorcycles_note": "Version 2 added and version 3 rebuilt the list 'motorcycles': two supersport motorcycles of generic design (second pass: layered angular fairings, winglets, engine and exhaust detail, two-colour paints). Their entries differ from the four-wheeled ones: two wheels (wheel_f, wheel_r), a fork that tilts and turns, a swingarm, a side stand and a rider block instead of a people block. The four-wheeled entries are unchanged, byte for byte.",
  "motorcycles": [
   {
    "id": "superbike_1000",
@@ -2708,11 +2708,11 @@
    "credit": "none needed",
    "units": "metres, Y up, the motorcycle faces +Z, tyres rest on y = 0, the origin is on the ground midway between the axles; +X is the rider's left",
    "size_m": {
-    "length": 2.098,
-    "width_with_mirrors": 0.72,
-    "height": 1.074,
+    "length": 2.092,
+    "width_with_mirrors": 0.746,
+    "height": 1.078,
     "front_z": 1.01,
-    "rear_z": -1.088
+    "rear_z": -1.082
    },
    "wheelbase_m": 1.42,
    "rake_deg": 24.0,
@@ -2720,7 +2720,7 @@
    "front_wheel_radius_m": 0.3,
    "rear_wheel_radius_m": 0.32,
    "front_tyre_width_m": 0.12,
-   "rear_tyre_width_m": 0.19,
+   "rear_tyre_width_m": 0.2,
    "wheel_centres": {
     "wheel_f": [
      0.0,
@@ -2738,11 +2738,11 @@
      "level": 0,
      "use": "the motorcycle being ridden, or seen from a few metres",
      "file_png": "vehicles/superbike_1000/superbike_1000_lod0.glb.png",
-     "file_png_bytes": 412713,
-     "bytes": 847728,
-     "sha256": "be2a003b7eecf0172f5a1cb648b649ccff61b06c285d9eff77d59c7fbf44a78a",
-     "triangles": 34672,
-     "draw_calls": 12,
+     "file_png_bytes": 314947,
+     "bytes": 752920,
+     "sha256": "ec012f06d40cf50dbe9c19c86e281641e90ac426b0e4288ebaeb7743b5f07d85",
+     "triangles": 23552,
+     "draw_calls": 17,
      "nodes": [
       "stand",
       "body",
@@ -2756,21 +2756,23 @@
      ],
      "materials": [
       "paint1",
+      "paint2",
       "palette",
       "glass",
       "headlight",
-      "brakelight"
+      "brakelight",
+      "signallight"
      ]
     },
     {
      "level": 1,
      "use": "parked and passing motorcycles at middle distance (about 12 to 40 metres)",
      "file_png": "vehicles/superbike_1000/superbike_1000_lod1.glb.png",
-     "file_png_bytes": 202458,
-     "bytes": 345808,
-     "sha256": "b3913eb44e3d5b678a31042333059ec09d7b276a63e5e78552cb612883fa6d50",
-     "triangles": 12949,
-     "draw_calls": 5,
+     "file_png_bytes": 154061,
+     "bytes": 297596,
+     "sha256": "eb2fdead87fd90dd6b0677669eb4d6d0111bb3f53b78626921d620e610491294",
+     "triangles": 8371,
+     "draw_calls": 8,
      "nodes": [
       "body",
       "fork_turn",
@@ -2779,6 +2781,7 @@
      ],
      "materials": [
       "paint1",
+      "paint2",
       "palette"
      ]
     },
@@ -2786,16 +2789,17 @@
      "level": 2,
      "use": "far motorcycles (beyond about 40 metres)",
      "file_png": "vehicles/superbike_1000/superbike_1000_lod2.glb.png",
-     "file_png_bytes": 64437,
-     "bytes": 108704,
-     "sha256": "22f2adc96fc523393d9ef30f4e03a10562fde4ad3d6d5102e9a17bb3d08ad3f4",
-     "triangles": 2977,
-     "draw_calls": 2,
+     "file_png_bytes": 47249,
+     "bytes": 92516,
+     "sha256": "af3ad7c7af6e782a19cfdc4fca16e7679f12af617c52b22fd0830738f24ffa4a",
+     "triangles": 1939,
+     "draw_calls": 3,
      "nodes": [
       "body"
      ],
      "materials": [
       "paint1",
+      "paint2",
       "palette"
      ]
     }
@@ -2864,43 +2868,43 @@
     "note": "Points in motorcycle space at rest. The grips turn with fork_turn about the steering axis; everything else is fixed to the body.",
     "seat": [
      0.0,
-     0.82,
+     0.84,
      -0.34
     ],
     "pillion_seat": [
      0.0,
-     0.933,
+     0.976,
      -0.7
     ],
     "grip_left": [
      0.275,
-     0.9,
-     0.378
+     0.895,
+     0.371
     ],
     "grip_right": [
      -0.275,
-     0.9,
-     0.378
+     0.895,
+     0.371
     ],
     "peg_left": [
-     0.21,
-     0.437,
+     0.215,
+     0.44,
      -0.3
     ],
     "peg_right": [
-     -0.21,
-     0.437,
+     -0.215,
+     0.44,
      -0.3
     ],
     "tank_top": [
      0.0,
-     0.999,
+     1.001,
      0.12
     ],
     "screen_top": [
      0.0,
-     1.067,
-     0.44
+     1.068,
+     0.49
     ],
     "stand_foot": [
      0.315,
@@ -2962,6 +2966,25 @@
      "clearcoat": 1.0,
      "note": "bodywork colour; any paint preset"
     },
+    "paint2": {
+     "color_linear": [
+      0.42,
+      0.28,
+      0.05
+     ],
+     "roughness": 0.3,
+     "metalness": 0.6,
+     "clearcoat": 1.0,
+     "note": "accent colour: wheels, fork tubes, winglets, the fairing stripe, the seat cowl"
+    },
+    "signallight": {
+     "emissive_linear": [
+      0.8,
+      0.35,
+      0.0
+     ],
+     "note": "the four indicators"
+    },
     "palette": "the shared strips (palette_files), as on the other vehicles here",
     "glass": {
      "color_linear": [
@@ -2991,75 +3014,115 @@
    },
    "paint_presets": [
     {
-     "id": "lime",
+     "id": "lime_gold",
      "paint1": [
       0.1,
       0.42,
       0.02
+     ],
+     "paint2": [
+      0.42,
+      0.28,
+      0.05
      ]
     },
     {
-     "id": "blue",
+     "id": "blue_silver",
      "paint1": [
       0.01,
       0.05,
       0.42
+     ],
+     "paint2": [
+      0.75,
+      0.75,
+      0.73
      ]
     },
     {
-     "id": "red",
+     "id": "red_white",
      "paint1": [
       0.45,
       0.02,
       0.02
-     ]
-    },
-    {
-     "id": "white",
-     "paint1": [
+     ],
+     "paint2": [
       0.82,
       0.82,
       0.8
      ]
     },
     {
-     "id": "black",
+     "id": "white_red",
      "paint1": [
+      0.82,
+      0.82,
+      0.8
+     ],
+     "paint2": [
+      0.45,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "id": "black_gold",
+     "paint1": [
+      0.012,
+      0.012,
+      0.014
+     ],
+     "paint2": [
+      0.42,
+      0.28,
+      0.05
+     ]
+    },
+    {
+     "id": "yellow_black",
+     "paint1": [
+      0.75,
+      0.45,
+      0.01
+     ],
+     "paint2": [
       0.012,
       0.012,
       0.014
      ]
     },
     {
-     "id": "yellow",
-     "paint1": [
-      0.75,
-      0.45,
-      0.01
-     ]
-    },
-    {
-     "id": "orange",
+     "id": "orange_black",
      "paint1": [
       0.8,
       0.18,
       0.01
+     ],
+     "paint2": [
+      0.012,
+      0.012,
+      0.014
      ]
     },
     {
-     "id": "silver",
+     "id": "silver_blue",
      "paint1": [
       0.42,
       0.44,
       0.47
+     ],
+     "paint2": [
+      0.01,
+      0.05,
+      0.42
      ]
     }
    ],
-   "default_paint": "lime",
+   "default_paint": "lime_gold",
    "ao": {
     "path": "vehicles/superbike_1000/ao.webp",
-    "bytes": 214992,
-    "sha256": "381ac7a09a2555818af3d399163ceb08ef908512cc5d7be4591c33ee2be09fdc",
+    "bytes": 222842,
+    "sha256": "99d824292a12c5ba0aa151a04745a51ac863aac5209e0656bf5d2726432ae4c6",
     "uv_set": 1
    }
   },
@@ -3072,11 +3135,11 @@
    "credit": "none needed",
    "units": "metres, Y up, the motorcycle faces +Z, tyres rest on y = 0, the origin is on the ground midway between the axles; +X is the rider's left",
    "size_m": {
-    "length": 2.041,
-    "width_with_mirrors": 0.72,
-    "height": 1.074,
+    "length": 2.035,
+    "width_with_mirrors": 0.746,
+    "height": 1.078,
     "front_z": 0.9875,
-    "rear_z": -1.0535
+    "rear_z": -1.0477
    },
    "wheelbase_m": 1.375,
    "rake_deg": 23.5,
@@ -3102,11 +3165,11 @@
      "level": 0,
      "use": "the motorcycle being ridden, or seen from a few metres",
      "file_png": "vehicles/superbike_600/superbike_600_lod0.glb.png",
-     "file_png_bytes": 413033,
-     "bytes": 851756,
-     "sha256": "50dd5d0428b8ba891f13209f514ba72b1f7d1a28e57689e25b9e9ba17d69efd2",
-     "triangles": 34680,
-     "draw_calls": 12,
+     "file_png_bytes": 312003,
+     "bytes": 745328,
+     "sha256": "4d3835d6c55f264d4d720456cc1e29ad679f8f1dd91db279adf09d6bcbe73351",
+     "triangles": 23280,
+     "draw_calls": 17,
      "nodes": [
       "stand",
       "body",
@@ -3120,21 +3183,23 @@
      ],
      "materials": [
       "paint1",
+      "paint2",
       "palette",
       "glass",
       "headlight",
-      "brakelight"
+      "brakelight",
+      "signallight"
      ]
     },
     {
      "level": 1,
      "use": "parked and passing motorcycles at middle distance (about 12 to 40 metres)",
      "file_png": "vehicles/superbike_600/superbike_600_lod1.glb.png",
-     "file_png_bytes": 203458,
-     "bytes": 347732,
-     "sha256": "06004964ced6364e9690cbfe62e85c62557c6c5eb5324bd54a96fc6a233fdc95",
-     "triangles": 12950,
-     "draw_calls": 5,
+     "file_png_bytes": 152411,
+     "bytes": 293644,
+     "sha256": "f594d7e60f71f7d49282fd3ce82370f5b94ec677a0e3e5b47e950be52ea68f50",
+     "triangles": 8264,
+     "draw_calls": 8,
      "nodes": [
       "body",
       "fork_turn",
@@ -3143,6 +3208,7 @@
      ],
      "materials": [
       "paint1",
+      "paint2",
       "palette"
      ]
     },
@@ -3150,16 +3216,17 @@
      "level": 2,
      "use": "far motorcycles (beyond about 40 metres)",
      "file_png": "vehicles/superbike_600/superbike_600_lod2.glb.png",
-     "file_png_bytes": 64346,
-     "bytes": 108992,
-     "sha256": "3433c99d08be57a3131798658923490d0fab2ed3d3af29ac2ec89f3e3ad14cb6",
-     "triangles": 2980,
-     "draw_calls": 2,
+     "file_png_bytes": 46522,
+     "bytes": 91040,
+     "sha256": "69bcb9d4b8d7789483bc3919c02f5e6edc8692176265009d9cd1ca135a5b75f6",
+     "triangles": 1908,
+     "draw_calls": 3,
      "nodes": [
       "body"
      ],
      "materials": [
       "paint1",
+      "paint2",
       "palette"
      ]
     }
@@ -3228,43 +3295,43 @@
     "note": "Points in motorcycle space at rest. The grips turn with fork_turn about the steering axis; everything else is fixed to the body.",
     "seat": [
      0.0,
-     0.82,
+     0.84,
      -0.329
     ],
     "pillion_seat": [
      0.0,
-     0.958,
+     0.998,
      -0.678
     ],
     "grip_left": [
      0.275,
-     0.9,
-     0.362
+     0.895,
+     0.355
     ],
     "grip_right": [
      -0.275,
-     0.9,
-     0.362
+     0.895,
+     0.355
     ],
     "peg_left": [
-     0.21,
-     0.437,
+     0.215,
+     0.44,
      -0.29
     ],
     "peg_right": [
-     -0.21,
-     0.437,
+     -0.215,
+     0.44,
      -0.29
     ],
     "tank_top": [
      0.0,
-     0.999,
+     1.001,
      0.116
     ],
     "screen_top": [
      0.0,
-     1.067,
-     0.426
+     1.068,
+     0.474
     ],
     "stand_foot": [
      0.315,
@@ -3326,6 +3393,25 @@
      "clearcoat": 1.0,
      "note": "bodywork colour; any paint preset"
     },
+    "paint2": {
+     "color_linear": [
+      0.75,
+      0.75,
+      0.73
+     ],
+     "roughness": 0.3,
+     "metalness": 0.6,
+     "clearcoat": 1.0,
+     "note": "accent colour: wheels, fork tubes, winglets, the fairing stripe, the seat cowl"
+    },
+    "signallight": {
+     "emissive_linear": [
+      0.8,
+      0.35,
+      0.0
+     ],
+     "note": "the four indicators"
+    },
     "palette": "the shared strips (palette_files), as on the other vehicles here",
     "glass": {
      "color_linear": [
@@ -3355,75 +3441,115 @@
    },
    "paint_presets": [
     {
-     "id": "lime",
+     "id": "lime_gold",
      "paint1": [
       0.1,
       0.42,
       0.02
+     ],
+     "paint2": [
+      0.42,
+      0.28,
+      0.05
      ]
     },
     {
-     "id": "blue",
+     "id": "blue_silver",
      "paint1": [
       0.01,
       0.05,
       0.42
+     ],
+     "paint2": [
+      0.75,
+      0.75,
+      0.73
      ]
     },
     {
-     "id": "red",
+     "id": "red_white",
      "paint1": [
       0.45,
       0.02,
       0.02
-     ]
-    },
-    {
-     "id": "white",
-     "paint1": [
+     ],
+     "paint2": [
       0.82,
       0.82,
       0.8
      ]
     },
     {
-     "id": "black",
+     "id": "white_red",
      "paint1": [
+      0.82,
+      0.82,
+      0.8
+     ],
+     "paint2": [
+      0.45,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "id": "black_gold",
+     "paint1": [
+      0.012,
+      0.012,
+      0.014
+     ],
+     "paint2": [
+      0.42,
+      0.28,
+      0.05
+     ]
+    },
+    {
+     "id": "yellow_black",
+     "paint1": [
+      0.75,
+      0.45,
+      0.01
+     ],
+     "paint2": [
       0.012,
       0.012,
       0.014
      ]
     },
     {
-     "id": "yellow",
-     "paint1": [
-      0.75,
-      0.45,
-      0.01
-     ]
-    },
-    {
-     "id": "orange",
+     "id": "orange_black",
      "paint1": [
       0.8,
       0.18,
       0.01
+     ],
+     "paint2": [
+      0.012,
+      0.012,
+      0.014
      ]
     },
     {
-     "id": "silver",
+     "id": "silver_blue",
      "paint1": [
       0.42,
       0.44,
       0.47
+     ],
+     "paint2": [
+      0.01,
+      0.05,
+      0.42
      ]
     }
    ],
-   "default_paint": "blue",
+   "default_paint": "blue_silver",
    "ao": {
     "path": "vehicles/superbike_600/ao.webp",
-    "bytes": 213300,
-    "sha256": "842a4528b868d071053fd59cd986b23d207033c99e86f9fd465b59a1b10c6797",
+    "bytes": 217594,
+    "sha256": "1ee88bb90577627b66d786810bd2f0a9d9c17c9b0503e12ba2cee951b20a872c",
     "uv_set": 1
    }
   }

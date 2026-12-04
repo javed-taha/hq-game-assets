@@ -8,12 +8,14 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DIST = "work/dist"
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
-PAINTS = [{"id": "lime", "paint1": [0.10, 0.42, 0.02]}, {"id": "blue", "paint1": [0.01, 0.05, 0.42]}, {"id": "red", "paint1": [0.45, 0.02, 0.02]},
-          {"id": "white", "paint1": [0.82, 0.82, 0.80]}, {"id": "black", "paint1": [0.012, 0.012, 0.014]}, {"id": "yellow", "paint1": [0.75, 0.45, 0.01]},
-          {"id": "orange", "paint1": [0.8, 0.18, 0.01]}, {"id": "silver", "paint1": [0.42, 0.44, 0.47]}]
+GOLD, BLK, SILV, WHT, RED = [0.42, 0.28, 0.05], [0.012, 0.012, 0.014], [0.75, 0.75, 0.73], [0.82, 0.82, 0.80], [0.45, 0.02, 0.02]
+PAINTS = [{"id": "lime_gold", "paint1": [0.10, 0.42, 0.02], "paint2": GOLD}, {"id": "blue_silver", "paint1": [0.01, 0.05, 0.42], "paint2": SILV},
+          {"id": "red_white", "paint1": RED, "paint2": WHT}, {"id": "white_red", "paint1": WHT, "paint2": RED}, {"id": "black_gold", "paint1": BLK, "paint2": GOLD},
+          {"id": "yellow_black", "paint1": [0.75, 0.45, 0.01], "paint2": BLK}, {"id": "orange_black", "paint1": [0.8, 0.18, 0.01], "paint2": BLK},
+          {"id": "silver_blue", "paint1": [0.42, 0.44, 0.47], "paint2": [0.01, 0.05, 0.42]}]
 DESCR = {
-    "superbike_1000": dict(name="Supersport motorcycle, litre class, full fairing", default="lime", top_kmh=299, zero_100_s=3.1),
-    "superbike_600": dict(name="Supersport motorcycle, middleweight class, full fairing", default="blue", top_kmh=260, zero_100_s=3.5),
+    "superbike_1000": dict(name="Supersport motorcycle, litre class, full fairing", default="lime_gold", top_kmh=299, zero_100_s=3.1),
+    "superbike_600": dict(name="Supersport motorcycle, middleweight class, full fairing", default="blue_silver", top_kmh=260, zero_100_s=3.5),
 }
 bikes = []
 for vid, d in DESCR.items():
@@ -31,7 +33,7 @@ for vid, d in DESCR.items():
                      "nodes": [k for k in rep["nodes"] if not k.endswith("_mesh")], "materials": rep["materials"]})
     b = f["lods"][0]["bounds"]; half = pv["rake_rad"] / 2
     mir = lambda p: [round(-p[0], 3), p[1], p[2]]
-    p1 = next(p["paint1"] for p in PAINTS if p["id"] == d["default"])
+    p1 = next(p["paint1"] for p in PAINTS if p["id"] == d["default"]); p2 = next(p["paint2"] for p in PAINTS if p["id"] == d["default"])
     e = {
         "id": vid, "kind": "motorcycle", "name": d["name"],
         "source": "made in this repository by tools/bike.py (Blender used as a Python library); a generic design of its class, no maker's shapes, names or badges copied",
@@ -77,6 +79,8 @@ for vid, d in DESCR.items():
                           "centre_of_mass": [0.0, 0.55, 0.05], "collider": {"shape": "box", "half_extents": [0.20, 0.42, 0.95], "centre": [0.0, 0.60, -0.04]},
                           "balance": "a single-track vehicle: lean angle for a steady corner = atan(v^2 / (g * radius)); below walking pace keep it upright by the rider's foot"},
         "materials": {"paint1": {"color_linear": p1, "roughness": 0.28, "metalness": 0.6, "clearcoat": 1.0, "note": "bodywork colour; any paint preset"},
+                      "paint2": {"color_linear": p2, "roughness": 0.3, "metalness": 0.6, "clearcoat": 1.0, "note": "accent colour: wheels, fork tubes, winglets, the fairing stripe, the seat cowl"},
+                      "signallight": {"emissive_linear": [0.8, 0.35, 0.0], "note": "the four indicators"},
                       "palette": "the shared strips (palette_files), as on the other vehicles here",
                       "glass": {"color_linear": [0.05, 0.07, 0.08], "opacity": 0.4, "roughness": 0.05, "note": "the screen"},
                       "headlight": {"emissive_linear": [0.54, 0.74, 1.0]}, "brakelight": {"emissive_linear": [0.7, 0.0, 0.0], "note": "tail lamp; brighten when braking"}},
@@ -86,8 +90,8 @@ for vid, d in DESCR.items():
     bikes.append(e)
 
 man = json.load(open("manifest.json"))
-man["version"] = 2
-man["motorcycles_note"] = ("Version 2 adds the list 'motorcycles': two supersport motorcycles of generic design. Their entries differ from the four-wheeled ones: "
+man["version"] = 3
+man["motorcycles_note"] = ("Version 2 added and version 3 rebuilt the list 'motorcycles': two supersport motorcycles of generic design (second pass: layered angular fairings, winglets, engine and exhaust detail, two-colour paints). Their entries differ from the four-wheeled ones: "
                            "two wheels (wheel_f, wheel_r), a fork that tilts and turns, a swingarm, a side stand and a rider block instead of a people block. "
                            "The four-wheeled entries are unchanged, byte for byte.")
 man["motorcycles"] = bikes

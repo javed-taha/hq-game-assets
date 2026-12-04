@@ -14,11 +14,11 @@ from mathutils import Matrix, Vector
 
 SPECS = {
     # litre class: longer, wider tail, bigger rear tyre
-    "superbike_1000": dict(name="Supersport motorcycle, litre class, full fairing", WB=1.42, RF=0.300, RR=0.320, HWF=0.060, HWR=0.095,
-                           rake=24.0, trail=0.10, scale_w=1.0, tail_up=0.0, mass=200, power_kw=150),
+    "superbike_1000": dict(name="Supersport motorcycle, litre class, full fairing", WB=1.42, RF=0.300, RR=0.320, HWF=0.060, HWR=0.100,
+                           rake=24.0, trail=0.10, scale_w=1.0, tail_up=0.0, mass=200, power_kw=150, wings=2),
     # middleweight: shorter, slimmer, higher tail
     "superbike_600": dict(name="Supersport motorcycle, middleweight class, full fairing", WB=1.375, RF=0.300, RR=0.315, HWF=0.060, HWR=0.090,
-                          rake=23.5, trail=0.097, scale_w=0.94, tail_up=0.03, mass=185, power_kw=90),
+                          rake=23.5, trail=0.097, scale_w=0.94, tail_up=0.03, mass=185, power_kw=90, wings=1),
 }
 
 
@@ -90,89 +90,144 @@ def bike_tyre(R, hw, Rr, seg=44):
     return o
 
 
+def facet(name, z0, z1, n, keys, material, sw=1.0, sharp=18):
+    """A lofted panel with a faceted section: keys = [(x_fn, y_fn), ...] from the bottom centre round to the top centre."""
+    ZS = [z0 + i * (z1 - z0) / n for i in range(n + 1)]
+    rings = []
+    for z in ZS:
+        half = [((0.0 if i in (0, len(keys) - 1) else max(0.002, kx(z) * sw)), ky(z)) for i, (kx, ky) in enumerate(keys)]
+        rings.append(ring_from_half(half))
+    v, f = loft(ZS, rings)
+    o = new_obj(name, v, f, material); sharpen(o, sharp)
+    return o
+
+
+def side_panel(name, outline, xf, thick, material, h=0.03):
+    """A panel with an exact side-view outline [(z, y), ...]; its outer face lies at x = xf(z, y)."""
+    bm = gridded_polygon(outline, h)
+    bm.verts.ensure_lookup_table(); idx = {v: i for i, v in enumerate(bm.verts)}
+    pts = [(v.co.x, v.co.y) for v in bm.verts]; n = len(pts)
+    verts = [(xf(z, y), y, z) for (z, y) in pts] + [(max(0.0, xf(z, y) - thick), y, z) for (z, y) in pts]
+    faces = [tuple(idx[v] for v in f.verts) for f in bm.faces] + [tuple(n + idx[v] for v in reversed(f.verts)) for f in bm.faces]
+    for e in bm.edges:
+        if len(e.link_faces) == 1:
+            a, b = idx[e.verts[0]], idx[e.verts[1]]
+            faces.append((a, b, n + b, n + a))
+    bm.free()
+    o = new_obj(name, verts, faces, material); sharpen(o, 32)
+    return o
+
+
+def clamp01(t):
+    return max(0.0, min(1.0, t))
+
+
 def build_bike(S):
     reset()
     WB, RF, RR, HWF, HWR = S["WB"], S["RF"], S["RR"], S["HWF"], S["HWR"]
     AXF, AXR = WB / 2, -WB / 2
     rake = math.radians(S["rake"]); u = Vector((0, math.cos(rake), -math.sin(rake)))        # up the steering axis
     sw_ = S["scale_w"]; TU = S["tail_up"]
-    k = WB / 1.42                                                                          # stretch along z
+    k = WB / 1.42
     Z = lambda z: z * k
+    C = lambda pts: Curve([(Z(a), b) for (a, b) in pts])
+    L = lambda pts: [(Z(a), b) for (a, b) in pts]
+    both = lambda o: [o, mirror_x(o)]
+    body_parts = []
 
-    # ------------------------------------------------------------ the bodywork: fairing, tank, tail and screen
-    def panel(name, z0, z1, n, yb, yt, wd, boxy, material, belly=False):
-        ZS = [z0 + i * (z1 - z0) / n for i in range(n + 1)]
-        rings = []
-        for z in ZS:
-            b, t, w = yb(z), yt(z), wd(z) * sw_
-            H = max(0.01, t - b); yc = (b + t) / 2
-            half = []
-            for i in range(13):
-                a = math.radians(-90 + 180 * i / 12)
-                cx = max(0.0, math.cos(a)) ** boxy if 0 < i < 12 else 0.0
-                sy = math.sin(a); yy = yc + (H / 2) * math.copysign(abs(sy) ** 0.8, sy)
-                f = min(1.0, max(0.0, (yy - b) / H))
-                taper = (0.58 + 0.42 * min(1.0, f / 0.5) ** 0.8) if (belly and z < Z(0.37)) else 1.0
-                half.append((w * cx * taper, yy))
-            rings.append(ring_from_half(half))
-        v, f = loft(ZS, rings)
-        o = subsurf(new_obj(name, v, f, material), 1); sharpen(o, 26)
-        return o
+    # ------------------------------------------------------------ side fairings: exact side outlines, layered
+    XO = C([(-0.06, 0.195), (0.10, 0.238), (0.30, 0.242), (0.42, 0.215), (0.55, 0.17), (0.68, 0.105), (0.80, 0.022)])
+    def xfair(z, y):
+        tuck = 1.0 - 0.24 * clamp01((0.50 - y) / 0.22) ** 1.5 - 0.22 * clamp01((y - 0.80) / 0.16) ** 1.3
+        return XO(z) * sw_ * tuck
+    fair = L([(0.80, 0.800), (0.72, 0.895), (0.60, 0.945), (0.47, 0.955), (0.40, 0.925), (0.30, 0.800), (0.16, 0.680), (0.04, 0.600), (-0.045, 0.560),
+              (0.045, 0.470), (0.005, 0.415), (0.115, 0.385), (0.26, 0.330), (0.335, 0.365), (0.375, 0.500), (0.40, 0.600), (0.47, 0.655), (0.60, 0.700), (0.72, 0.745)])
+    fair_lr = both(side_panel("fairing", fair, xfair, 0.03, "paint1"))
+    body_parts += fair_lr
+    stripe = L([(0.565, 0.925), (0.505, 0.937), (0.205, 0.475), (0.275, 0.445)])
+    body_parts += both(side_panel("stripe", stripe, lambda z, y: xfair(z, y) + 0.004, 0.007, "paint2", h=0.05))
+    # an inner dark layer shows in the notch and behind the trailing edge
+    inner = L([(0.33, 0.40), (0.30, 0.76), (0.10, 0.63), (-0.10, 0.52), (-0.09, 0.36), (0.10, 0.30), (0.28, 0.315)])
+    body_parts += both(side_panel("inner_panel", inner, lambda z, y: (XO(z) - 0.035) * sw_, 0.02, "pal_black_plastic"))
+    BT = C([(-0.38, 0.6), (-0.22, 1.0), (0.2, 1.0), (0.34, 0.78)])
+    def xbelly(z, y):
+        return 0.19 * sw_ * BT(z) * (0.42 + 0.58 * clamp01((y - 0.135) / 0.17) ** 0.7)
+    belly = L([(0.335, 0.300), (0.305, 0.200), (0.22, 0.150), (-0.10, 0.138), (-0.27, 0.168), (-0.38, 0.275), (-0.25, 0.292), (-0.06, 0.300), (0.10, 0.325), (0.25, 0.322)])
+    body_parts += both(side_panel("belly", belly, xbelly, 0.025, "paint1"))
+    body_parts.append(facet("keel", Z(-0.30), Z(0.30), 16, [(lambda z: 0, C([(-0.3, 0.165), (-0.1, 0.136), (0.22, 0.148), (0.3, 0.19)])),
+                                                             (lambda z: 0.085 * BT(z), C([(-0.3, 0.175), (-0.1, 0.142), (0.22, 0.155), (0.3, 0.2)])),
+                                                             (lambda z: 0.085 * BT(z), lambda z: 0.215), (lambda z: 0, lambda z: 0.215)], "pal_black_plastic", sw_))
+    # winglets on the nose
+    for (y0, pts) in ((0.792, [(0.175, 0.615), (0.175, 0.455), (0.315, 0.482), (0.322, 0.522)]),) + (((0.732, [(0.19, 0.575), (0.19, 0.445), (0.298, 0.468), (0.304, 0.502)]),) if S.get("wings", 2) > 1 else ()):
+        body_parts += both(prism([(x * sw_, Z(zz)) for (x, zz) in pts], "y", y0, y0 + 0.011, "paint2", "winglet"))
 
-    yb = Curve([(Z(0.77), 0.80), (Z(0.66), 0.70), (Z(0.50), 0.655), (Z(0.41), 0.63), (Z(0.365), 0.42), (Z(0.30), 0.22), (Z(0.10), 0.15), (Z(-0.10), 0.16),
-                (Z(-0.20), 0.20), (Z(-0.25), 0.27)])
-    ytf = Curve([(Z(0.77), 0.845), (Z(0.69), 0.925), (Z(0.60), 0.97), (Z(0.50), 0.985), (Z(0.40), 0.965), (Z(0.34), 0.88), (Z(0.20), 0.72), (Z(0.0), 0.60),
-                 (Z(-0.15), 0.52), (Z(-0.25), 0.47)])
-    wdf = Curve([(Z(0.77), 0.03), (Z(0.71), 0.10), (Z(0.58), 0.165), (Z(0.44), 0.205), (Z(0.32), 0.24), (Z(0.10), 0.245), (Z(-0.10), 0.22), (Z(-0.25), 0.165)])
-    fairing = panel("fairing", Z(-0.25), Z(0.77), 44, yb, ytf, wdf, 0.36, "paint1", belly=True)
-    ybt = Curve([(Z(-0.22), 0.71), (Z(0.0), 0.715), (Z(0.20), 0.775), (Z(0.36), 0.85)])
-    yt = Curve([(Z(-0.22), 0.83), (Z(-0.17), 0.865), (Z(-0.09), 0.935), (Z(0.0), 0.978), (Z(0.14), 1.0), (Z(0.28), 0.985), (Z(0.36), 0.95)])
-    wdt = Curve([(Z(-0.22), 0.13), (Z(-0.12), 0.15), (Z(-0.02), 0.19), (Z(0.10), 0.225), (Z(0.25), 0.215), (Z(0.36), 0.17)])
-    tank = panel("tank", Z(-0.22), Z(0.36), 22, ybt, yt, wdt, 0.48, "paint1")
-    ybl = Curve([(Z(-1.02), 0.945 + TU), (Z(-0.85), 0.875 + TU), (Z(-0.60), 0.79 + TU * 0.5), (Z(-0.40), 0.735), (Z(-0.18), 0.70)])
-    ytl = Curve([(Z(-1.02), 1.0 + TU), (Z(-0.80), 0.965 + TU), (Z(-0.60), 0.89 + TU * 0.5), (Z(-0.50), 0.835), (Z(-0.34), 0.82), (Z(-0.18), 0.835)])
-    wdl = Curve([(Z(-1.02), 0.035), (Z(-0.80), 0.10), (Z(-0.58), 0.135), (Z(-0.40), 0.145), (Z(-0.18), 0.13)])
-    tail = panel("tail", Z(-1.02), Z(-0.18), 30, ybl, ytl, wdl, 0.45, "paint1")
-    tail.data.materials.append(mat("pal_seat_main"))
-    for p in tail.data.polygons:
-        c = unB(p.center); nrm = unB(p.normal)
-        if nrm[1] > 0.5 and (Z(-0.52) < c[2] < Z(-0.19) or (Z(-0.84) < c[2] < Z(-0.61) and abs(c[0]) < 0.07)):
-            p.material_index = 1
-    bub = Curve([(Z(0.40), 0.06), (Z(0.47), 0.092), (Z(0.58), 0.05), (Z(0.67), 0.004)])
-    wds = Curve([(Z(0.40), 0.14), (Z(0.55), 0.115), (Z(0.67), 0.055)])
-    screen = panel("screen", Z(0.40), Z(0.67), 12, lambda z: ytf(z) - 0.014, lambda z: ytf(z) + bub(z), wds, 0.75, "glass")
-    shell = join([fairing, tank, tail, screen], "shell")
-    bvh = bvh_of(shell)
-    body_parts = [shell]
-    # lamps: two slanted headlamps on the nose, a tail lamp, a dark intake between the headlamps
-    hl = rounded([(0.03, 0.80), (0.150 * sw_, 0.872), (0.135 * sw_, 0.91), (0.032, 0.85)], 0.008)
-    body_parts.append(raised(bvh, hl, "z", +1, 0.004, "headlight", h=0.03, name="lamp_l"))
-    body_parts.append(raised(bvh, [(-x, y) for (x, y) in hl][::-1], "z", +1, 0.004, "headlight", h=0.03, name="lamp_r"))
-    body_parts.append(raised(bvh, rounded([(-0.02, 0.775), (0.02, 0.775), (0.017, 0.815), (-0.017, 0.815)], 0.006), "z", +1, 0.002, "pal_frit", h=0.02, name="intake"))
-    body_parts.append(raised(bvh, rounded([(-0.024, 0.955 + TU), (0.024, 0.955 + TU), (0.02, 0.99 + TU), (-0.02, 0.99 + TU)], 0.005), "z", -1, 0.004, "brakelight", h=0.02, name="tail_lamp"))
-    # what shows through the gaps: engine, frame spars, under-seat, rear shock
-    body_parts.append(rounded_box((-0.155 * sw_, 0.20, Z(-0.21)), (0.155 * sw_, 0.60, Z(0.30)), 0.04, "pal_mechanical", "engine", 2))
+    # ------------------------------------------------------------ centre bodywork: nose core, screen, tank, tail, seat
+    top = C([(0.40, 0.925), (0.47, 0.953), (0.60, 0.943), (0.72, 0.893), (0.795, 0.812)])
+    low = C([(0.40, 0.600), (0.47, 0.657), (0.60, 0.702), (0.72, 0.747), (0.795, 0.790)])
+    wn = lambda z: max(0.01, XO(z) - 0.014)
+    nose = facet("nose", Z(0.40), Z(0.795), 16, [(lambda z: 0, lambda z: low(z) + 0.008), (wn, lambda z: low(z) + 0.02), (lambda z: wn(z) * 0.98, lambda z: low(z) + 0.6 * (top(z) - low(z))),
+                                                 (lambda z: wn(z) * 0.72, lambda z: top(z) - 0.02), (lambda z: wn(z) * 0.3, lambda z: top(z) - 0.004), (lambda z: 0, lambda z: top(z) - 0.002)], "paint1", sw_)
+    bub = C([(0.41, 0.075), (0.49, 0.112), (0.60, 0.065), (0.70, 0.004)]); wsc = C([(0.41, 0.15), (0.55, 0.125), (0.70, 0.05)])
+    screen = facet("screen", Z(0.41), Z(0.70), 12, [(lambda z: 0, lambda z: top(z) - 0.012), (wsc, lambda z: top(z) - 0.008), (lambda z: wsc(z) * 0.82, lambda z: top(z) + 0.6 * bub(z)),
+                                                    (lambda z: wsc(z) * 0.38, lambda z: top(z) + bub(z)), (lambda z: 0, lambda z: top(z) + bub(z) + 0.004)], "glass", sw_, sharp=40)
+    ybt = C([(-0.22, 0.715), (0.0, 0.705), (0.20, 0.765), (0.40, 0.895)])
+    ytt = C([(-0.22, 0.835), (-0.16, 0.878), (-0.08, 0.948), (0.02, 0.988), (0.15, 1.002), (0.30, 0.975), (0.40, 0.93)])
+    tank = facet("tank", Z(-0.22), Z(0.40), 24, [(lambda z: 0, ybt), (C([(-0.22, 0.125), (-0.10, 0.135), (0.0, 0.17), (0.12, 0.20), (0.30, 0.19), (0.40, 0.145)]), lambda z: ybt(z) + 0.012),
+                                                 (C([(-0.22, 0.11), (-0.12, 0.118), (0.0, 0.185), (0.12, 0.222), (0.30, 0.20), (0.40, 0.135)]), lambda z: ytt(z) - 0.078),
+                                                 (C([(-0.22, 0.07), (0.0, 0.105), (0.15, 0.125), (0.40, 0.08)]), lambda z: ytt(z) - 0.014), (lambda z: 0, ytt)], "paint1", sw_)
+    ybl = C([(-1.0, 0.985 + TU), (-0.85, 0.905 + TU), (-0.62, 0.805 + TU * 0.5), (-0.40, 0.742), (-0.18, 0.70)])
+    ytl = C([(-1.0, 1.03 + TU), (-0.82, 0.985 + TU), (-0.62, 0.905 + TU * 0.5), (-0.50, 0.842), (-0.34, 0.815), (-0.18, 0.832)])
+    wlo = C([(-1.0, 0.018), (-0.82, 0.075), (-0.60, 0.12), (-0.40, 0.135), (-0.18, 0.125)]); wup = C([(-1.0, 0.03), (-0.82, 0.095), (-0.60, 0.135), (-0.40, 0.15), (-0.18, 0.135)])
+    tail = facet("tail", Z(-1.0), Z(-0.18), 28, [(lambda z: 0, ybl), (wlo, lambda z: ybl(z) + 0.012), (wup, lambda z: ytl(z) - 0.022), (lambda z: wup(z) * 0.5, ytl), (lambda z: 0, ytl)], "paint1", sw_)
+    seat = facet("seat", Z(-0.53), Z(-0.20), 12, [(lambda z: 0, lambda z: ytl(z) - 0.006), (lambda z: wup(z) - 0.012, lambda z: ytl(z) - 0.006), (lambda z: wup(z) - 0.03, lambda z: ytl(z) + 0.022),
+                                                  (lambda z: 0, lambda z: ytl(z) + 0.027)], "pal_seat_main", sw_, sharp=30)
+    hump = C([(-0.83, 0.0), (-0.74, 0.036), (-0.62, 0.03), (-0.56, 0.0)])
+    cowl = facet("seat_cowl", Z(-0.83), Z(-0.56), 10, [(lambda z: 0, lambda z: ytl(z) - 0.006), (lambda z: wup(z) * 0.62, lambda z: ytl(z) - 0.004), (lambda z: wup(z) * 0.45, lambda z: ytl(z) + hump(z)),
+                                                       (lambda z: 0, lambda z: ytl(z) + hump(z) * 1.15)], "paint2", sw_)
+    skin = join([copy(nose, "sk0"), copy(fair_lr[0], "sk1"), copy(fair_lr[1], "sk2")], "front_skin")
+    bvh = bvh_of(skin)
+    hl = rounded([(0.018, 0.812), (0.112 * sw_, 0.858), (0.106 * sw_, 0.878), (0.02, 0.838)], 0.005)
+    body_parts.append(raised(bvh, hl, "z", +1, 0.004, "headlight", h=0.025, name="lamp_l"))
+    body_parts.append(raised(bvh, [(-x, y) for (x, y) in hl][::-1], "z", +1, 0.004, "headlight", h=0.025, name="lamp_r"))
+    body_parts.append(raised(bvh, rounded([(-0.024, 0.772), (0.024, 0.772), (0.02, 0.803), (-0.02, 0.803)], 0.005), "z", +1, 0.002, "pal_frit", h=0.02, name="intake"))
+    bpy.data.objects.remove(skin, do_unlink=True)
+    bvh_t = bvh_of(tail)
+    body_parts.append(raised(bvh_t, rounded([(-0.022, 0.998 + TU), (0.022, 0.998 + TU), (0.02, 1.022 + TU), (-0.02, 1.022 + TU)], 0.004), "z", -1, 0.004, "brakelight", h=0.015, name="tail_lamp"))
+    body_parts += [nose, screen, tank, tail, seat, cowl]
+
+    # ------------------------------------------------------------ engine, frame, exhaust and fittings
     pivot = Vector((0, 0.415, Z(-0.125)))
     head = Vector((0, 0.865, 0.81 + S["trail"] + (AXF - 0.71) - 0.865 * math.tan(rake)))            # a point on the steering axis
+    body_parts.append(rounded_box((-0.15 * sw_, 0.21, Z(-0.20)), (0.15 * sw_, 0.56, Z(0.24)), 0.035, "pal_mechanical", "engine", 2))
+    body_parts.append(rounded_box((-0.14 * sw_, 0.50, Z(0.08)), (0.14 * sw_, 0.70, Z(0.29)), 0.03, "pal_mechanical", "cylinder_head", 2))
+    body_parts.append(cylinder_x(-0.188 * sw_, -0.145, 0.36, Z(-0.06), 0.088, 24, "pal_steel_grey", "clutch_cover"))
+    body_parts.append(cylinder_x(0.145, 0.182 * sw_, 0.36, Z(0.10), 0.072, 24, "pal_steel_grey", "generator_cover"))
+    body_parts.append(rounded_box((-0.165 * sw_, 0.40, Z(0.322)), (0.165 * sw_, 0.69, Z(0.352)), 0.006, "pal_frit", "radiator", 1))
+    for x in (-0.09, -0.03, 0.03, 0.09):
+        body_parts.append(seg_tube((x, 0.56, Z(0.30)), (x, 0.37, Z(0.318)), 0.017, "pal_steel_grey", 8, "header"))
+        body_parts.append(seg_tube((x, 0.37, Z(0.318)), (x * 0.45, 0.205, Z(0.19)), 0.017, "pal_steel_grey", 8, "header"))
+    body_parts.append(seg_tube((0, 0.2, Z(0.19)), (-0.06, 0.2, Z(-0.10)), 0.032, "pal_steel_grey", 10, "collector"))
+    body_parts.append(seg_tube((-0.06, 0.2, Z(-0.10)), (-0.205, 0.305, Z(-0.44)), 0.056, "pal_steel_grey", 18, "silencer", r1=0.064))
+    body_parts.append(seg_tube((-0.205, 0.305, Z(-0.44)), (-0.212, 0.315, Z(-0.475)), 0.056, "pal_black_plastic", 18, "silencer_tip", r1=0.04))
     for sx in (-1, 1):
-        body_parts.append(beam((sx * 0.12 * sw_, head.y - 0.04, head.z - 0.06), (sx * 0.17 * sw_, pivot.y + 0.12, pivot.z + 0.03), 0.04, 0.11, 0.13, "pal_aluminium", "spar"))
-        body_parts.append(beam((sx * 0.15 * sw_, pivot.y + 0.14, pivot.z + 0.01), (sx * 0.15 * sw_, pivot.y - 0.10, pivot.z - 0.01), 0.035, 0.10, 0.08, "pal_aluminium", "pivot_plate"))
-        body_parts.append(tube_x(sx * 0.165, sx * 0.255, 0.425, Z(-0.30), 0.011, "pal_hardware", 10, "peg"))
-        body_parts.append(beam((sx * 0.165, 0.52, Z(-0.22)), (sx * 0.165, 0.42, Z(-0.31)), 0.012, 0.05, 0.035, "pal_aluminium", "rearset"))
-        body_parts.append(seg_tube((sx * 0.185 * sw_, 0.985, Z(0.50)), (sx * 0.275, 1.035, Z(0.505)), 0.008, "pal_black_plastic", 8, "mirror_stalk"))
-        body_parts.append(rounded_box((sx * 0.305 - 0.055, 1.008, Z(0.492)), (sx * 0.305 + 0.055, 1.066, Z(0.52)), 0.012, "pal_black_plastic", "mirror", 2))
-    body_parts.append(rounded_box((-0.07, 0.58, Z(-0.50)), (0.07, 0.74, Z(-0.22)), 0.02, "pal_black_plastic", "undertray", 2))
-    for sx in (-1, 1):
-        body_parts.append(beam((sx * 0.11, 0.60, Z(-0.17)), (sx * 0.085, 0.80 + TU * 0.5, Z(-0.72)), 0.022, 0.035, 0.028, "pal_aluminium", "subframe"))
-    body_parts.append(seg_tube((0, 0.70, Z(-0.20)), (0, 0.44, Z(-0.30)), 0.028, "pal_hardware", 12, "shock"))
-    body_parts.append(rounded_box((-0.075, 0.925, Z(0.395)), (0.075, 0.975, Z(0.455)), 0.012, "pal_black_plastic", "dash", 2))
-    # number-plate hanger (blank plate) and the silencer on the right
-    body_parts.append(beam((0, 0.84 + TU, Z(-0.94)), (0, 0.70 + TU * 0.5, Z(-1.07)), 0.05, 0.02, 0.02, "pal_black_plastic", "hanger"))
-    body_parts.append(rounded_box((-0.09, 0.615 + TU * 0.5, Z(-1.088)), (0.09, 0.735 + TU * 0.5, Z(-1.078)), 0.004, "pal_plate", "plate", 1))
-    body_parts.append(seg_tube((-0.175 * sw_, 0.30, Z(-0.22)), (-0.205, 0.47, Z(-0.64)), 0.052, "pal_steel_grey", 18, "silencer", r1=0.06))
-    body_parts.append(seg_tube((-0.205, 0.47, Z(-0.64)), (-0.207, 0.478, Z(-0.665)), 0.046, "pal_black_plastic", 18, "silencer_tip", r1=0.036))
-    body_parts.append(seg_tube((-0.10, 0.20, Z(0.0)), (-0.175 * sw_, 0.30, Z(-0.22)), 0.028, "pal_steel_grey", 12, "link_pipe"))
-    body = join(body_parts, "body"); sharpen(body, 35)
+        body_parts.append(beam((sx * 0.11 * sw_, head.y - 0.03, head.z - 0.05), (sx * 0.168 * sw_, pivot.y + 0.10, pivot.z + 0.03), 0.04, 0.115, 0.14, "pal_aluminium", "spar"))
+        body_parts.append(beam((sx * 0.168 * sw_, pivot.y + 0.16, pivot.z + 0.015), (sx * 0.168 * sw_, pivot.y - 0.11, pivot.z - 0.02), 0.035, 0.11, 0.085, "pal_aluminium", "pivot_plate"))
+        body_parts.append(seg_tube((sx * 0.13, 0.63, Z(-0.16)), (sx * 0.088, 0.875 + TU * 0.6, Z(-0.72)), 0.012, "pal_aluminium", 8, "subframe_top"))
+        body_parts.append(seg_tube((sx * 0.14, 0.47, Z(-0.19)), (sx * 0.088, 0.83 + TU * 0.6, Z(-0.66)), 0.011, "pal_aluminium", 8, "subframe_low"))
+        body_parts.append(seg_tube((sx * 0.132, 0.61, Z(-0.20)), (sx * 0.118, 0.63, Z(-0.42)), 0.009, "pal_aluminium", 8, "subframe_tie"))
+        body_parts.append(tube_x(sx * 0.165, sx * 0.262, 0.428, Z(-0.30), 0.011, "pal_hardware", 10, "peg"))
+        body_parts.append(beam((sx * 0.17, 0.545, Z(-0.215)), (sx * 0.17, 0.415, Z(-0.325)), 0.012, 0.06, 0.04, "pal_aluminium", "rearset"))
+        body_parts.append(seg_tube((sx * 0.168 * sw_, 0.985, Z(0.51)), (sx * 0.27, 1.045, Z(0.515)), 0.008, "pal_black_plastic", 8, "mirror_stalk"))
+        body_parts.append(rounded_box((sx * 0.305 - 0.058, 1.02, Z(0.50)), (sx * 0.305 + 0.058, 1.078, Z(0.528)), 0.012, "pal_black_plastic", "mirror", 2))
+        body_parts.append(rounded_box((sx * 0.362 - 0.012, 1.036, Z(0.508)), (sx * 0.362 + 0.01, 1.062, Z(0.532)), 0.004, "signallight", "indicator_f", 1))
+        body_parts.append(rounded_box((sx * 0.115 - 0.02, 0.735 + TU * 0.5, Z(-1.07)), (sx * 0.115 + 0.02, 0.757 + TU * 0.5, Z(-1.045)), 0.004, "signallight", "indicator_r", 1))
+    body_parts.append(seg_tube((0, 0.72, Z(-0.19)), (0, 0.44, Z(-0.30)), 0.03, "pal_hazard_yellow", 12, "shock_spring"))
+    body_parts.append(rounded_box((-0.06, 0.60, Z(-0.47)), (0.06, 0.73, Z(-0.24)), 0.02, "pal_black_plastic", "undertray", 2))
+    body_parts.append(rounded_box((-0.08, 0.93, Z(0.405)), (0.08, 0.985, Z(0.45)), 0.01, "pal_black_plastic", "dash", 2))
+    body_parts.append(rounded_box((-0.062, 0.94, Z(0.40)), (0.062, 0.978, Z(0.406)), 0.003, "pal_far_glass", "dash_screen", 1))
+    body_parts.append(beam((0, 0.90 + TU, Z(-0.93)), (0, 0.72 + TU * 0.5, Z(-1.06)), 0.045, 0.02, 0.02, "pal_black_plastic", "hanger"))
+    body_parts.append(rounded_box((-0.09, 0.63 + TU * 0.5, Z(-1.082)), (0.09, 0.745 + TU * 0.5, Z(-1.072)), 0.004, "pal_plate", "plate", 1))
+    body = join(body_parts, "body")
 
     # ------------------------------------------------------------ side stand (left), drawn down
     stand = join([seg_tube((0.14, 0.30, Z(-0.04)), (0.31, 0.062, Z(-0.10)), 0.011, "pal_steel_painted", 10, "stand_leg"),
@@ -185,14 +240,14 @@ def build_bike(S):
     top_s = (0.955 - RF) / u.y
     for sx in (-1, 1):
         o = Vector((sx * 0.105, 0, 0))
-        fork.append(seg_tube(axf + o + u * 0.26, axf + o + u * top_s, 0.027, "pal_hardware", 16, "fork_outer"))
+        fork.append(seg_tube(axf + o + u * 0.26, axf + o + u * top_s, 0.027, "paint2", 16, "fork_outer"))
         fork.append(seg_tube(axf + o + u * (top_s - 0.02), axf + o + u * (top_s + 0.012), 0.022, "pal_steel_painted", 12, "fork_cap"))
         gx = sx * 0.335
         tp = axf + o + u * (top_s - 0.035)
-        fork.append(seg_tube(tp, (gx, tp.y - 0.035, tp.z - 0.085), 0.0125, "pal_steel_painted", 10, "bar"))
-        d = (Vector((gx, tp.y - 0.035, tp.z - 0.085)) - tp).normalized()
-        g1 = Vector((gx, tp.y - 0.035, tp.z - 0.085)); g0 = g1 - d * 0.125
+        g1 = Vector((gx, tp.y - 0.04, tp.z - 0.09)); d = (g1 - tp).normalized(); g0 = g1 - d * 0.125
+        fork.append(seg_tube(tp, g1, 0.0125, "pal_steel_painted", 10, "bar"))
         fork.append(seg_tube(g0, g1, 0.0175, "pal_black_plastic", 12, "grip"))
+        fork.append(seg_tube(g1, g1 + d * 0.025, 0.02, "pal_hardware", 12, "bar_end"))
         fork.append(seg_tube(g0 + Vector((0, 0.012, 0.03)), g1 + Vector((0, 0.004, 0.04)), 0.005, "pal_hardware", 6, "lever"))
     for s_, th, dp in ((top_s - 0.03, 0.024, 0.085), (top_s - 0.215, 0.03, 0.075)):
         c = axf + u * s_
@@ -200,46 +255,47 @@ def build_bike(S):
         cb = Vector(B(c)); cl.data.transform(Matrix.Translation(cb) @ Matrix.Rotation(-rake, 4, "X") @ Matrix.Translation(-cb))
         fork.append(cl)
     fork_ob = join(fork, "fork")
-    # what rides on the front axle without spinning: sliders, axle clamps, mudguard, calipers
     car_f = []
     for sx in (-1, 1):
         o = Vector((sx * 0.105, 0, 0))
         car_f.append(seg_tube(axf + o + u * 0.02, axf + o + u * 0.30, 0.021, "pal_chrome", 14, "slider"))
-        car_f.append(rounded_box((sx * 0.105 - 0.024, RF - 0.045, AXF - 0.035), (sx * 0.105 + 0.024, RF + 0.055, AXF + 0.035), 0.01, "pal_steel_painted", "axle_clamp", 2))
-        car_f.append(rounded_box((sx * 0.082 - 0.022, RF - 0.035, AXF - 0.165), (sx * 0.082 + 0.022, RF + 0.055, AXF - 0.095), 0.008, "pal_hardware", "caliper_f", 2))
-    car_f.append(arc_shell(RF, AXF, RF + 0.018, 38, 152, HWF + 0.008, 0.03, "paint1", "mudguard_f"))
+        car_f.append(rounded_box((sx * 0.105 - 0.024, RF - 0.045, AXF - 0.035), (sx * 0.105 + 0.024, RF + 0.06, AXF + 0.035), 0.01, "pal_steel_painted", "axle_clamp", 2))
+        car_f.append(rounded_box((sx * 0.082 - 0.024, RF - 0.05, AXF - 0.185), (sx * 0.082 + 0.024, RF + 0.065, AXF - 0.10), 0.01, "pal_hardware", "caliper_f", 2))
+        car_f.append(beam((sx * (HWF + 0.02), RF + 0.10, AXF - 0.02), (sx * (HWF + 0.02), RF + 0.30, AXF - 0.105), 0.008, 0.07, 0.05, "paint1", "fork_guard"))
+    car_f.append(arc_shell(RF, AXF, RF + 0.016, 30, 150, HWF + 0.008, 0.03, "paint1", "mudguard_f"))
     car_f.append(seg_tube((-0.13, RF, AXF), (0.13, RF, AXF), 0.011, "pal_hardware", 10, "axle_f"))
     carrier_f = join(car_f, "carrier_f")
-    spin_f = join([bike_tyre(RF, HWF, 0.215), build_rim(0.215, 0.047, "alloy5", offset=0.047, finish="pal_rim_dark"),
-                   disc(0.078, 0.158, 0.095, 0.005), disc(-0.078, 0.158, 0.095, 0.005)], "spin_f")
+    spin_f = join([bike_tyre(RF, HWF, 0.215), build_rim(0.215, 0.047, "alloy7", offset=0.047 * 0.74, finish="paint2"),
+                   disc(0.078, 0.16, 0.1, 0.005), disc(-0.078, 0.16, 0.1, 0.005), disc(0.07, 0.1, 0.05, 0.004, "pal_rim_dark"), disc(-0.07, 0.1, 0.05, 0.004, "pal_rim_dark")], "spin_f")
     spin_f.location = Vector(B((0, RF, AXF))); bake_transform(spin_f)
 
     # ------------------------------------------------------------ rear end (swings about the pivot)
     axr = Vector((0, RR, AXR))
     sa = []
     for sx in (-1, 1):
-        sa.append(beam((sx * 0.125, pivot.y, pivot.z), (sx * 0.135, RR, AXR + 0.03), 0.034, 0.10, 0.065, "pal_aluminium", "arm"))
-        sa.append(rounded_box((sx * 0.135 - 0.02, RR - 0.04, AXR - 0.05), (sx * 0.135 + 0.02, RR + 0.04, AXR + 0.06), 0.008, "pal_aluminium", "axle_block", 2))
-    sa.append(rounded_box((-0.125, pivot.y - 0.055, pivot.z - 0.17), (0.125, pivot.y + 0.03, pivot.z - 0.07), 0.012, "pal_aluminium", "brace", 2))
-    sa.append(arc_shell(RR, AXR, RR + 0.03, 70, 150, HWR + 0.012, 0.03, "pal_black_plastic", "hugger", n=10))
-    sa.append(beam((0.152, pivot.y + 0.035, pivot.z + 0.07), (0.152, RR + 0.085, AXR), 0.012, 0.022, 0.022, "pal_mechanical", "chain_top"))
-    sa.append(beam((0.152, pivot.y - 0.045, pivot.z + 0.07), (0.152, RR - 0.085, AXR), 0.012, 0.022, 0.022, "pal_mechanical", "chain_low"))
-    sa.append(rounded_box((-0.125, RR - 0.03, AXR + 0.06), (-0.085, RR + 0.05, AXR + 0.13), 0.008, "pal_hardware", "caliper_r", 2))
-    sa.append(seg_tube((-0.15, RR, AXR), (0.15, RR, AXR), 0.012, "pal_hardware", 10, "axle_r"))
+        sa.append(beam((sx * 0.125, pivot.y, pivot.z), (sx * 0.14, RR, AXR + 0.03), 0.034, 0.105, 0.07, "pal_aluminium", "arm"))
+        sa.append(beam((sx * 0.125, pivot.y - 0.075, pivot.z - 0.09), (sx * 0.138, RR - 0.06, AXR + 0.24), 0.024, 0.04, 0.035, "pal_aluminium", "underbrace"))
+        sa.append(rounded_box((sx * 0.14 - 0.02, RR - 0.042, AXR - 0.05), (sx * 0.14 + 0.02, RR + 0.042, AXR + 0.065), 0.008, "pal_aluminium", "axle_block", 2))
+    sa.append(rounded_box((-0.125, pivot.y - 0.06, pivot.z - 0.18), (0.125, pivot.y + 0.035, pivot.z - 0.07), 0.012, "pal_aluminium", "brace", 2))
+    sa.append(arc_shell(RR, AXR, RR + 0.028, 75, 150, HWR + 0.012, 0.03, "pal_black_plastic", "hugger", n=10))
+    sa.append(beam((0.155, pivot.y + 0.04, pivot.z + 0.07), (0.155, RR + 0.10, AXR), 0.012, 0.022, 0.022, "pal_mechanical", "chain_top"))
+    sa.append(beam((0.155, pivot.y - 0.05, pivot.z + 0.07), (0.155, RR - 0.10, AXR), 0.012, 0.022, 0.022, "pal_mechanical", "chain_low"))
+    sa.append(rounded_box((-0.13, RR - 0.03, AXR + 0.06), (-0.088, RR + 0.05, AXR + 0.13), 0.008, "pal_hardware", "caliper_r", 2))
+    sa.append(seg_tube((-0.155, RR, AXR), (0.155, RR, AXR), 0.012, "pal_hardware", 10, "axle_r"))
     swingarm = join(sa, "swingarm")
-    spin_r = join([bike_tyre(RR, HWR, 0.215), build_rim(0.215, 0.076, "alloy5", offset=0.076, finish="pal_rim_dark"),
-                   disc(-0.105, 0.11, 0.06, 0.005), disc(0.152, 0.10, 0.045, 0.008, "pal_mechanical")], "spin_r")
+    spin_r = join([bike_tyre(RR, HWR, 0.215), build_rim(0.215, 0.078, "alloy7", offset=0.078 * 0.74, finish="paint2"),
+                   disc(-0.108, 0.11, 0.06, 0.005), disc(0.155, 0.115, 0.05, 0.008, "pal_mechanical")], "spin_r")
     spin_r.location = Vector(B((0, RR, AXR))); bake_transform(spin_r)
 
-    grip = (0.335, float((axf + u * (top_s - 0.035)).y - 0.035 + 0.0), float((axf + u * (top_s - 0.035)).z - 0.085 - 0.0))
+    tp = axf + Vector((0.105, 0, 0)) + u * (top_s - 0.035)
+    grip = (0.275, round(float(tp.y) - 0.028, 3), round(float(tp.z) - 0.062, 3))
     P = dict(body=body, stand=stand, stand_pivot=stand_pivot, fork=fork_ob, carrier_f=carrier_f, spin_f=spin_f, swingarm=swingarm, spin_r=spin_r,
              head=tuple(head), rake=rake, axf=tuple(axf), axr=tuple(axr), pivot=tuple(pivot),
              meta=dict(wheelbase_m=round(WB, 3), rake_deg=S["rake"], trail_m=S["trail"], front_wheel_radius_m=RF, rear_wheel_radius_m=RR,
                        front_tyre_width_m=2 * HWF, rear_tyre_width_m=2 * HWR,
-                       seat=[0.0, round(ytl(Z(-0.34)), 3), round(Z(-0.34), 3)], pillion_seat=[0.0, round(ytl(Z(-0.70)), 3), round(Z(-0.70), 3)],
-                       grip_left=[round(grip[0] - 0.06, 3), round(grip[1] + 0.012, 3), round(grip[2] + 0.03, 3)],
-                       peg_left=[0.21, 0.437, round(Z(-0.30), 3)], tank_top=[0.0, round(yt(Z(0.12)), 3), round(Z(0.12), 3)],
-                       screen_top=[0.0, round(ytf(Z(0.44)) + 0.09, 3), round(Z(0.44), 3)], stand_foot=[0.315, 0.056, round(Z(-0.10), 3)],
+                       seat=[0.0, round(ytl(Z(-0.34)) + 0.025, 3), round(Z(-0.34), 3)], pillion_seat=[0.0, round(ytl(Z(-0.70)) + 0.035, 3), round(Z(-0.70), 3)],
+                       grip_left=list(grip), peg_left=[0.215, 0.44, round(Z(-0.30), 3)], tank_top=[0.0, round(ytt(Z(0.12)), 3), round(Z(0.12), 3)],
+                       screen_top=[0.0, round(top(Z(0.49)) + 0.115, 3), round(Z(0.49), 3)], stand_foot=[0.315, 0.056, round(Z(-0.10), 3)],
                        mass_kg=S["mass"], power_kw=S["power_kw"]))
     return P
 
@@ -325,6 +381,8 @@ if __name__ == "__main__":
     if mode == "look":
         col = {"superbike_1000": (0.10, 0.42, 0.02), "superbike_600": (0.01, 0.05, 0.42)}[vid]
         mat("paint1").node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*col, 1)
+        acc = {"superbike_1000": (0.42, 0.28, 0.05), "superbike_600": (0.75, 0.75, 0.73)}[vid]
+        mat("paint2").node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*acc, 1)
         print("tris", sum(tri_count(o) for o in everything(P)))
         views = sys.argv[3].split(",") if len(sys.argv) > 3 else ["side", "front34", "rear34"]
         for vname in views:
