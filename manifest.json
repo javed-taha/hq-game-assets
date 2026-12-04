@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "branch": "people",
  "units": "metres, Y up, characters face +Z, feet at the origin",
  "notes": "More characters for the same game, on their own branch so that each branch stays under the 50 MB limit of the content network. Every entry has the same shape as a character on the main branch, uses the same 80-bone skeleton and plays the same motion clips (the clips are on main). Models carry no embedded pictures; the part of a mesh is the last word of its material name; do not flip pictures vertically; colour pictures are sRGB. Models exist only as model_png: the file byte for byte inside a PNG picture (read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length, little-endian, and the file follows). model_sha256 and model_bytes describe the file you get back. This branch holds the 1,024-pixel pictures and the 512-pixel colour pictures; textures_2k is empty here. New in version 2: each character has role, age, outfit and season; characters_on_main gives role and outfit for the eleven characters on the main branch; face says how to move the face bones.",
@@ -10,9 +10,9 @@
    "sex": "f",
    "dress": "business",
    "model_bytes": 364644,
-   "model_sha256": "5444d6145637795a22d95410ae1d0b6bfde25e1e9dd1c698fd13560857d66ff8",
+   "model_sha256": "3863f6d35d445ba1bf3b9ee3fbc75a0405293664bdc1b88f67cdb90b07ff1dd3",
    "model_png": "characters/business_female_04/business_female_04.glb.png",
-   "model_png_bytes": 191765,
+   "model_png_bytes": 191251,
    "triangles": 8270,
    "bones": 80,
    "materials": [
@@ -44,9 +44,9 @@
     "opacity_color": "characters/business_female_04/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 478022,
+    "1k": 488232,
     "2k": 0,
-    "512": 103174
+    "512": 75866
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -148,9 +148,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 386556,
-   "model_sha256": "c618334952798cd7bb16e5fd96ac0be0300a65e2127ec701ffd772b8f5f0352d",
+   "model_sha256": "a9e4d6ef3298feb74f7bcd79a049fe67352edfa39d8874e936dfd3f0695436ea",
    "model_png": "characters/female_adult_05/female_adult_05.glb.png",
-   "model_png_bytes": 199624,
+   "model_png_bytes": 197157,
    "triangles": 8288,
    "bones": 80,
    "materials": [
@@ -182,9 +182,9 @@
     "opacity_color": "characters/female_adult_05/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 804354,
+    "1k": 793096,
     "2k": 0,
-    "512": 133734
+    "512": 131890
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -198,9 +198,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 399320,
-   "model_sha256": "4d6b1f4a9242de9c01deec7fd087bc7582ffdbcfdf56a0c7865a3cd8498390a6",
+   "model_sha256": "9949e55d18e3c712983c43d4b9df506d450c45450effc68d01c9b717f96025f5",
    "model_png": "characters/female_adult_09/female_adult_09.glb.png",
-   "model_png_bytes": 195879,
+   "model_png_bytes": 194963,
    "triangles": 9032,
    "bones": 80,
    "materials": [
@@ -232,9 +232,9 @@
     "opacity_color": "characters/female_adult_09/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 843612,
+    "1k": 833694,
     "2k": 0,
-    "512": 143892
+    "512": 134266
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -248,9 +248,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 450140,
-   "model_sha256": "c56a81220dc29abbd31bd13043cb1e585e12dca883663c5898aa4aad355354c3",
+   "model_sha256": "6fc872158689ee2ab1a836210e841515b0b20012f8473e8dc83101778d736fd5",
    "model_png": "characters/female_adult_15/female_adult_15.glb.png",
-   "model_png_bytes": 222207,
+   "model_png_bytes": 219687,
    "triangles": 9832,
    "bones": 80,
    "materials": [
@@ -282,9 +282,9 @@
     "opacity_color": "characters/female_adult_15/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 809812,
+    "1k": 751024,
     "2k": 0,
-    "512": 162302
+    "512": 143164
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -298,9 +298,9 @@
    "sex": "m",
    "dress": "everyday",
    "model_bytes": 330428,
-   "model_sha256": "71098c470572c525980835f2a6d2a1842735c0ba42e5ce5c676490f488e92a8c",
+   "model_sha256": "65bc0a67d658296e183dd618ad7aaedb3e076935439eea1e33ea95d4c70a16d0",
    "model_png": "characters/male_adult_07/male_adult_07.glb.png",
-   "model_png_bytes": 166904,
+   "model_png_bytes": 166427,
    "triangles": 7588,
    "bones": 80,
    "materials": [
@@ -332,9 +332,9 @@
     "opacity_color": "characters/male_adult_07/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 775088,
+    "1k": 765826,
     "2k": 0,
-    "512": 83024
+    "512": 81700
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -348,9 +348,9 @@
    "sex": "m",
    "dress": "everyday",
    "model_bytes": 320480,
-   "model_sha256": "b6669fcc103363f70430b13ab28ff2fb583928a70456fc0bd09adeadb95ca424",
+   "model_sha256": "e91d0b1ccdf28bcfc4a13146dcb037a053ef516e037041fc8b8e4874c3483388",
    "model_png": "characters/male_adult_08/male_adult_08.glb.png",
-   "model_png_bytes": 158012,
+   "model_png_bytes": 157223,
    "triangles": 7364,
    "bones": 80,
    "materials": [
@@ -382,9 +382,9 @@
     "opacity_color": "characters/male_adult_08/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 865864,
+    "1k": 833104,
     "2k": 0,
-    "512": 150766
+    "512": 147524
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -448,9 +448,9 @@
    "sex": "m",
    "dress": "workwear",
    "model_bytes": 513196,
-   "model_sha256": "32c667dc3706400257f1c302baac9ded5c70078ab237d4870f13bc202e1b67ed",
+   "model_sha256": "43cad97327dba94f8295e425ad40f5e4bc4799148efc2b035739ad64ca3ac5d3",
    "model_png": "characters/construction_male_01/construction_male_01.glb.png",
-   "model_png_bytes": 233155,
+   "model_png_bytes": 232935,
    "triangles": 10260,
    "bones": 80,
    "materials": [
@@ -496,9 +496,9 @@
     "tools_color": "characters/construction_male_01/512/tools_color.webp"
    },
    "texture_bytes": {
-    "1k": 1362814,
+    "1k": 1365088,
     "2k": 0,
-    "512": 198782
+    "512": 200326
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -780,9 +780,9 @@
    "sex": "m",
    "dress": "workwear",
    "model_bytes": 329500,
-   "model_sha256": "522b8f9db2141362d09b00e4382c4e9fd6452a54984d9c5a04f279ff5b0ee144",
+   "model_sha256": "a1408e0b63ead0dad6d55e1372e25770a2563cd08929d7641c518aa65bf58f60",
    "model_png": "characters/gardener_male_01/gardener_male_01.glb.png",
-   "model_png_bytes": 166378,
+   "model_png_bytes": 165702,
    "triangles": 7470,
    "bones": 80,
    "materials": [
@@ -814,9 +814,9 @@
     "opacity_color": "characters/gardener_male_01/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 900982,
+    "1k": 879476,
     "2k": 0,
-    "512": 149322
+    "512": 142230
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1074,9 +1074,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 423024,
-   "model_sha256": "9a679ef78e10250f003e615a531a61c492b9bb430ad619e09c6018902c5eea73",
+   "model_sha256": "f5faa89c7b6cf28b72e082f2306ef8bf2049c28f5026e68cec40c6b1b9d18420",
    "model_png": "characters/female_adult_03/female_adult_03.glb.png",
-   "model_png_bytes": 226526,
+   "model_png_bytes": 224837,
    "triangles": 9208,
    "bones": 80,
    "materials": [
@@ -1108,9 +1108,9 @@
     "opacity_color": "characters/female_adult_03/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 888732,
+    "1k": 860490,
     "2k": 0,
-    "512": 163002
+    "512": 167940
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1124,9 +1124,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 418348,
-   "model_sha256": "208725d794cb723ea6c9b71a0233654cb10b8878963ace3916f9ddd984f6d996",
+   "model_sha256": "6fb4d7b1e396f909a408d0e02dc24d7295b0a6f54599bd15749cd5937dcf3f83",
    "model_png": "characters/female_adult_04/female_adult_04.glb.png",
-   "model_png_bytes": 209611,
+   "model_png_bytes": 207040,
    "triangles": 9284,
    "bones": 80,
    "materials": [
@@ -1158,9 +1158,9 @@
     "opacity_color": "characters/female_adult_04/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 855642,
+    "1k": 772580,
     "2k": 0,
-    "512": 169510
+    "512": 146494
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1174,9 +1174,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 372708,
-   "model_sha256": "950eb44dbaccabc1cb53dcb51a415295c405b30832e68ad6fecaed81db3e073a",
+   "model_sha256": "ac93a3a0264957b31eaf86ae84cdbd7747e8352c31b596b7caa5a01b2b95d83c",
    "model_png": "characters/female_adult_07/female_adult_07.glb.png",
-   "model_png_bytes": 191506,
+   "model_png_bytes": 190499,
    "triangles": 8308,
    "bones": 81,
    "materials": [
@@ -1208,9 +1208,9 @@
     "opacity_color": "characters/female_adult_07/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 923078,
+    "1k": 897300,
     "2k": 0,
-    "512": 145706
+    "512": 143498
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1224,9 +1224,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 370460,
-   "model_sha256": "ddf429386cb633bd71fd40dd452c84bcfa9ab460efa491ae52889f0c738656d8",
+   "model_sha256": "9a49491c511fc89c28bf266ecbe7685a9f4c79e79bc1923d1c4624a6a690190a",
    "model_png": "characters/female_adult_08/female_adult_08.glb.png",
-   "model_png_bytes": 197139,
+   "model_png_bytes": 196093,
    "triangles": 8276,
    "bones": 80,
    "materials": [
@@ -1258,9 +1258,9 @@
     "opacity_color": "characters/female_adult_08/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 880690,
+    "1k": 844228,
     "2k": 0,
-    "512": 138914
+    "512": 129918
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1274,9 +1274,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 425396,
-   "model_sha256": "fc45760ccd8b0adf71ecf8b6c69127e9c2e6ef32dfc9366ced2aca2a599cb7a8",
+   "model_sha256": "57a647ccf7f5111ed819104654bc16343fcd7ddc5c3cba14dc6959bd44877350",
    "model_png": "characters/female_adult_11/female_adult_11.glb.png",
-   "model_png_bytes": 206744,
+   "model_png_bytes": 206080,
    "triangles": 8896,
    "bones": 80,
    "materials": [
@@ -1308,9 +1308,9 @@
     "opacity_color": "characters/female_adult_11/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 856654,
+    "1k": 826712,
     "2k": 0,
-    "512": 122136
+    "512": 118970
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1324,9 +1324,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 394252,
-   "model_sha256": "b80d1dd67839ee69cd893f06a164d79e830286d4ca1e7b18b588d78933289a65",
+   "model_sha256": "69e5617da867a8eab329f8928380c862e9c69bd4249c17edc54c9076c6118a9b",
    "model_png": "characters/female_adult_13/female_adult_13.glb.png",
-   "model_png_bytes": 205065,
+   "model_png_bytes": 202992,
    "triangles": 8708,
    "bones": 80,
    "materials": [
@@ -1358,9 +1358,9 @@
     "opacity_color": "characters/female_adult_13/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 829848,
+    "1k": 794726,
     "2k": 0,
-    "512": 163638
+    "512": 145196
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1374,9 +1374,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 394988,
-   "model_sha256": "67162945265dc14ffc93a8c82b805e620b1d80b6bca5d72d255fd4777d9a55ca",
+   "model_sha256": "f6654df4bb49a2905d3087105f79e4212fb0713969876977d0b1c3bf57c8db42",
    "model_png": "characters/female_adult_14/female_adult_14.glb.png",
-   "model_png_bytes": 204531,
+   "model_png_bytes": 203050,
    "triangles": 8724,
    "bones": 80,
    "materials": [
@@ -1408,9 +1408,9 @@
     "opacity_color": "characters/female_adult_14/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 1228836,
+    "1k": 1181526,
     "2k": 0,
-    "512": 167958
+    "512": 156824
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1424,9 +1424,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 367800,
-   "model_sha256": "0880cccdd4edf2981fdb426cd1b06f6d5a02ee5e8461ecb8852a471df9b62e29",
+   "model_sha256": "01cca389587cdfc01867de16d8cb6a859b946c495ce98cce8a892c2746e10f62",
    "model_png": "characters/female_adult_17/female_adult_17.glb.png",
-   "model_png_bytes": 194263,
+   "model_png_bytes": 193591,
    "triangles": 8516,
    "bones": 80,
    "materials": [
@@ -1458,9 +1458,9 @@
     "opacity_color": "characters/female_adult_17/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 785698,
+    "1k": 803368,
     "2k": 0,
-    "512": 162262
+    "512": 150640
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1474,9 +1474,9 @@
    "sex": "f",
    "dress": "everyday",
    "model_bytes": 461472,
-   "model_sha256": "eda8e753def8a8f0c67e44041503c4d02bf608509391943d2775ed1a561f409e",
+   "model_sha256": "6fc357e779676fe913173dac5321303310a3946e49cff8393eac4ccefa0c65f4",
    "model_png": "characters/female_party_02/female_party_02.glb.png",
-   "model_png_bytes": 226985,
+   "model_png_bytes": 224418,
    "triangles": 9874,
    "bones": 80,
    "materials": [
@@ -1508,9 +1508,9 @@
     "opacity_color": "characters/female_party_02/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 1011546,
+    "1k": 987132,
     "2k": 0,
-    "512": 179928
+    "512": 179220
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1524,9 +1524,9 @@
    "sex": "m",
    "dress": "everyday",
    "model_bytes": 382008,
-   "model_sha256": "28fa77c1e555cf46140861e164e9f26c7ccf4502cb803c9b578c421596320a88",
+   "model_sha256": "ca8157d98bcf4e74187c91749a8334005bf6939fe22bd303ccb3fa1e2b30646c",
    "model_png": "characters/male_adult_04/male_adult_04.glb.png",
-   "model_png_bytes": 198676,
+   "model_png_bytes": 197620,
    "triangles": 8684,
    "bones": 80,
    "materials": [
@@ -1558,9 +1558,9 @@
     "opacity_color": "characters/male_adult_04/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 950382,
+    "1k": 923130,
     "2k": 0,
-    "512": 152940
+    "512": 148894
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1574,9 +1574,9 @@
    "sex": "m",
    "dress": "everyday",
    "model_bytes": 345580,
-   "model_sha256": "792f5aa7920eeed882438f92959c53d60b76b7692c0587f4c640eb55a7038602",
+   "model_sha256": "8e701eed8330bebd76106e78fc52d58b8adb049c0cfdeb2b628d397824611d12",
    "model_png": "characters/male_adult_05/male_adult_05.glb.png",
-   "model_png_bytes": 179132,
+   "model_png_bytes": 178403,
    "triangles": 7836,
    "bones": 80,
    "materials": [
@@ -1608,9 +1608,9 @@
     "opacity_color": "characters/male_adult_05/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 1025628,
+    "1k": 1004122,
     "2k": 0,
-    "512": 156202
+    "512": 149110
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1624,9 +1624,9 @@
    "sex": "m",
    "dress": "everyday",
    "model_bytes": 326184,
-   "model_sha256": "0aa433c66ba671e29a77894a78554153158d379f09b7da2acb31abec3ea9a12b",
+   "model_sha256": "1b2950a9fd120de85186b33228c3e3150d7549e13191e2a7781ee5213c7413be",
    "model_png": "characters/male_adult_06/male_adult_06.glb.png",
-   "model_png_bytes": 167742,
+   "model_png_bytes": 166554,
    "triangles": 7456,
    "bones": 80,
    "materials": [
@@ -1658,9 +1658,9 @@
     "opacity_color": "characters/male_adult_06/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 1056070,
+    "1k": 992388,
     "2k": 0,
-    "512": 197518
+    "512": 182372
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1674,9 +1674,9 @@
    "sex": "m",
    "dress": "everyday",
    "model_bytes": 320512,
-   "model_sha256": "0b3388cae57ee5d92c184d7fd90d4cbd57135fd54a90641c03de081a588ca7ad",
+   "model_sha256": "cb8996507e3a80efaaaeb373f850243c47e3ac7d1f8af31d24c66e77c753babe",
    "model_png": "characters/male_adult_09/male_adult_09.glb.png",
-   "model_png_bytes": 172017,
+   "model_png_bytes": 171538,
    "triangles": 7428,
    "bones": 80,
    "materials": [
@@ -1708,9 +1708,9 @@
     "opacity_color": "characters/male_adult_09/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 904202,
+    "1k": 720402,
     "2k": 0,
-    "512": 153258
+    "512": 99254
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1724,9 +1724,9 @@
    "sex": "m",
    "dress": "everyday",
    "model_bytes": 327152,
-   "model_sha256": "64d133518031c8d02f5e891026a481935d530e4a76ccb230547b444ae138dee0",
+   "model_sha256": "83104ed413210e59b444792eee4df588ac2852159357c454774634bf1f13f994",
    "model_png": "characters/male_adult_10/male_adult_10.glb.png",
-   "model_png_bytes": 177482,
+   "model_png_bytes": 176752,
    "triangles": 6732,
    "bones": 80,
    "materials": [
@@ -1758,9 +1758,9 @@
     "opacity_color": "characters/male_adult_10/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 727452,
+    "1k": 736840,
     "2k": 0,
-    "512": 132090
+    "512": 133152
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -1994,9 +1994,9 @@
    "sex": "f",
    "dress": "sportswear",
    "model_bytes": 376996,
-   "model_sha256": "04e690128e16850ae0b0524f64647b7308333dcb039915e0c10458c65ad24123",
+   "model_sha256": "919ad14f57f7ca6b22e7a2e42d6a739fdc95ff241858ccd5e1c2fbe68c57ed83",
    "model_png": "characters/sports_female_02/sports_female_02.glb.png",
-   "model_png_bytes": 198372,
+   "model_png_bytes": 197815,
    "triangles": 8580,
    "bones": 80,
    "materials": [
@@ -2028,9 +2028,9 @@
     "opacity_color": "characters/sports_female_02/512/opacity_color.webp"
    },
    "texture_bytes": {
-    "1k": 742070,
+    "1k": 737914,
     "2k": 0,
-    "512": 120298
+    "512": 123890
    },
    "source": "Microsoft Rocketbox Avatar Library",
    "licence": "MIT",
@@ -2214,5 +2214,6 @@
    "Bip01 LCheek",
    "Bip01 RCheek"
   ]
- }
+ },
+ "hair_note": "Hair and other see-through parts (version of 3 December 2026): every hair triangle now faces away from the head and its normal points away from the head, so hair no longer shows dark saw-tooth wedges when it is drawn from both sides; and the see-through pictures keep hair colour under their clear parts, so strands have no dark fringe when the picture is drawn small. Draw hair from both sides as before."
 }
