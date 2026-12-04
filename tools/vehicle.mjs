@@ -117,6 +117,27 @@ const sw = { centre: [0, 0.666, 0.938], axis: norm([0, 0.340, -0.940]), radius: 
 const sx = norm(cross([0, 1, 0], sw.axis)), sy = cross(sw.axis, sx);
 const PIVOT = { body: { t: [0, 0, 0] }, door_l: { t: wpos('BodyDoorLColor1') }, door_r: { t: wpos('BodyDoorRColor1') }, steering: { t: sw.centre, q: quatFromBasis(sx, sy, sw.axis), basis: [sx, sy, sw.axis] } };
 for (const [k, id] of Object.entries(WHEELS)) PIVOT[id] = { t: wpos(k) };
+
+// ---------- straighten the wheels ----------
+// The source model stands with its front wheels turned 30 degrees. A wheel must be a body of revolution about the X axis
+// of its own pivot, or it wobbles when it rolls. Each wheel's real axle is the X axis of its source node; turn the wheel
+// and its brake caliper about the pivot until that axle lies along X (the smallest turn that does it).
+const straightened = {};
+for (const [k, id] of Object.entries(WHEELS)) {
+  const src = root.listNodes().find(n => n.getName() === k), m = src.getWorldMatrix(), c0 = PIVOT[id].t;
+  let a = norm([m[0], m[1], m[2]]); if (a[0] < 0) a = a.map(v => -v);
+  const v = cross(a, [1, 0, 0]), s2 = v[0] * v[0] + v[1] * v[1] + v[2] * v[2], cs = a[0];
+  straightened[id] = { axle_was: a.map(x => +x.toFixed(5)), turned_deg: +(Math.acos(Math.min(1, cs)) * 180 / Math.PI).toFixed(3) };
+  if (s2 < 1e-12) continue;
+  const K = [[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]], f = (1 - cs) / s2, R = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { let kk = 0; for (let t = 0; t < 3; t++) kk += K[r][t] * K[t][c]; R[r][c] += K[r][c] + f * kk; }
+  const rot = (x, y, z) => [R[0][0] * x + R[0][1] * y + R[0][2] * z, R[1][0] * x + R[1][1] * y + R[1][2] * z, R[2][0] * x + R[2][1] * y + R[2][2] * z];
+  for (const b of soup.filter(s => s.part.startsWith(id + '.'))) for (let i = 0; i < b.pos.length; i += 3) {
+    const q = rot(b.pos[i] - c0[0], b.pos[i + 1] - c0[1], b.pos[i + 2] - c0[2]); b.pos[i] = q[0] + c0[0]; b.pos[i + 1] = q[1] + c0[1]; b.pos[i + 2] = q[2] + c0[2];
+    const nq = rot(b.nrm[i], b.nrm[i + 1], b.nrm[i + 2]); b.nrm[i] = nq[0]; b.nrm[i + 1] = nq[1]; b.nrm[i + 2] = nq[2];
+  }
+}
+console.log('wheels straightened', JSON.stringify(straightened));
 const pivotMatrix = (p) => { const m = translation(p.t); if (p.basis) { const [x, y, z] = p.basis; m[0] = x[0]; m[1] = x[1]; m[2] = x[2]; m[4] = y[0]; m[5] = y[1]; m[6] = y[2]; m[8] = z[0]; m[9] = z[1]; m[10] = z[2]; } return m; };
 
 // ---------- build one level of detail ----------
@@ -229,6 +250,7 @@ facts.ao_uv_set = j.materials.find(m => m.name === 'Paint 1 Carmine').occlusionT
 facts.palette = PALETTE.map(({ id, color, rough, metal }, i) => ({ index: i, id, color_linear: color, roughness: rough, metalness: metal, u: +((i + 0.5) / PALETTE.length).toFixed(5) }));
 facts.pivots = Object.fromEntries(Object.entries(PIVOT).map(([k, p]) => [k, { position: p.t.map(v => +v.toFixed(4)), ...(p.q ? { rotation_xyzw: p.q.map(v => +v.toFixed(5)) } : {}) }]));
 facts.steering = { centre: sw.centre, axis: sw.axis.map(v => +v.toFixed(4)), rim_radius: sw.radius };
+facts.wheels_straightened = straightened;
 const rng = (key, f) => { let a = [9, 9], b = [-9, -9]; for (const s of soup.filter(f)) for (let i = 0; i < s[key].length; i += 2) for (let k = 0; k < 2; k++) { a[k] = Math.min(a[k], s[key][i + k]); b[k] = Math.max(b[k], s[key][i + k]); } return [a.map(v => +v.toFixed(3)), b.map(v => +v.toFixed(3))]; };
 console.log('uv1 range', JSON.stringify(rng('uv1', () => true)), 'dashboard uv0 range', JSON.stringify(rng('uv0', s => s.cls === 'dashboard')));
 const bb = { min: [9, 9, 9], max: [-9, -9, -9] }; for (const b of soup) for (let i = 0; i < b.pos.length; i += 3) for (let k = 0; k < 3; k++) { bb.min[k] = Math.min(bb.min[k], b.pos[i + k]); bb.max[k] = Math.max(bb.max[k], b.pos[i + k]); }

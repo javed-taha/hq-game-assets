@@ -12,7 +12,7 @@
    "units": "metres, Y up, the car faces +Z, tyres rest on y = 0, the origin is on the ground between the axles' midlines",
    "size_m": {
     "length": 4.357,
-    "width_with_mirrors": 2.542,
+    "width_with_mirrors": 2.338,
     "height": 1.149,
     "front_z": 2.417,
     "rear_z": -1.94
@@ -47,10 +47,10 @@
      "level": 0,
      "use": "the car being driven, or seen from a few metres",
      "file_png": "vehicles/car_concept/car_concept_lod0.glb.png",
-     "file_png_bytes": 1340172,
-     "bytes": 2484064,
-     "sha256": "20a1fbe053716980a8087d2fa9628dd10e58dc0b27ca984e15c0338520bd682b",
-     "triangles": 98512,
+     "file_png_bytes": 1327357,
+     "bytes": 2485104,
+     "sha256": "a65feed6038795d77ea923d777f94fdae86e6f6a6454a1ae57b3b1333ff170df",
+     "triangles": 98537,
      "draw_calls": 25,
      "nodes": [
       "body",
@@ -86,10 +86,10 @@
      "level": 1,
      "use": "parked cars at middle distance (about 12 to 40 metres)",
      "file_png": "vehicles/car_concept/car_concept_lod1.glb.png",
-     "file_png_bytes": 503203,
-     "bytes": 973608,
-     "sha256": "c52a7b43679596bbc89798b98d8082d6edd22bab0a32ed098c151522e4fe7afa",
-     "triangles": 31701,
+     "file_png_bytes": 501291,
+     "bytes": 976036,
+     "sha256": "3d514e7314876ea4a04891bffd6a9f1c6f2aa7818172dc238cb47909e0e034ed",
+     "triangles": 31782,
      "draw_calls": 12,
      "nodes": [
       "body",
@@ -113,10 +113,10 @@
      "level": 2,
      "use": "far cars (beyond about 40 metres)",
      "file_png": "vehicles/car_concept/car_concept_lod2.glb.png",
-     "file_png_bytes": 126796,
-     "bytes": 260492,
-     "sha256": "481605f39c3a6fab5eace56f32c731c190fe9636c303be8a4f5ed2fe354774ee",
-     "triangles": 6732,
+     "file_png_bytes": 125367,
+     "bytes": 260576,
+     "sha256": "76c83801affa19d564d0cadbbb598a0e04920864fe0defb92b79a5327424be65",
+     "triangles": 6734,
      "draw_calls": 3,
      "nodes": [
       "body"

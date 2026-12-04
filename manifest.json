@@ -1,7 +1,7 @@
 {
- "version": 9,
+ "version": 10,
  "units": "metres, Y up, characters face +Z, feet at the origin",
- "notes": "Models carry no embedded pictures. The part of a mesh is the last word of its material name (body, head, opacity, and on some characters equipment or glasses). A part's pictures are <part>_color, <part>_normal and <part>_rough in textures; a part named in alpha_parts is see-through (hair cards, lashes, glasses) and its colour picture carries the transparency. Do not flip pictures vertically. Colour pictures are sRGB; normal and rough pictures are plain data. A rough picture is a roughness map (roughnessMap with roughness 1, metalness 0). textures is the 1024-pixel set; textures_2k holds full-detail versions of some of them (fall back to textures for the rest); textures_512 is colour only, for far characters and weak computers. Models exist only as model_png (since version 8 the plain .glb files are no longer stored; unwrap the PNG to get one). model_png and file_png hold the original file byte for byte inside a PNG picture, for pages that may load pictures but not data files: read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length (little-endian), and the file follows. sha256 and bytes describe the file you get back. Animation clips exist only in this wrapped form. Each holds one clip that plays on every character; use clips of the character's own sex. travel_m is how far a walk or run moves the root bone (Bip01) forward per loop and speed_mps its natural speed: remove the Bip01 position track to walk on the spot and scale playback by real speed / speed_mps.",
+ "notes": "Models carry no embedded pictures. The part of a mesh is the last word of its material name (body, head, opacity, and on some characters equipment or glasses). A part's pictures are <part>_color, <part>_normal and <part>_rough in textures; a part named in alpha_parts is see-through (hair cards, lashes, glasses) and its colour picture carries the transparency. Do not flip pictures vertically. Colour pictures are sRGB; normal and rough pictures are plain data. A rough picture is a roughness map (roughnessMap with roughness 1, metalness 0). textures is the 1024-pixel set; textures_2k holds full-detail versions of some of them (fall back to textures for the rest); textures_512 is colour only, for far characters and weak computers. Models exist only as model_png (since version 8 the plain .glb files are no longer stored; unwrap the PNG to get one). model_png and file_png hold the original file byte for byte inside a PNG picture, for pages that may load pictures but not data files: read the pixels as RGB, three bytes per pixel; bytes 0-3 are the letters HQB1, bytes 4-7 the file length (little-endian), and the file follows. sha256 and bytes describe the file you get back. Animation clips exist only in this wrapped form. Each holds one clip that plays on every character; use clips of the character's own sex. travel_m is how far a walk or run moves the root bone (Bip01) forward per loop and speed_mps its natural speed: remove the Bip01 position track to walk on the spot and scale playback by real speed / speed_mps. Version 10: the concept car's front wheels are straight in the files (the source stores them turned 30 degrees, which made them wobble when rolled). Same file names; new sizes and checksums for the three car files.",
  "kind_notes": {
   "sit": "seated on a chair, hands in the lap",
   "sit_table": "seated at a table, hands on it",
@@ -1510,7 +1510,7 @@
    "units": "metres, Y up, the car faces +Z, tyres rest on y = 0, the origin is on the ground between the axles' midlines",
    "size_m": {
     "length": 4.357,
-    "width_with_mirrors": 2.542,
+    "width_with_mirrors": 2.338,
     "height": 1.149,
     "front_z": 2.417,
     "rear_z": -1.94
@@ -1545,10 +1545,10 @@
      "level": 0,
      "use": "the car being driven, or seen from a few metres",
      "file_png": "vehicles/car_concept/car_concept_lod0.glb.png",
-     "file_png_bytes": 1340172,
-     "bytes": 2484064,
-     "sha256": "20a1fbe053716980a8087d2fa9628dd10e58dc0b27ca984e15c0338520bd682b",
-     "triangles": 98512,
+     "file_png_bytes": 1327357,
+     "bytes": 2485104,
+     "sha256": "a65feed6038795d77ea923d777f94fdae86e6f6a6454a1ae57b3b1333ff170df",
+     "triangles": 98537,
      "draw_calls": 25,
      "nodes": [
       "body",
@@ -1584,10 +1584,10 @@
      "level": 1,
      "use": "parked cars at middle distance (about 12 to 40 metres)",
      "file_png": "vehicles/car_concept/car_concept_lod1.glb.png",
-     "file_png_bytes": 503203,
-     "bytes": 973608,
-     "sha256": "c52a7b43679596bbc89798b98d8082d6edd22bab0a32ed098c151522e4fe7afa",
-     "triangles": 31701,
+     "file_png_bytes": 501291,
+     "bytes": 976036,
+     "sha256": "3d514e7314876ea4a04891bffd6a9f1c6f2aa7818172dc238cb47909e0e034ed",
+     "triangles": 31782,
      "draw_calls": 12,
      "nodes": [
       "body",
@@ -1611,10 +1611,10 @@
      "level": 2,
      "use": "far cars (beyond about 40 metres)",
      "file_png": "vehicles/car_concept/car_concept_lod2.glb.png",
-     "file_png_bytes": 126796,
-     "bytes": 260492,
-     "sha256": "481605f39c3a6fab5eace56f32c731c190fe9636c303be8a4f5ed2fe354774ee",
-     "triangles": 6732,
+     "file_png_bytes": 125367,
+     "bytes": 260576,
+     "sha256": "76c83801affa19d564d0cadbbb598a0e04920864fe0defb92b79a5327424be65",
+     "triangles": 6734,
      "draw_calls": 3,
      "nodes": [
       "body"
