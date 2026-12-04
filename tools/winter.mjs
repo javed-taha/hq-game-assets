@@ -4,7 +4,7 @@
 // The toque and the scarf carry texture coordinates for the tiling knit picture (tools/knit.py): one unit = one rib across, 2 cm up.
 // A part that the input model already has is taken out and built again, so this can be run over an earlier winter model.
 // Nothing is modelled by hand. The jacket and gloves are the character's own surface, copied, pushed outward a little and
-// given the same bone weights, so they follow every motion clip exactly. The hat and scarf are simple shapes fixed to the head and neck bones.
+// given the same bone weights, so they follow every motion clip exactly. The hat is a shape fixed to the head bone. The scarf lies on the jacket and takes the jacket's own bone weights.
 // New parts are extra primitives named <prefix>_jacket, _gloves, _hat, _scarf: hide them to get the character as before.
 // Usage: node winter.mjs <in.glb> <out.glb> <parts> [colours.json]
 //   parts: any of jacket, gloves, scarf, toque, toque_pom, cap, muffs (one of toque / toque_pom / cap at most)
@@ -67,13 +67,14 @@ const shoulder = { L: bonePos('Bip01 L UpperArm'), R: bonePos('Bip01 R UpperArm'
 const armDir = { L: nrm(sub(hand.L, shoulder.L)), R: nrm(sub(hand.R, shoulder.R)) };
 const armSide = (vx) => { let l = 0, r = 0; vx.j.forEach((j, k) => { const n = names[j] || ''; if (/ L (UpperArm|Forearm)$/.test(n)) l += vx.w[k]; if (/ R (UpperArm|Forearm)$/.test(n)) r += vx.w[k]; }); return l + r < 0.5 ? null : (l > r ? 'L' : 'R'); };
 
+let jacketBuilt = null;
 if (want.has('jacket')) {
   // torso and arms down to the wrists, ending at the hip line; quilted bands run round the body and round each sleeve
   const HEM = pelvis[2] - 0.075;
   const keep = (vx) => weight(vx, TORSO) + weight(vx, ARMS) >= 0.5 && weight(vx, HANDS) < 0.35 && vx.p[2] >= HEM;
   const push = (vx) => 0.022 + 0.012 * Math.min(1, Math.max(0, (vx.p[2] - HEM) / 0.10));                 // 3.4 cm of padding, slimmer at the hem so it does not flare
   const uvOf = (vx) => { const s = armSide(vx); const along = s ? dot(sub(vx.p, shoulder[s]), armDir[s]) : vx.p[2]; return [0.5, along / BAND]; };
-  const s = shell(body, keep, push, uvOf); report.jacket = addPrim('jacket', s.verts, s.tris, hex(COL.jacket, [0.11, 0.16, 0.27]));
+  const s = shell(body, keep, push, uvOf); jacketBuilt = { v: s.verts, tri: s.tris }; report.jacket = addPrim('jacket', s.verts, s.tris, hex(COL.jacket, [0.11, 0.16, 0.27]));
 }
 if (want.has('gloves')) {
   const s = shell(body, (vx) => weight(vx, HANDS) >= 0.5, () => 0.004, () => [0.5, 0.5]); report.gloves = addPrim('gloves', s.verts, s.tris, hex(COL.gloves, [0.06, 0.06, 0.07]));
@@ -91,7 +92,7 @@ function finish(P, T) {
   P.forEach((q, i) => { q.n = nrm(acc[of(i)]); });
   let out = 0; P.forEach(q => { out += dot(q.n, sub(q.p, q.ref)); });
   if (out < 0) { T.forEach(t => { const x = t[1]; t[1] = t[2]; t[2] = x; }); P.forEach(q => { q.n = q.n.map(v => -v); }); }
-  return { verts: P.map(q => ({ p: q.p, n: q.n, uv: q.uv, j: [names.indexOf(q.bone), 0, 0, 0], w: [1, 0, 0, 0] })), tris: T };
+  return { verts: P.map(q => ({ p: q.p, n: q.n, uv: q.uv, j: q.j ?? [names.indexOf(q.bone), 0, 0, 0], w: q.w ?? [1, 0, 0, 0] })), tris: T };
 }
 const grid = (rows, cols, T, base = 0) => { for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const a = base + r * (cols + 1) + c, b = a + 1, c2 = a + cols + 1, d2 = c2 + 1; T.push([a, b, c2], [b, d2, c2]); } };
 
@@ -214,31 +215,70 @@ if (want.has('muffs')) {
   const s = join(parts); report.muffs = addPrim('muffs', s.verts, s.tris, hex(COL.muffs, [0.75, 0.72, 0.66]));
 }
 if (want.has('scarf')) {
-  // a scarf wound once round the neck: a flat band standing on the collar, a little lower in front, with soft folds,
-  // and one end hanging down the chest. The band follows the neck bone; the hanging end follows the upper spine.
+  // A scarf that lies on the collar and shoulders and moves with them. Every point is set just outside the outermost
+  // surface under it (the jacket where there is one, otherwise the body) and takes the bone weights of that surface,
+  // so the jacket cannot come through it in any pose. One turn round the neck, thick and rounded, and one end hanging
+  // down the chest that follows the chest across its width.
+  const jk = jacketBuilt || (prim('jacket') ? read(prim('jacket')) : null);
   const neck = bonePos('Bip01 Neck'), zc0 = neck[2] + 0.030, ring = [...body.v, ...head.v].filter(v => Math.abs(v.p[2] - zc0) < 0.02).map(v => v.p);
   const cx = ring.reduce((s, p) => s + p[0], 0) / ring.length, cy = ring.reduce((s, p) => s + p[1], 0) / ring.length;
-  const R0 = Math.min(0.082, Math.max(...ring.map(p => Math.hypot(p[0] - cx, p[1] - cy))) + 0.006), H = 0.078, TH = 0.026, U = 32, V = 12, P = [], T = [];
-  for (let iu = 0; iu <= U; iu++) for (let iv = 0; iv <= V; iv++) { const a = 2 * Math.PI * (iu % U) / U, ca = Math.cos(a), sa = Math.sin(a), b = 2 * Math.PI * (iv % V) / V;
-    const zc = zc0 - 0.012 * sa, zo = (H / 2) * se(Math.sin(b), 0.6); let ro = (TH / 2) * se(Math.cos(b), 0.6);
-    if (zo < 0) ro += 0.008 * (-zo / (H / 2));                                                        // wider where it rests on the collar
-    if (Math.cos(b) > 0) ro += 0.0022 * Math.cos(3 * Math.PI * zo / (H / 2)) * Math.cos(b);            // folds
-    const Rc = R0 + TH / 2, d = [S[0] * ca + F[0] * sa, S[1] * ca + F[1] * sa];
-    const q = { p: [cx + d[0] * (Rc + ro), cy + d[1] * (Rc + ro), zc + zo], ref: [cx + d[0] * Rc, cy + d[1] * Rc, zc], uv: [iv / V * 10, iu / U * 28], bone: 'Bip01 Neck' };
-    if (iu === U || iv === V) q.same = (iu % U) * (V + 1) + (iv % V); P.push(q); }
-  grid(U, V, T);
-  // the hanging end
-  const spine = names.includes('Bip01 Spine2') ? 'Bip01 Spine2' : 'Bip01 Spine1', torso = body.v.filter(vx => weight(vx, TORSO) >= 0.5).map(v => v.p);
-  const off = hadJacket || want.has('jacket') ? 0.040 : 0.012, lat0 = 0.038, W = 0.084, T2 = 0.014, L = 0.25, ROWS = 7, base = P.length;
-  const frontAt = (z, lat) => { let m = -Infinity; for (const p of torso) { if (Math.abs(p[2] - z) < 0.025 && Math.abs(dot(sub(p, [cx, cy, 0]), S) - lat) < 0.045) m = Math.max(m, dot(sub(p, [cx, cy, 0]), F)); } return m; };
-  const topZ = zc0 - 0.012 - H / 2 + 0.03, fTop = R0 + TH + 0.004; let prev = fTop;
-  for (let r = 0; r <= ROWS; r++) { const z = topZ - L * r / ROWS, lat = lat0 + 0.018 * r / ROWS, fa = frontAt(z, lat);
-    let fw = Math.max(Number.isFinite(fa) ? fa + off : prev, r <= 1 ? fTop : -Infinity); fw = clamp(fw, prev - 0.03, prev + 0.03); prev = fw;
-    const w = W * (r === ROWS ? 0.96 : 1), ring4 = [[-w / 2, T2 / 2], [w / 2, T2 / 2], [w / 2, -T2 / 2], [-w / 2, -T2 / 2], [-w / 2, T2 / 2]];
-    ring4.forEach(([dl, df], k) => { const q = { p: [cx + S[0] * (lat + dl) + F[0] * (fw + df), cy + S[1] * (lat + dl) + F[1] * (fw + df), z], ref: [cx + S[0] * lat + F[0] * fw, cy + S[1] * lat + F[1] * fw, z], uv: [k / 4 * 10, r / ROWS * 12], bone: spine }; if (k === 4) q.same = base + r * 5; P.push(q); }); }
-  const T3 = []; grid(ROWS, 4, T3, base);
-  const endc = { p: [0, 0, 0], ref: [0, 0, 0], uv: [5, 12.4], bone: spine }, last = base + ROWS * 5; for (let k = 0; k < 3; k++) endc.p[k] = (P[last].p[k] + P[last + 2].p[k]) / 2;
-  endc.p[2] -= 0.004; endc.ref = [endc.p[0], endc.p[1], endc.p[2] + 0.05]; P.push(endc); for (let k = 0; k < 4; k++) T3.push([last + k + 1, last + k, P.length - 1]);
+  const R0 = Math.min(0.082, Math.max(...ring.map(p => Math.hypot(p[0] - cx, p[1] - cy))) + 0.006), TH = 0.024, U = 40, V = 6, NV2 = 2 * V, P = [], T = [];
+  // the surfaces the scarf may rest on, as triangles in (side, forward, up) round the neck's axis
+  const loc = (p) => { const dx = p[0] - cx, dy = p[1] - cy; return [dx * S[0] + dy * S[1], dx * F[0] + dy * F[1], p[2]]; };
+  const layers = [jk, body, { v: head.v, tri: head.tri.filter(t => t.every(i => head.v[i].p[2] < eyeZ - 0.085)) }].filter(Boolean);
+  const tris3 = [], pts = [];
+  for (const m of layers) { for (const t of m.tri) { const q = t.map(i => loc(m.v[i].p)); const z0 = Math.min(q[0][2], q[1][2], q[2][2]), z1 = Math.max(q[0][2], q[1][2], q[2][2]); if (z1 > zc0 - 0.45 && z0 < zc0 + 0.12) tris3.push({ q, z0, z1 }); }
+    for (const v of m.v) if (Math.abs(v.p[2] - zc0) < 0.45) pts.push(v); }
+  const cache = new Map();
+  const slice = (z) => { const key = Math.round(z * 2000); if (cache.has(key)) return cache.get(key); const segs = [];
+    for (const t of tris3) { if (t.z0 > z || t.z1 < z) continue; const c = [];
+      for (let e = 0; e < 3; e++) { const a = t.q[e], b = t.q[(e + 1) % 3]; if ((a[2] - z) * (b[2] - z) < 0 || (a[2] === z && b[2] !== z)) { const f = (z - a[2]) / (b[2] - a[2]); c.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]); } }
+      if (c.length >= 2) segs.push([c[0], c[1]]); }
+    cache.set(key, segs); return segs; };
+  // how far out the outermost surface is, seen from the axis in direction a at height z
+  const rSurf = (a, z) => { const dx = Math.cos(a), dy = Math.sin(a); let m = -1;
+    for (const [p, q] of slice(z)) { const ex = q[0] - p[0], ey = q[1] - p[1], den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) continue;
+      const t = (p[0] * ey - p[1] * ex) / den, u = (p[0] * dy - p[1] * dx) / den; if (t > 0 && u >= -0.001 && u <= 1.001 && t > m) m = t; }
+    return m < 0 ? R0 : m; };
+  // how far forward the frontmost surface is at height z, lat to the side
+  const frontAt = (z, lat) => { let m = -Infinity; for (const [p, q] of slice(z)) { if ((p[0] - lat) * (q[0] - lat) > 0 || p[0] === q[0]) continue; const f = (lat - p[0]) / (q[0] - p[0]), y = p[1] + (q[1] - p[1]) * f; if (y > m) m = y; } return m; };
+  const nearest = (p) => { let b = null, bd = 1e9; for (const v of pts) { const d = (v.p[0] - p[0]) ** 2 + (v.p[1] - p[1]) ** 2 + (v.p[2] - p[2]) ** 2; if (d < bd) { bd = d; b = v; } } return b; };
+  const smoothRing = (arr, passes, keepMax) => { let a = arr.slice(); const n = a.length; for (let k = 0; k < passes; k++) a = a.map((v, i) => 0.25 * a[(i + n - 1) % n] + 0.5 * v + 0.25 * a[(i + 1) % n]); return keepMax ? a.map((v, i) => Math.max(v, arr[i])) : a; };
+  const RMAX = R0 + 0.070, cols = [];
+  for (let iu = 0; iu < U; iu++) { const a = 2 * Math.PI * iu / U, sa = Math.sin(a);
+    const zTop = zc0 + 0.036 - 0.014 * sa, zLim = zc0 - 0.058 - 0.022 * Math.max(0, sa); let zBot = zLim;
+    for (let z = zTop - 0.02; z >= zLim; z -= 0.004) if (rSurf(a, z) > RMAX) { zBot = z + 0.006; break; }                  // it rests where the shoulder gets wide
+    cols.push({ a, sa, zTop, zBot }); }
+  smoothRing(cols.map(c => c.zBot), 3, true).forEach((z, i) => { cols[i].zBot = z; });
+  const RS = cols.map(c => { const r = []; for (let k = 0; k <= V; k++) r.push(Math.min(rSurf(c.a, c.zTop + (c.zBot - c.zTop) * k / V), RMAX + 0.012)); return r; });
+  for (let k = 0; k <= V; k++) smoothRing(RS.map(r => r[k]), 2, true).forEach((v, i) => { RS[i][k] = v; });
+  const zBotFront = cols[U / 4].zBot;
+  for (let iu = 0; iu <= U; iu++) { const c = cols[iu % U], a = c.a, ca = Math.cos(a), sa = c.sa, d = [S[0] * ca + F[0] * sa, S[1] * ca + F[1] * sa], rs = RS[iu % U].slice();
+    for (let k = 1; k <= V; k++) rs[k] = Math.max(rs[k], rs[k - 1] - 0.012);                                               // no sudden step inward below a ledge
+    const thick = TH * (1 + 0.30 * Math.max(0, sa) ** 2), ph = 2.1 * Math.sin(3 * a) + 0.9 * Math.sin(5 * a + 1), sect = [];
+    for (let k = 0; k <= V; k++) { const t = k / V, z = c.zTop + (c.zBot - c.zTop) * t; sect.push({ z, r: rs[k] + 0.004 + thick * (0.32 + 0.68 * Math.sin(Math.PI * t) ** 0.7) + 0.0028 * Math.cos(3 * Math.PI * t + ph), rs: rs[k] }); }
+    for (let k = V - 1; k >= 1; k--) { const z = c.zTop + (c.zBot - c.zTop) * k / V; sect.push({ z, r: rs[k] + 0.0025, rs: rs[k] }); }
+    const zm = (c.zTop + c.zBot) / 2, rm = rs[V >> 1] + 0.004 + thick * 0.3;
+    for (let iv = 0; iv <= NV2; iv++) { const g = sect[iv % NV2], inner = [cx + d[0] * g.rs, cy + d[1] * g.rs, g.z], nv = nearest(inner);
+      const q = { p: [cx + d[0] * g.r, cy + d[1] * g.r, g.z], ref: [cx + d[0] * rm, cy + d[1] * rm, zm], uv: [iv / NV2 * 10, iu / U * 28], j: nv.j, w: nv.w };
+      if (iu === U || iv === NV2) q.same = (iu % U) * (NV2 + 1) + (iv % NV2); P.push(q); } }
+  grid(U, NV2, T);
+  // the hanging end: nine rows down the chest, five points across, each set on the surface in front of it
+  const lat0 = 0.034, W = 0.086, T2 = 0.013, L = 0.27, ROWS = 9, NC = 4, NS2 = 2 * NC, base = P.length;
+  const topZ = zBotFront + 0.030, prev = new Array(NC + 1).fill(null);
+  for (let r = 0; r <= ROWS; r++) { const z = topZ - L * r / ROWS, lat = lat0 + 0.018 * r / ROWS, w = W * (r === ROWS ? 0.94 : 1), fs = [];
+    for (let c = 0; c <= NC; c++) { const dl = -w / 2 + w * c / NC; let f = frontAt(z, lat + dl); if (!Number.isFinite(f)) f = prev[c] ?? R0;
+      if (prev[c] !== null) f = Math.max(f, prev[c] - 0.006); prev[c] = f; fs.push({ dl, f }); }                  // it may hang clear of the body, never dive into it
+    const sect = []; for (let c = 0; c <= NC; c++) sect.push({ dl: fs[c].dl, f: fs[c].f + 0.004 + T2 * (0.55 + 0.45 * Math.sin(Math.PI * c / NC)), fi: fs[c].f });
+    for (let c = NC - 1; c >= 1; c--) sect.push({ dl: fs[c].dl, f: fs[c].f + 0.0025, fi: fs[c].f });
+    const fm = fs[NC >> 1].f + 0.004 + T2 * 0.4;
+    for (let k = 0; k <= NS2; k++) { const g = sect[k % NS2], inner = [cx + S[0] * (lat + g.dl) + F[0] * g.fi, cy + S[1] * (lat + g.dl) + F[1] * g.fi, z], nv = nearest(inner);
+      const q = { p: [cx + S[0] * (lat + g.dl) + F[0] * g.f, cy + S[1] * (lat + g.dl) + F[1] * g.f, z], ref: [cx + S[0] * lat + F[0] * fm, cy + S[1] * lat + F[1] * fm, z], uv: [k / NS2 * 10, r / ROWS * 13], j: nv.j, w: nv.w };
+      if (k === NS2) q.same = base + r * (NS2 + 1); P.push(q); } }
+  const T3 = []; grid(ROWS, NS2, T3, base);
+  const last = base + ROWS * (NS2 + 1), endc = { p: [0, 0, 0], ref: [0, 0, 0], uv: [5, 13.4], j: P[last].j, w: P[last].w };
+  for (let k = 0; k < 3; k++) endc.p[k] = (P[last].p[k] + P[last + NC].p[k]) / 2;
+  endc.p[2] -= 0.004; endc.ref = [endc.p[0], endc.p[1], endc.p[2] + 0.05]; P.push(endc); for (let k = 0; k < NS2; k++) T3.push([last + k + 1, last + k, P.length - 1]);
   // the two pieces are turned outward separately
   const loop = finish(P.slice(0, base), T), endP = P.slice(base).map(q => ({ ...q, same: q.same === undefined ? undefined : q.same - base })), end = finish(endP, T3.map(t => t.map(i => i - base)));
   const verts = [...loop.verts, ...end.verts], tris = [...loop.tris, ...end.tris.map(t => t.map(i => i + loop.verts.length))];

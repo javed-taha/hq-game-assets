@@ -32,12 +32,15 @@ for cid, c in cfg['characters'].items():
             kind = rep['hat_kind']; poke[cid] = rep.get('hat_poke_cm', 0); wp['hat'] = {'color_srgb': COL[c['hat']], 'color_name': c['hat'], 'triangles': rep['hat'], 'kind': 'cap' if kind == 'cap' else 'toque', 'pom': kind == 'toque_pom'}
             if kind != 'cap': wp['hat']['picture'] = 'knit'
         if c.get('muffs'): wp['muffs'] = {'color_srgb': COL[c['muffs']], 'color_name': c['muffs'], 'triangles': rep['muffs']}
-        if c.get('scarf'): wp['scarf'] = {'color_srgb': COL[c['scarf']], 'color_name': c['scarf'], 'triangles': rep['scarf'], 'picture': 'knit'}
+        if c.get('scarf'): wp['scarf'] = {'color_srgb': COL[c['scarf']], 'color_name': c['scarf'], 'triangles': rep['scarf'], 'picture': 'knit', 'skinned': 'body bones, like the jacket'}
         subprocess.run([sys.executable, '-I', f'{ROOT}/tools/pack_png.py', glb], check=True, capture_output=True)
     e['model_bytes'] = os.path.getsize(glb); e['model_sha256'] = sha(glb); e['model_png_bytes'] = os.path.getsize(glb + '.png')
     print(cid, parts, {k: v['triangles'] for k, v in wp.items()})
 os.remove(script)
-man['version'] = 3
+man['version'] = 4
+man['scarf_note'] = ("Version 4 rebuilt every scarf: it now lies on the collar, shoulders and chest of whatever the character wears (each point is set just outside "
+                     "the jacket or body surface under it) and it carries that surface's own bone weights, up to four bones a point, instead of being fixed to the neck and spine bones. "
+                     "Draw it as a skinned part on the character's skeleton, exactly like the jacket. Hats, ear muffs, jackets and gloves are unchanged in shape.")
 man['knit'] = {'color': {'path': 'winter/knit_color.webp', 'bytes': os.path.getsize(f'{ROOT}/winter/knit_color.webp'), 'sha256': sha(f'{ROOT}/winter/knit_color.webp')},
                'normal': {'path': 'winter/knit_normal.webp', 'bytes': os.path.getsize(f'{ROOT}/winter/knit_normal.webp'), 'sha256': sha(f'{ROOT}/winter/knit_normal.webp')},
                'use': "For every winter part whose entry says picture 'knit' (toques and scarves): colour picture multiplied by the part's colour, and the normal picture, both repeating in both directions, not flipped. The part's texture coordinates are already scaled: one unit is one rib across (about 2 cm) and 2 cm along. A rough, matte material (roughness about 0.95); a little cloth sheen if it is cheap. Caps and ear muffs take no picture: plain matte in their colour."}
