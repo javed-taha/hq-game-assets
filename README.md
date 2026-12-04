@@ -45,3 +45,7 @@ python3 tools/assemble.py && python3 tools/pack_png.py manifest.json
 To look at a vehicle before packing it: `python tools/car.py sedan look front34,rear34,side` writes renders to `work/look/`. To check an exported file the way a game will build it: `python tools/check_glb.py <file.glb> <ao.png> vehicles/common/palette_color.png <out.jpg> front34`.
 
 See `CREDITS.md` for sources and licences.
+
+## Motorcycles (manifest version 2)
+
+`vehicles/superbike_1000/` and `vehicles/superbike_600/`: two supersport motorcycles of generic design (no maker's shapes, names or badges), made by `tools/bike.py` and listed by `tools/assemble_bikes.py` under `motorcycles` in `manifest.json`. Each has three levels of detail, baked shading, nodes for the stand, the fork (tilt and turn), the front and rear wheels and the swingarm, and a `rider` block with the seat, grips, pegs and riding postures. The four-wheeled entries are unchanged.
