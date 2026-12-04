@@ -1,20 +1,28 @@
 // Adds winter clothing to a converted character: a padded jacket, gloves, a knitted hat and a scarf.
-// Version 2: the hat is a ribbed toque with a folded cuff that sits on the skull, and the scarf is a flat wrap with one hanging end.
+// Version 3: headwear is fitted to the measured skull instead of an oval: a knitted toque (folded ribbed cuff, soft crown with a little
+// slack, optional pom-pom), a baseball cap (fitted crown and a curved bill) or ear muffs (two pads and a band over the hair).
+// The toque and the scarf carry texture coordinates for the tiling knit picture (tools/knit.py): one unit = one rib across, 2 cm up.
 // A part that the input model already has is taken out and built again, so this can be run over an earlier winter model.
 // Nothing is modelled by hand. The jacket and gloves are the character's own surface, copied, pushed outward a little and
 // given the same bone weights, so they follow every motion clip exactly. The hat and scarf are simple shapes fixed to the head and neck bones.
 // New parts are extra primitives named <prefix>_jacket, _gloves, _hat, _scarf: hide them to get the character as before.
-// Usage: node winter.mjs <in.glb> <out.glb> [parts=jacket,gloves,hat,scarf]
+// Usage: node winter.mjs <in.glb> <out.glb> <parts> [colours.json]
+//   parts: any of jacket, gloves, scarf, toque, toque_pom, cap, muffs (one of toque / toque_pom / cap at most)
+//   colours: {"hat":"#rrggbb","scarf":"#rrggbb","muffs":"#rrggbb","jacket":...,"gloves":...} written into the materials
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-const [inp, out, partsArg] = process.argv.slice(2); const want = new Set((partsArg || 'jacket,gloves,hat,scarf').split(','));
+import { readFileSync } from 'node:fs';
+const [inp, out, partsArg, colArg] = process.argv.slice(2); const want = new Set((partsArg || 'jacket,gloves,toque,scarf').split(','));
+const COL = colArg ? JSON.parse(readFileSync(colArg, 'utf8')) : {};
+const hex = (h, d) => { if (!h) return d; const n = parseInt(h.slice(1), 16), s = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return [s(n >> 16), s((n >> 8) & 255), s(n & 255)]; };
+const hatKind = want.has('toque_pom') ? 'toque_pom' : want.has('toque') ? 'toque' : want.has('cap') ? 'cap' : null;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS); const doc = await io.read(inp); const root = doc.getRoot();
 const skin = root.listSkins()[0], joints = skin.listJoints(), names = joints.map(j => j.getName()), ibm = skin.getInverseBindMatrices();
 const mesh = root.listMeshes()[0], buf = root.listBuffers()[0];
 const prim = (suffix) => mesh.listPrimitives().find(p => p.getMaterial().getName().endsWith('_' + suffix));
 const prefix = mesh.listPrimitives()[0].getMaterial().getName().split('_')[0];
 const hadJacket = !!prim('jacket');
-for (const s of want) { const p = prim(s); if (p) { const m = p.getMaterial(); const acc = [...p.listAttributes(), p.getIndices()]; mesh.removePrimitive(p); p.dispose(); acc.forEach(a => { if (a && a.listParents().length <= 1) a.dispose(); }); if (m) m.dispose(); } }
+for (const s of new Set([...want].filter(s => s === 'jacket' || s === 'gloves').concat(['hat', 'muffs', 'scarf']))) { const p = prim(s); if (p) { const m = p.getMaterial(); const acc = [...p.listAttributes(), p.getIndices()]; mesh.removePrimitive(p); p.dispose(); acc.forEach(a => { if (a && a.listParents().length <= 1) a.dispose(); }); if (m) m.dispose(); } }
 function invert(m){const [a00,a01,a02,a03,a10,a11,a12,a13,a20,a21,a22,a23,a30,a31,a32,a33]=m;const b00=a00*a11-a01*a10,b01=a00*a12-a02*a10,b02=a00*a13-a03*a10,b03=a01*a12-a02*a11,b04=a01*a13-a03*a11,b05=a02*a13-a03*a12,b06=a20*a31-a21*a30,b07=a20*a32-a22*a30,b08=a20*a33-a23*a30,b09=a21*a32-a22*a31,b10=a21*a33-a23*a31,b11=a22*a33-a23*a32;let det=1/(b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06);return[0,0,0,0,0,0,0,0,0,0,0,0,(a11*b07-a10*b09-a12*b06)*det,(a00*b09-a01*b07+a02*b06)*det,(a31*b01-a30*b03-a32*b00)*det];}
 const bonePos = (n) => { const i = names.indexOf(n); const v = invert(ibm.getElement(i, [])); return [v[12], v[13], v[14]]; };   // where a bone sits in the rest pose, in the mesh's own space (metres, z up)
 const idx = (list) => new Set(list.map(n => names.indexOf(n)).filter(i => i >= 0));
@@ -65,10 +73,10 @@ if (want.has('jacket')) {
   const keep = (vx) => weight(vx, TORSO) + weight(vx, ARMS) >= 0.5 && weight(vx, HANDS) < 0.35 && vx.p[2] >= HEM;
   const push = (vx) => 0.022 + 0.012 * Math.min(1, Math.max(0, (vx.p[2] - HEM) / 0.10));                 // 3.4 cm of padding, slimmer at the hem so it does not flare
   const uvOf = (vx) => { const s = armSide(vx); const along = s ? dot(sub(vx.p, shoulder[s]), armDir[s]) : vx.p[2]; return [0.5, along / BAND]; };
-  const s = shell(body, keep, push, uvOf); report.jacket = addPrim('jacket', s.verts, s.tris, [0.11, 0.16, 0.27]);
+  const s = shell(body, keep, push, uvOf); report.jacket = addPrim('jacket', s.verts, s.tris, hex(COL.jacket, [0.11, 0.16, 0.27]));
 }
 if (want.has('gloves')) {
-  const s = shell(body, (vx) => weight(vx, HANDS) >= 0.5, () => 0.004, () => [0.5, 0.5]); report.gloves = addPrim('gloves', s.verts, s.tris, [0.06, 0.06, 0.07]);
+  const s = shell(body, (vx) => weight(vx, HANDS) >= 0.5, () => 0.004, () => [0.5, 0.5]); report.gloves = addPrim('gloves', s.verts, s.tris, hex(COL.gloves, [0.06, 0.06, 0.07]));
 }
 
 const eyeL = bonePos('Bip01 LEye'), eyeR = names.includes('Bip01 REye') ? bonePos('Bip01 REye') : [-eyeL[0], eyeL[1], eyeL[2]], eyeZ = (eyeL[2] + eyeR[2]) / 2;
@@ -87,34 +95,123 @@ function finish(P, T) {
 }
 const grid = (rows, cols, T, base = 0) => { for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const a = base + r * (cols + 1) + c, b = a + 1, c2 = a + cols + 1, d2 = c2 + 1; T.push([a, b, c2], [b, d2, c2]); } };
 
-if (want.has('hat')) {
-  // a knitted toque: a folded, ribbed cuff round the head just above the brow, lower at the back and over the tops of the ears,
-  // and a ribbed crown with a little slack at the back. It is sized from the skull, not from the hair, so it sits on the head.
-  const brow = eyeZ + 0.032, skull = head.v.filter(v => v.p[2] >= eyeZ + 0.030).map(v => v.p);
-  const sv = skull.map(p => dot(sub(p, headB), S)), fv = skull.map(p => dot(sub(p, headB), F)), zv = skull.map(p => p[2]);
-  const mid = (a) => (Math.min(...a) + Math.max(...a)) / 2, half = (a) => (Math.max(...a) - Math.min(...a)) / 2;
-  let cf = mid(fv); const cfBone = 0.012; if (Math.abs(cf - cfBone) > 0.03 || half(fv) < 0.075) cf = cfBone;        // a head mesh without its back: trust the bone
-  const cs = Math.abs(mid(sv)) > 0.01 ? 0 : mid(sv);
-  const rs = clamp(half(sv) + 0.014, 0.088, 0.108), rf = clamp(half(fv) + 0.014, 0.104, 0.128), top = clamp(Math.max(...zv) + 0.022, brow + 0.118, brow + 0.160);
-  const c = [headB[0] + S[0] * cs + F[0] * cf, headB[1] + S[1] * cs + F[1] * cf];
-  const U = 48, CUFF = 0.056, VC = 8, P = [], T = [];
-  const at = (iu, o, zrel, scale, back) => { const a = 2 * Math.PI * iu / U, ca = Math.cos(a), sa = Math.sin(a);       // sa = +1 straight ahead
-    const brim = brow - (0.045 * (1 - sa) / 2 + 0.014 * ca * ca), s = (rs + o) * ca * scale, f = (rf + o) * sa * scale - back;
-    return { p: [c[0] + S[0] * s + F[0] * f, c[1] + S[1] * s + F[1] * f, zrel(brim)], ref: [c[0], c[1], brow + 0.03] }; };
-  const rib = (iu, amp) => (iu % 2 ? amp : -amp);
-  const rowsDef = [
-    (iu) => at(iu, -0.004, (b) => b + 0.004, 1, 0),
-    (iu) => at(iu, 0.011 + rib(iu, 0.002), (b) => b, 1, 0),
-    (iu) => at(iu, 0.0125 + rib(iu, 0.002), (b) => b + CUFF / 2, 1, 0),
-    (iu) => at(iu, 0.011 + rib(iu, 0.002), (b) => b + CUFF, 1, 0),
-    (iu) => at(iu, 0.003, (b) => b + CUFF + 0.003, 1, 0),
-  ];
-  for (let k = 1; k <= VC; k++) { const ph = (Math.PI / 2) * k / VC, sc = Math.cos(ph) ** 0.8, up = Math.sin(ph);
-    rowsDef.push((iu) => at(iu, 0.003 + rib(iu, 0.0008) * sc, (b) => { const z0 = b + CUFF + 0.003; return z0 + (top - z0) * up; }, sc, 0.012 * up * up)); }
-  rowsDef.forEach((row, r) => { for (let iu = 0; iu <= U; iu++) { const q = row(iu % U); q.uv = [iu / U * 6, r / (rowsDef.length - 1) * 3]; q.bone = 'Bip01 Head'; if (iu === U) q.same = r * (U + 1); P.push(q); } });
-  grid(rowsDef.length - 1, U, T);
-  const s = finish(P, T); report.hat = addPrim('hat', s.verts, s.tris, [0.30, 0.09, 0.10]);
-  report.hat_fit = { rs: +rs.toFixed(3), rf: +rf.toFixed(3), cf: +cf.toFixed(3), top: +(top - brow).toFixed(3), skull: skull.length };
+// ---------- the head, measured: a centre inside the skull and the skull's radius in every direction from it
+const Z = [0, 0, 1], headPts = head.v.map(v => v.p), hairPts = hair.v.map(v => v.p);
+const mid = (a) => (Math.min(...a) + Math.max(...a)) / 2, half = (a) => (Math.max(...a) - Math.min(...a)) / 2;
+const skullPts = headPts.filter(p => p[2] >= eyeZ + 0.030);
+const sv = skullPts.map(p => dot(sub(p, headB), S)), fv = skullPts.map(p => dot(sub(p, headB), F)), zv = skullPts.map(p => p[2]);
+let cf = mid(fv); if (Math.abs(cf - 0.012) > 0.03 || half(fv) < 0.075) cf = 0.012;                       // a head mesh without its back: trust the bone
+const cs = Math.abs(mid(sv)) > 0.01 ? 0 : mid(sv);
+const C = [headB[0] + S[0] * cs + F[0] * cf, headB[1] + S[1] * cs + F[1] * cf, eyeZ + 0.035];
+const rs0 = clamp(half(sv), 0.070, 0.092), rf0 = clamp(half(fv), 0.085, 0.110), rz0 = clamp(Math.max(...zv) - C[2], 0.082, 0.105);
+const dirOf = (a, e) => { const ce = Math.cos(e), ca = Math.cos(a), sa = Math.sin(a); return [(S[0] * ca + F[0] * sa) * ce, (S[1] * ca + F[1] * sa) * ce, Math.sin(e)]; };   // a = 90 deg is straight ahead, e = 90 deg is up
+const ell = (a, e) => { const ce = Math.cos(e); return 1 / Math.hypot(Math.cos(a) * ce / rs0, Math.sin(a) * ce / rf0, Math.sin(e) / rz0); };
+const polar = (p, c) => { const d = sub(p, c), r = len(d) || 1e-6; return { r, u: [d[0] / r, d[1] / r, d[2] / r], p }; };
+const headPol = headPts.map(p => polar(p, C)), SIG = 0.105, COSMAX = Math.cos(0.21);
+const rCache = new Map();
+function skullR(a, e) {                                                                                  // the head's own surface, averaged over a 6 degree spot; an oval where the mesh has no skull
+  const key = Math.round(a * 4000) + ':' + Math.round(e * 4000); if (rCache.has(key)) return rCache.get(key);
+  const u = dirOf(a, e); let sw = 0.15, sr = 0.15 * ell(a, e);
+  for (const q of headPol) { const cd = dot(u, q.u); if (cd < COSMAX) continue; const ang = Math.acos(Math.min(1, cd)), w = Math.exp(-(ang * ang) / (2 * SIG * SIG)); sw += w; sr += w * q.r; }
+  const r = sr / sw; rCache.set(key, r); return r; }
+const COS4 = Math.cos(0.10); let pokeMax = 0;
+function headMax(a, e) { const u = dirOf(a, e); let m = 0; for (const q of headPol) if (dot(u, q.u) > COS4) m = Math.max(m, q.r); return m; }   // the farthest bit of the head itself in a 6 degree spot: a tuft or a bun modelled into the head
+let seedN = 12345; const rnd = () => { seedN = (seedN * 1664525 + 1013904223) >>> 0; return seedN / 4294967296; };
+
+// a shell that follows the skull from a lower edge (its height given all round the head) up to the top of the head
+function fittedShell({ zb, cuffH = 0, cuffOff = 0, crownOff, slackUp = 0, slackBack = 0, bulge = null, ribCuff = 0, ribCrown = 0, U = 64, KC = 8 }) {
+  const cols = [];
+  for (let iu = 0; iu < U; iu++) { const a = 2 * Math.PI * iu / U, sa = Math.sin(a), ca = Math.cos(a), z0 = zb(sa, ca);
+    let lo = -1.3, hi = 1.2; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (C[2] + (skullR(a, m) + crownOff) * Math.sin(m) < z0) lo = m; else hi = m; }
+    const e0 = (lo + hi) / 2, dE = cuffH ? cuffH / (skullR(a, e0 + 0.3) + cuffOff) : 0; cols.push({ a, sa, ca, e0, ec: e0 + dE }); }
+  const EP = 1.50, rows = [];
+  rows.push({ f: (c) => ({ e: c.e0 + 0.03, off: 0.0015, s: 0 }), rib: 0 });                               // turned under, so nobody looks up into a hollow shell
+  if (cuffH) { [[0, 0.75], [0.12, 1], [0.5, 1.12], [0.88, 1], [1, 0.72]].forEach(([t, k]) => rows.push({ f: (c) => ({ e: c.e0 + (c.ec - c.e0) * t, off: cuffOff * k, s: 0 }), rib: ribCuff }));
+    rows.push({ f: (c) => ({ e: c.ec + 0.025, off: crownOff + 0.0008, s: 0 }), rib: ribCrown }); }
+  else rows.push({ f: (c) => ({ e: c.e0, off: crownOff * 0.85, s: 0 }), rib: 0 });
+  for (let k = 1; k <= KC; k++) rows.push({ f: (c) => { const b = c.ec + (cuffH ? 0.025 : 0); return { e: b + (EP - b) * k / KC, off: crownOff, s: k / KC }; }, rib: ribCrown });
+  const pos = (c, iu, r) => { const q = r.f(c), ribA = r.rib * (1 - 0.7 * q.s) * (iu % 2 ? 1 : -1), d = dirOf(c.a, q.e); let R = skullR(c.a, q.e) + q.off + ribA;
+    if (q.off > 0.002) { const earW = q.s > 0 ? 1 : 1 - clamp((Math.abs(c.ca) - 0.75) / 0.2, 0, 1), hm = headMax(c.a, q.e) + 0.004;      // cover a tuft of the head mesh that would poke through (not the ears)
+      if (hm > R && earW > 0) { pokeMax = Math.max(pokeMax, hm - R); R += Math.min(hm - R, 0.02) * earW; } }
+    const up = slackUp * q.s ** 1.6, fb = (bulge ? bulge(c.sa, q.s) : 0) - slackBack * q.s ** 2;
+    return [C[0] + d[0] * R + F[0] * fb, C[1] + d[1] * R + F[1] * fb, C[2] + d[2] * R + up]; };
+  const g = rows.map(r => cols.map((c, iu) => pos(c, iu, r))), vAt = [0], P = [], T = [];
+  for (let r = 1; r < rows.length; r++) { let s = 0; for (let iu = 0; iu < U; iu++) s += len(sub(g[r][iu], g[r - 1][iu])); vAt.push(vAt[r - 1] + s / U / 0.02); }
+  rows.forEach((r, ri) => { for (let iu = 0; iu <= U; iu++) { const q = { p: g[ri][iu % U], ref: C, uv: [iu / 2, vAt[ri]], bone: 'Bip01 Head' }; if (iu === U) q.same = ri * (U + 1); P.push(q); } });
+  grid(rows.length - 1, U, T);
+  const last = (rows.length - 1) * (U + 1), top = [0, 0, 0]; for (let iu = 0; iu < U; iu++) for (let k = 0; k < 3; k++) top[k] += g[rows.length - 1][iu][k] / U;
+  top[2] += 0.0015; const pole = P.length; P.push({ p: top, ref: C, uv: [U / 4, vAt[vAt.length - 1] + 0.3], bone: 'Bip01 Head' });
+  for (let iu = 0; iu < U; iu++) T.push([last + iu, last + iu + 1, pole]);
+  return { P, T, cols, top, edge: g[1], U };
+}
+// a rough ball: a pom-pom or an ear pad. ax = three half-axes as vectors
+function ball(c, ax, seg, rings, noise, uvOf) { const P = [], T = [];
+  for (let r = 0; r <= rings; r++) for (let s = 0; s <= seg; s++) { const th = Math.PI * r / rings, ph = 2 * Math.PI * (s % seg) / seg, k = (r === 0 || r === rings) ? 1 : 1 + noise * (rnd() * 2 - 1);
+    const d = [Math.sin(th) * Math.cos(ph) * k, Math.sin(th) * Math.sin(ph) * k, Math.cos(th) * k];
+    const q = { p: [0, 1, 2].map(i => c[i] + ax[0][i] * d[0] + ax[1][i] * d[1] + ax[2][i] * d[2]), ref: c, uv: uvOf(r / rings, s / seg), bone: 'Bip01 Head' };
+    if (s === seg) { q.same = r * (seg + 1); q.p = P[q.same].p; } P.push(q); }
+  grid(rings, seg, T); return { P, T }; }
+const join = (parts) => { const verts = [], tris = []; for (const part of parts) { const f = finish(part.P, part.T), b = verts.length; verts.push(...f.verts); tris.push(...f.tris.map(t => t.map(i => i + b))); } return { verts, tris }; };
+
+// preview only (PREVIEW_CUT=1): take out the hair above the hat's lower edge, as the game does while the hat is worn
+function cutHair(zb) { const pr = prim('opacity'); if (!pr || !process.env.PREVIEW_CUT) return; const Pa = pr.getAttribute('POSITION'), I = pr.getIndices(), keep = [];
+  const above = (i) => { const p = Pa.getElement(i, []), d = sub(p, C), a = Math.atan2(dot(d, F), dot(d, S)); return p[2] > zb(Math.sin(a), Math.cos(a)) + 0.002; };
+  for (let i = 0; i < I.getCount(); i += 3) { const t = [I.getScalar(i), I.getScalar(i + 1), I.getScalar(i + 2)]; if (!t.some(above)) keep.push(...t); }
+  pr.setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint16Array(keep)).setBuffer(buf)); }
+const ZB_TOQUE = (sa, ca) => eyeZ + 0.003 + 0.043 * sa - 0.013 * ca * ca, ZB_CAP = (sa, ca) => eyeZ + 0.028 + 0.024 * sa - 0.006 * ca * ca;
+if (hatKind === 'toque' || hatKind === 'toque_pom') {
+  cutHair(ZB_TOQUE);
+  // a knitted toque: sits mid-forehead, comes down over the tops of the ears and to the nape, a folded ribbed cuff about a third of its height,
+  // and a soft crown that stands a little above the skull and leans back, as wool does. Sized from the skull, not the hair.
+  const sh = fittedShell({ zb: ZB_TOQUE, cuffH: 0.055, cuffOff: 0.0105, crownOff: 0.0050,
+    slackUp: 0.010, slackBack: 0.012, ribCuff: 0.0022, ribCrown: 0.0013 });
+  const parts = [sh];
+  if (hatKind === 'toque_pom') { const rp = 0.036, c = [sh.top[0], sh.top[1], sh.top[2] + rp * 0.66];
+    parts.push(ball(c, [[rp, 0, 0], [0, rp, 0], [0, 0, rp]], 16, 10, 0.05, (v, u) => [0.5 + 0.02 * rnd(), 0.1 + 0.02 * rnd()])); }
+  const s = join(parts); report.hat = addPrim('hat', s.verts, s.tris, hex(COL.hat, [0.30, 0.09, 0.10])); report.hat_kind = hatKind; report.hat_poke_cm = +(pokeMax * 100).toFixed(1);
+}
+if (hatKind === 'cap') {
+  // a baseball cap: a close crown that sits above the ears, the front standing a little more upright, and a curved bill
+  cutHair(ZB_CAP);
+  const sh = fittedShell({ zb: ZB_CAP, crownOff: 0.0055, U: 48, KC: 8,
+    bulge: (sa, s) => 0.011 * Math.max(0, sa) ** 2 * Math.sin(Math.PI * Math.min(1, s * 1.6)) });
+  const U = sh.U, PH = 1.08, bill = { P: [], T: [] }, NB = 4, TH = 0.004, idx = [];
+  for (let iu = 0; iu < U; iu++) { const a = 2 * Math.PI * iu / U; let ph = a - Math.PI / 2; if (ph > Math.PI) ph -= 2 * Math.PI; if (Math.abs(ph) <= PH + 1e-6) idx.push({ iu, ph }); }
+  idx.sort((x, y) => x.ph - y.ph);
+  for (const layer of [0, 1]) for (const { iu, ph } of idx) for (let j = 0; j <= NB; j++) { const inner = sh.edge[iu], L = 0.074 * Math.sqrt(Math.max(0, 1 - (ph / PH) ** 2)), t = j / NB;
+    const lat = dot(sub(inner, C), S), p = [inner[0] + F[0] * L * t, inner[1] + F[1] * L * t, inner[2] + 0.004 - 0.16 * L * t - 1.1 * lat * lat * t - layer * TH];
+    bill.P.push({ p, ref: [p[0], p[1], p[2] + (layer ? TH : -TH)], uv: [ph, t], bone: 'Bip01 Head' }); }
+  const n = idx.length; grid(n - 1, NB, bill.T, 0); grid(n - 1, NB, bill.T, n * (NB + 1));
+  for (let i = 0; i < n - 1; i++) { const a = i * (NB + 1) + NB, b = a + NB + 1, c2 = a + n * (NB + 1), d2 = b + n * (NB + 1); bill.T.push([a, b, c2], [b, d2, c2]); }   // the front rim
+  // the two faces are turned outward separately (a thin plate has no single inside point)
+  const topF = { P: bill.P.slice(0, n * (NB + 1)), T: bill.T.slice(0, (n - 1) * NB * 2) };
+  const botF = { P: bill.P.slice(n * (NB + 1)), T: bill.T.slice((n - 1) * NB * 2, (n - 1) * NB * 4).map(t => t.map(i => i - n * (NB + 1))) };
+  const s = join([sh, topF, botF]); report.hat = addPrim('hat', s.verts, s.tris, hex(COL.hat, [0.07, 0.09, 0.14])); report.hat_kind = 'cap'; report.hat_poke_cm = +(pokeMax * 100).toFixed(1);
+}
+if (want.has('muffs')) {
+  // ear muffs: a soft pad over each ear and a narrow band over the top of the head, resting on the hair
+  const all = [...headPts, ...hairPts], zE0 = eyeZ - 0.018, pads = [], side = [1, -1];
+  const earOf = (sg) => { const near = headPts.filter(p => Math.abs(p[2] - zE0) < 0.03).map(p => ({ p, l: sg * dot(sub(p, C), S) })).sort((x, y) => y.l - x.l).slice(0, 10);
+    const f = near.reduce((s, q) => s + dot(sub(q.p, C), F), 0) / near.length, z = near.reduce((s, q) => s + q.p[2], 0) / near.length;
+    const fe = clamp(f, -0.03, 0.01), ze = clamp(z, eyeZ - 0.035, eyeZ - 0.005);
+    let lat = near[0].l; for (const p of all) { const d = sub(p, C); if (Math.abs(dot(d, F) - fe) < 0.03 && Math.abs(p[2] - ze) < 0.035) lat = Math.max(lat, sg * dot(d, S)); }
+    return { f: fe, z: ze, lat: Math.min(lat, near[0].l + 0.03) + 0.010 }; };
+  const ears = side.map(earOf), fe = (ears[0].f + ears[1].f) / 2, C2 = [C[0] + F[0] * fe, C[1] + F[1] * fe, C[2]];
+  const parts = [];
+  ears.forEach((e, k) => { const c = [C2[0] + S[0] * side[k] * e.lat, C2[1] + S[1] * side[k] * e.lat, e.z];
+    parts.push(ball(c, [[S[0] * 0.021, S[1] * 0.021, 0], [F[0] * 0.040, F[1] * 0.040, 0], [0, 0, 0.046]], 14, 8, 0.07, (v, u) => [u * 4, v * 4])); pads.push(c); });
+  // the band: over the head in the plane of the ears, on top of the hair
+  const NB = 28, allPol = all.map(p => polar(p, C2)), th0 = Math.atan2(pads[0][2] - C2[2], dot(sub(pads[0], C2), S)), th1 = Math.PI - Math.atan2(pads[1][2] - C2[2], -dot(sub(pads[1], C2), S));
+  const raw = []; for (let i = 0; i <= NB; i++) { const th = th0 + (th1 - th0) * i / NB, u = [S[0] * Math.cos(th), S[1] * Math.cos(th), Math.sin(th)]; const near = [];
+    for (const q of allPol) if (dot(u, q.u) > 0.985 && Math.abs(dot(sub(q.p, C2), F)) < 0.03) near.push(q.r); near.sort((x, y) => y - x);
+    const r = near.length ? near[Math.min(near.length - 1, Math.floor(near.length * 0.5))] : 0.085; raw.push({ th, u, r: clamp(r, 0.080, skullR(th <= Math.PI / 2 ? 0 : Math.PI, th <= Math.PI / 2 ? th : Math.PI - th) + 0.013) }); }
+  const sm = raw.map((q, i) => { let s = 0, n = 0; for (let k = -2; k <= 2; k++) if (raw[i + k]) { s += raw[i + k].r; n++; } return s / n; });
+  const rEnd = [len(sub(pads[0], C2)), len(sub(pads[1], C2))], band = { P: [], T: [] };
+  raw.forEach((q, i) => { const t = i / NB, w = Math.min(1, Math.min(t, 1 - t) * 6), R = (sm[i] + 0.005) * w + (t < 0.5 ? rEnd[0] : rEnd[1]) * (1 - w), ctr = [C2[0] + q.u[0] * R, C2[1] + q.u[1] * R, C2[2] + q.u[2] * R];
+    [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].forEach(([wf, wn], k) => { const p = [ctr[0] + F[0] * wf * 0.011 + q.u[0] * wn * 0.003, ctr[1] + F[1] * wf * 0.011 + q.u[1] * wn * 0.003, ctr[2] + q.u[2] * wn * 0.003];
+      const v = { p, ref: ctr, uv: [k / 4, t * 8], bone: 'Bip01 Head' }; if (k === 4) v.same = i * 5; band.P.push(v); }); });
+  grid(NB, 4, band.T); parts.push(band);
+  const s = join(parts); report.muffs = addPrim('muffs', s.verts, s.tris, hex(COL.muffs, [0.75, 0.72, 0.66]));
 }
 if (want.has('scarf')) {
   // a scarf wound once round the neck: a flat band standing on the collar, a little lower in front, with soft folds,
@@ -127,7 +224,7 @@ if (want.has('scarf')) {
     if (zo < 0) ro += 0.008 * (-zo / (H / 2));                                                        // wider where it rests on the collar
     if (Math.cos(b) > 0) ro += 0.0022 * Math.cos(3 * Math.PI * zo / (H / 2)) * Math.cos(b);            // folds
     const Rc = R0 + TH / 2, d = [S[0] * ca + F[0] * sa, S[1] * ca + F[1] * sa];
-    const q = { p: [cx + d[0] * (Rc + ro), cy + d[1] * (Rc + ro), zc + zo], ref: [cx + d[0] * Rc, cy + d[1] * Rc, zc], uv: [iu / U * 10, iv / V], bone: 'Bip01 Neck' };
+    const q = { p: [cx + d[0] * (Rc + ro), cy + d[1] * (Rc + ro), zc + zo], ref: [cx + d[0] * Rc, cy + d[1] * Rc, zc], uv: [iv / V * 10, iu / U * 28], bone: 'Bip01 Neck' };
     if (iu === U || iv === V) q.same = (iu % U) * (V + 1) + (iv % V); P.push(q); }
   grid(U, V, T);
   // the hanging end
@@ -138,14 +235,14 @@ if (want.has('scarf')) {
   for (let r = 0; r <= ROWS; r++) { const z = topZ - L * r / ROWS, lat = lat0 + 0.018 * r / ROWS, fa = frontAt(z, lat);
     let fw = Math.max(Number.isFinite(fa) ? fa + off : prev, r <= 1 ? fTop : -Infinity); fw = clamp(fw, prev - 0.03, prev + 0.03); prev = fw;
     const w = W * (r === ROWS ? 0.96 : 1), ring4 = [[-w / 2, T2 / 2], [w / 2, T2 / 2], [w / 2, -T2 / 2], [-w / 2, -T2 / 2], [-w / 2, T2 / 2]];
-    ring4.forEach(([dl, df], k) => { const q = { p: [cx + S[0] * (lat + dl) + F[0] * (fw + df), cy + S[1] * (lat + dl) + F[1] * (fw + df), z], ref: [cx + S[0] * lat + F[0] * fw, cy + S[1] * lat + F[1] * fw, z], uv: [k / 4 * 2, r / ROWS * 4], bone: spine }; if (k === 4) q.same = base + r * 5; P.push(q); }); }
+    ring4.forEach(([dl, df], k) => { const q = { p: [cx + S[0] * (lat + dl) + F[0] * (fw + df), cy + S[1] * (lat + dl) + F[1] * (fw + df), z], ref: [cx + S[0] * lat + F[0] * fw, cy + S[1] * lat + F[1] * fw, z], uv: [k / 4 * 10, r / ROWS * 12], bone: spine }; if (k === 4) q.same = base + r * 5; P.push(q); }); }
   const T3 = []; grid(ROWS, 4, T3, base);
-  const endc = { p: [0, 0, 0], ref: [0, 0, 0], uv: [0.5, 4.2], bone: spine }, last = base + ROWS * 5; for (let k = 0; k < 3; k++) endc.p[k] = (P[last].p[k] + P[last + 2].p[k]) / 2;
+  const endc = { p: [0, 0, 0], ref: [0, 0, 0], uv: [5, 12.4], bone: spine }, last = base + ROWS * 5; for (let k = 0; k < 3; k++) endc.p[k] = (P[last].p[k] + P[last + 2].p[k]) / 2;
   endc.p[2] -= 0.004; endc.ref = [endc.p[0], endc.p[1], endc.p[2] + 0.05]; P.push(endc); for (let k = 0; k < 4; k++) T3.push([last + k + 1, last + k, P.length - 1]);
   // the two pieces are turned outward separately
   const loop = finish(P.slice(0, base), T), endP = P.slice(base).map(q => ({ ...q, same: q.same === undefined ? undefined : q.same - base })), end = finish(endP, T3.map(t => t.map(i => i - base)));
   const verts = [...loop.verts, ...end.verts], tris = [...loop.tris, ...end.tris.map(t => t.map(i => i + loop.verts.length))];
-  report.scarf = addPrim('scarf', verts, tris, [0.55, 0.50, 0.42]);
+  report.scarf = addPrim('scarf', verts, tris, hex(COL.scarf, [0.55, 0.50, 0.42]));
 }
 await io.write(out, doc);
 console.log(JSON.stringify({ file: out, added_triangles: report }));

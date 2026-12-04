@@ -1,55 +1,300 @@
 {
- "colors": {"navy": "#1c2a44", "black": "#15161a", "charcoal": "#33363b", "olive": "#4a5233", "burgundy": "#6d1f2a", "camel": "#b08a5b", "forest": "#1f4634", "teal": "#1f5b62", "red": "#a3202a", "cream": "#d8cfb8", "grey": "#8b8f96", "tan": "#b79a6c", "brown": "#5a4032", "mustard": "#c2962e", "hivis_orange": "#ff6a13", "hivis_yellow": "#d2e31a", "work_blue": "#23395b"},
+ "colors": {
+  "navy": "#1c2a44",
+  "black": "#15161a",
+  "charcoal": "#33363b",
+  "olive": "#4a5233",
+  "burgundy": "#6d1f2a",
+  "camel": "#b08a5b",
+  "forest": "#1f4634",
+  "teal": "#1f5b62",
+  "red": "#a3202a",
+  "cream": "#d8cfb8",
+  "grey": "#8b8f96",
+  "tan": "#b79a6c",
+  "brown": "#5a4032",
+  "mustard": "#c2962e",
+  "hivis_orange": "#ff6a13",
+  "hivis_yellow": "#d2e31a",
+  "work_blue": "#23395b"
+ },
  "characters": {
-  "business_male_01": {"jacket": "black", "gloves": "black", "scarf": "grey"},
-  "business_male_02": {"jacket": "navy", "gloves": "black", "scarf": "burgundy"},
-  "business_male_03": {"jacket": "charcoal", "gloves": "black", "scarf": "camel", "hat": "black"},
-  "business_male_05": {"jacket": "black", "gloves": "black", "scarf": "grey"},
-  "business_male_06": {"jacket": "navy", "gloves": "black", "scarf": "cream", "hat": "burgundy"},
-  "business_female_01": {"jacket": "black", "gloves": "black", "scarf": "cream"},
-  "business_female_02": {"jacket": "camel", "gloves": "brown", "scarf": "cream", "hat": "cream"},
-  "business_female_03": {"jacket": "burgundy", "gloves": "black", "scarf": "grey"},
-  "business_female_04": {"jacket": "black", "gloves": "black", "scarf": "camel"},
-  "female_adult_05": {"jacket": "navy", "gloves": "black", "scarf": "cream", "hat": "cream"},
-  "female_adult_09": {"jacket": "charcoal", "gloves": "black", "scarf": "burgundy"},
-  "female_adult_15": {"jacket": "camel", "gloves": "brown", "scarf": "cream", "hat": "brown"},
-  "male_adult_07": {"jacket": "olive", "gloves": "brown", "scarf": "tan"},
-  "male_adult_08": {"jacket": "navy", "gloves": "black", "scarf": "grey", "hat": "charcoal"},
-  "security_male_01": {"jacket": "black", "gloves": "black"},
-  "security_female_01": {"jacket": "black", "gloves": "black"},
-  "construction_female_01": {"jacket": "work_blue", "gloves": "black"},
-  "construction_male_01": {"jacket": "work_blue", "gloves": "black"},
-  "construction_male_02": {"gloves": "black", "scarf": "grey"},
-  "construction_male_03": {"jacket": "work_blue", "gloves": "black"},
-  "construction_male_04": {"jacket": "work_blue", "gloves": "black"},
-  "construction_male_05": {"jacket": "work_blue", "gloves": "black"},
-  "construction_male_06": {"gloves": "black", "scarf": "grey"},
-  "wood_male_01": {"jacket": "olive", "gloves": "brown"},
-  "gardener_male_01": {"gloves": "brown", "scarf": "tan"},
-  "construction_male_07": {"jacket": "hivis_orange", "gloves": "black"},
-  "construction_male_08": {"jacket": "hivis_yellow", "gloves": "black"},
-  "delivery_male_01": {"jacket": "black", "gloves": "black", "scarf": "grey"},
-  "female_adult_01": {"jacket": "burgundy", "gloves": "black", "hat": "cream", "scarf": "cream"},
-  "female_adult_03": {"jacket": "black", "gloves": "black", "hat": "burgundy", "scarf": "grey"},
-  "female_adult_04": {"gloves": "brown", "hat": "black", "scarf": "tan"},
-  "female_adult_07": {"gloves": "brown", "hat": "cream", "scarf": "cream"},
-  "female_adult_08": {"jacket": "forest", "gloves": "brown", "hat": "cream", "scarf": "brown"},
-  "female_adult_11": {"jacket": "camel", "gloves": "brown", "hat": "brown", "scarf": "cream"},
-  "female_adult_13": {"jacket": "teal", "gloves": "black", "hat": "navy", "scarf": "grey"},
-  "female_adult_14": {"jacket": "charcoal", "gloves": "black", "hat": "mustard", "scarf": "charcoal"},
-  "female_adult_17": {"jacket": "red", "gloves": "black", "hat": "black", "scarf": "black"},
-  "female_party_02": {"jacket": "black", "gloves": "black", "scarf": "cream"},
-  "sports_female_02": {"jacket": "teal", "gloves": "black", "hat": "black", "scarf": "grey"},
-  "male_adult_02": {"jacket": "olive", "gloves": "brown", "hat": "black", "scarf": "tan"},
-  "male_adult_04": {"gloves": "black", "scarf": "grey"},
-  "male_adult_05": {"gloves": "brown", "hat": "brown", "scarf": "tan"},
-  "male_adult_06": {"jacket": "charcoal", "gloves": "black", "hat": "mustard", "scarf": "charcoal"},
-  "male_adult_09": {"jacket": "black", "gloves": "black", "hat": "charcoal", "scarf": "grey"},
-  "male_adult_10": {"jacket": "navy", "gloves": "black", "hat": "burgundy", "scarf": "cream"},
-  "male_adult_11": {"jacket": "forest", "gloves": "black", "hat": "black", "scarf": "brown"},
-  "male_adult_12": {"jacket": "burgundy", "gloves": "black", "hat": "black", "scarf": "grey"},
-  "male_adult_16": {"jacket": "red", "gloves": "black", "hat": "charcoal", "scarf": "black"},
-  "male_adult_17": {"gloves": "black", "scarf": "grey"},
-  "male_adult_20": {"jacket": "olive", "gloves": "brown", "hat": "black", "scarf": "tan"}
- }
+  "business_male_01": {
+   "jacket": "black",
+   "gloves": "black",
+   "scarf": "grey"
+  },
+  "business_male_02": {
+   "jacket": "navy",
+   "gloves": "black",
+   "scarf": "burgundy"
+  },
+  "business_male_03": {
+   "jacket": "charcoal",
+   "gloves": "black",
+   "scarf": "camel",
+   "hat": "black",
+   "hat_kind": "toque"
+  },
+  "business_male_05": {
+   "jacket": "black",
+   "gloves": "black",
+   "scarf": "grey"
+  },
+  "business_male_06": {
+   "jacket": "navy",
+   "gloves": "black",
+   "scarf": "cream",
+   "hat": "burgundy",
+   "hat_kind": "toque"
+  },
+  "business_female_01": {
+   "jacket": "black",
+   "gloves": "black",
+   "scarf": "cream"
+  },
+  "business_female_02": {
+   "jacket": "camel",
+   "gloves": "brown",
+   "scarf": "cream",
+   "muffs": "cream"
+  },
+  "business_female_03": {
+   "jacket": "burgundy",
+   "gloves": "black",
+   "scarf": "grey",
+   "hat": "grey",
+   "hat_kind": "toque"
+  },
+  "business_female_04": {
+   "jacket": "black",
+   "gloves": "black",
+   "scarf": "camel"
+  },
+  "female_adult_05": {
+   "jacket": "navy",
+   "gloves": "black",
+   "scarf": "cream",
+   "hat": "cream",
+   "hat_kind": "toque"
+  },
+  "female_adult_09": {
+   "jacket": "charcoal",
+   "gloves": "black",
+   "scarf": "burgundy"
+  },
+  "female_adult_15": {
+   "jacket": "camel",
+   "gloves": "brown",
+   "scarf": "cream",
+   "muffs": "cream"
+  },
+  "male_adult_07": {
+   "jacket": "olive",
+   "gloves": "brown",
+   "scarf": "tan"
+  },
+  "male_adult_08": {
+   "jacket": "navy",
+   "gloves": "black",
+   "scarf": "grey",
+   "hat": "charcoal",
+   "hat_kind": "toque"
+  },
+  "security_male_01": {
+   "jacket": "black",
+   "gloves": "black"
+  },
+  "security_female_01": {
+   "jacket": "black",
+   "gloves": "black"
+  },
+  "construction_female_01": {
+   "jacket": "work_blue",
+   "gloves": "black"
+  },
+  "construction_male_01": {
+   "jacket": "work_blue",
+   "gloves": "black"
+  },
+  "construction_male_02": {
+   "gloves": "black",
+   "scarf": "grey"
+  },
+  "construction_male_03": {
+   "jacket": "work_blue",
+   "gloves": "black"
+  },
+  "construction_male_04": {
+   "jacket": "work_blue",
+   "gloves": "black"
+  },
+  "construction_male_05": {
+   "jacket": "work_blue",
+   "gloves": "black"
+  },
+  "construction_male_06": {
+   "gloves": "black",
+   "scarf": "grey"
+  },
+  "wood_male_01": {
+   "jacket": "olive",
+   "gloves": "brown"
+  },
+  "gardener_male_01": {
+   "gloves": "brown",
+   "scarf": "tan"
+  },
+  "construction_male_07": {
+   "jacket": "hivis_orange",
+   "gloves": "black"
+  },
+  "construction_male_08": {
+   "jacket": "hivis_yellow",
+   "gloves": "black"
+  },
+  "delivery_male_01": {
+   "jacket": "black",
+   "gloves": "black",
+   "scarf": "grey"
+  },
+  "female_adult_01": {
+   "jacket": "burgundy",
+   "gloves": "black",
+   "scarf": "cream",
+   "muffs": "cream"
+  },
+  "female_adult_03": {
+   "jacket": "black",
+   "gloves": "black",
+   "hat": "burgundy",
+   "scarf": "grey",
+   "hat_kind": "toque_pom"
+  },
+  "female_adult_04": {
+   "gloves": "brown",
+   "scarf": "tan",
+   "muffs": "cream"
+  },
+  "female_adult_07": {
+   "gloves": "brown",
+   "scarf": "cream",
+   "muffs": "cream"
+  },
+  "female_adult_08": {
+   "jacket": "forest",
+   "gloves": "brown",
+   "hat": "cream",
+   "scarf": "brown",
+   "hat_kind": "toque_pom"
+  },
+  "female_adult_11": {
+   "jacket": "camel",
+   "gloves": "brown",
+   "scarf": "cream",
+   "muffs": "cream"
+  },
+  "female_adult_13": {
+   "jacket": "teal",
+   "gloves": "black",
+   "scarf": "grey",
+   "muffs": "grey"
+  },
+  "female_adult_14": {
+   "jacket": "charcoal",
+   "gloves": "black",
+   "hat": "mustard",
+   "scarf": "charcoal",
+   "hat_kind": "toque_pom"
+  },
+  "female_adult_17": {
+   "jacket": "red",
+   "gloves": "black",
+   "scarf": "black",
+   "muffs": "charcoal"
+  },
+  "female_party_02": {
+   "jacket": "black",
+   "gloves": "black",
+   "scarf": "cream"
+  },
+  "sports_female_02": {
+   "jacket": "teal",
+   "gloves": "black",
+   "hat": "black",
+   "scarf": "grey",
+   "hat_kind": "toque"
+  },
+  "male_adult_02": {
+   "jacket": "olive",
+   "gloves": "brown",
+   "hat": "black",
+   "scarf": "tan",
+   "hat_kind": "cap"
+  },
+  "male_adult_04": {
+   "gloves": "black",
+   "scarf": "grey"
+  },
+  "male_adult_05": {
+   "gloves": "brown",
+   "hat": "navy",
+   "scarf": "tan",
+   "hat_kind": "cap"
+  },
+  "male_adult_06": {
+   "jacket": "charcoal",
+   "gloves": "black",
+   "hat": "mustard",
+   "scarf": "charcoal",
+   "hat_kind": "toque"
+  },
+  "male_adult_09": {
+   "jacket": "black",
+   "gloves": "black",
+   "hat": "charcoal",
+   "scarf": "grey",
+   "hat_kind": "toque"
+  },
+  "male_adult_10": {
+   "jacket": "navy",
+   "gloves": "black",
+   "hat": "burgundy",
+   "scarf": "cream",
+   "hat_kind": "toque"
+  },
+  "male_adult_11": {
+   "jacket": "forest",
+   "gloves": "black",
+   "hat": "black",
+   "scarf": "brown",
+   "hat_kind": "cap"
+  },
+  "male_adult_12": {
+   "jacket": "burgundy",
+   "gloves": "black",
+   "hat": "black",
+   "scarf": "grey",
+   "hat_kind": "toque"
+  },
+  "male_adult_16": {
+   "jacket": "red",
+   "gloves": "black",
+   "hat": "charcoal",
+   "scarf": "black",
+   "hat_kind": "toque"
+  },
+  "male_adult_17": {
+   "gloves": "black",
+   "scarf": "grey"
+  },
+  "male_adult_20": {
+   "jacket": "olive",
+   "gloves": "brown",
+   "hat": "olive",
+   "scarf": "tan",
+   "hat_kind": "cap"
+  }
+ },
+ "headwear_note": "hat_kind: toque (knitted, folded cuff), toque_pom (the same with a pom-pom) or cap (baseball cap). muffs: ear muffs in the colour named. A character has a hat, or ear muffs, or neither."
 }
