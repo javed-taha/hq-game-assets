@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "branch": "vehicles",
  "units": "metres",
  "notes": "Everyday vehicles for the game, made by the scripts in tools/. A separate branch of the same repository as the characters, clips, engine and concept car (branch main); pin it by its own commit. Each entry has the same shape as the concept car's entry on main (levels of detail as PNG-wrapped glTF files using KHR_mesh_quantization, the same node names, a people block, physics hints, materials by name), so the code that loads and drives the concept car can load and drive these. Differences are stated in each entry: left-hand drive, upright seats, shared palette strips, a second paint colour, and on the tow truck a beacon material, twin rear wheels and no brake calipers. For a wrapped model, sha256 and bytes describe the model inside the PNG, and file_png_bytes the PNG itself.",
@@ -3552,6 +3552,155 @@
     "sha256": "1ee88bb90577627b66d786810bd2f0a9d9c17c9b0503e12ba2cee951b20a872c",
     "uv_set": 1
    }
+  }
+ ],
+ "helmets_note": "Version 4 added the list 'helmets': one full-face race helmet for the motorcycle rider (tools/helmet.py), at two levels of detail. It takes the motorcycle's two paint colours. Vehicles and motorcycles are unchanged, byte for byte.",
+ "helmets": [
+  {
+   "id": "helmet_race",
+   "kind": "helmet",
+   "name": "Full-face race helmet with a two-part rear spoiler",
+   "source": "made in this repository by tools/helmet.py (Blender used as a Python library); an original design in the style of current track helmets, no maker's shapes, names, logos or graphics copied",
+   "licence": "CC0-1.0",
+   "credit": "none needed",
+   "units": "metres, Y up, the face looks along +Z, +X is the wearer's left; the origin is the middle of the head, midway between the ear openings",
+   "size_m": {
+    "width": 0.283,
+    "length_with_spoiler": 0.415,
+    "height": 0.288,
+    "front_z": 0.1838,
+    "rear_z": -0.2311,
+    "rim_y": -0.125,
+    "crown_y": 0.156,
+    "shell_half_width": 0.13
+   },
+   "lods": [
+    {
+     "level": 0,
+     "use": "the helmet on the rider being played, or seen within about 12 metres",
+     "file_png": "vehicles/helmet_race/helmet_race_lod0.glb.png",
+     "file_png_bytes": 131218,
+     "bytes": 232416,
+     "sha256": "936e0b8835eee22f4e5580b78bf29d2c0024b5a65eba9a02bef4fcaa3574e6e8",
+     "triangles": 8934,
+     "draw_calls": 4,
+     "nodes": [
+      "visor",
+      "helmet"
+     ],
+     "materials": [
+      "palette",
+      "paint1",
+      "paint2",
+      "visor"
+     ],
+     "bounds": {
+      "min": [
+       -0.1415,
+       -0.125,
+       -0.2311
+      ],
+      "max": [
+       0.1415,
+       0.1634,
+       0.1838
+      ]
+     }
+    },
+    {
+     "level": 1,
+     "use": "riders further away",
+     "file_png": "vehicles/helmet_race/helmet_race_lod1.glb.png",
+     "file_png_bytes": 19265,
+     "bytes": 38292,
+     "sha256": "b0fe7cce8bb1126bebf2862edba7ca8ccc4094465bb601328e2d178586b51ce0",
+     "triangles": 1112,
+     "draw_calls": 4,
+     "nodes": [
+      "visor",
+      "helmet"
+     ],
+     "materials": [
+      "palette",
+      "paint1",
+      "paint2",
+      "visor"
+     ],
+     "bounds": {
+      "min": [
+       -0.1328,
+       -0.125,
+       -0.2311
+      ],
+      "max": [
+       0.1328,
+       0.156,
+       0.1801
+      ]
+     }
+    }
+   ],
+   "nodes": {
+    "helmet": "the root. Its mesh (helmet_mesh) is the shell with vents, centre fin, jaw creases, side fins, rear strakes, both spoiler wings and the padded edge of the opening",
+    "visor": {
+     "pivot": [
+      0.0,
+      0.036,
+      -0.0562
+     ],
+     "moves": "the visor on its side pivots; drawn shut. rotation.x negative lifts it, about -0.9 rad is fully open. Keep it shut while riding"
+    }
+   },
+   "eye_port": {
+    "y_low_front": -0.02,
+    "y_high_front": 0.076,
+    "note": "the wearer's eyes belong about 0.03 m above the origin; the visor is dark and not see-through, so the face need not be drawn behind it"
+   },
+   "fit": {
+    "made_for": "a head 0.164 m wide at the ears (half-width 0.082 m), its top 0.128 m above the ear openings, its brow 0.118 m ahead of them",
+    "place": "put the origin at the middle of the wearer's skull: midway between the ears at the height of the ear openings, and turn it with the head",
+    "scale": "one uniform scale s = the largest of: head half-width / 0.082, head top above the origin / 0.128, brow ahead of the origin / 0.118; keep s between 0.95 and 1.15",
+    "while_worn": "hide the wearer's hair and any hat; the neck stays drawn below the rim (y = -0.125 x s)"
+   },
+   "materials": {
+    "paint1": {
+     "color_linear": [
+      0.1,
+      0.42,
+      0.02
+     ],
+     "roughness": 0.28,
+     "metalness": 0.6,
+     "clearcoat": 1.0,
+     "note": "the main colour: give it the motorcycle's paint1"
+    },
+    "paint2": {
+     "color_linear": [
+      0.42,
+      0.28,
+      0.05
+     ],
+     "roughness": 0.3,
+     "metalness": 0.6,
+     "clearcoat": 1.0,
+     "note": "the accent: twin crown stripes, the band behind the visor, jaw creases, pivot caps, spoiler end plates. Give it the motorcycle's paint2"
+    },
+    "palette": "the shared strips (palette_files), as on the vehicles here: satin black lower shell, vents, fins, spoiler, edge trim, padding",
+    "visor": {
+     "color_linear": [
+      0.012,
+      0.016,
+      0.024
+     ],
+     "roughness": 0.06,
+     "metalness": 0.9,
+     "clearcoat": 1.0,
+     "opacity": 1.0,
+     "note": "dark mirrored visor, opaque. A new material name: build it from these numbers"
+    }
+   },
+   "ao": null,
+   "second_uv": "present (each face has its own place) but no baked shading picture is supplied"
   }
  ]
 }

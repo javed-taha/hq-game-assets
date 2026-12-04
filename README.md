@@ -49,3 +49,13 @@ See `CREDITS.md` for sources and licences.
 ## Motorcycles (manifest version 2)
 
 `vehicles/superbike_1000/` and `vehicles/superbike_600/`: two supersport motorcycles of generic design (no maker's shapes, names or badges), made by `tools/bike.py` and listed by `tools/assemble_bikes.py` under `motorcycles` in `manifest.json`. Each has three levels of detail, baked shading, nodes for the stand, the fork (tilt and turn), the front and rear wheels and the swingarm, and a `rider` block with the seat, grips, pegs and riding postures. The four-wheeled entries are unchanged.
+
+## Rider's helmet (manifest version 4)
+
+`vehicles/helmet_race/`: a full-face race helmet for the motorcycle rider, made by `tools/helmet.py` and listed by `tools/assemble_helmet.py` under `helmets` in `manifest.json`. An original design in the style of current track helmets (long shell, pointed chin bar, wide dark visor, vents, centre fin, two-part rear spoiler); no maker's shapes, names, logos or graphics. Two levels of detail. The origin is the middle of the head between the ear openings; the entry's `fit` block says how to place and size it, and its `materials` block defines the new material `visor`. It takes the motorcycle's two paint colours.
+
+```
+python tools/helmet.py package
+for l in 0 1; do node tools/veh_finish.mjs work/dist/helmet_race/helmet_race_lod$l.raw.glb work/dist/helmet_race/helmet_race_lod$l.glb > work/dist/helmet_race/lod$l.report.txt; done
+python3 tools/assemble_helmet.py && python3 tools/pack_png.py manifest.json
+```
