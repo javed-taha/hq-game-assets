@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "branch": "vehicles",
  "units": "metres",
  "notes": "Everyday vehicles for the game, made by the scripts in tools/. A separate branch of the same repository as the characters, clips, engine and concept car (branch main); pin it by its own commit. Each entry has the same shape as the concept car's entry on main (levels of detail as PNG-wrapped glTF files using KHR_mesh_quantization, the same node names, a people block, physics hints, materials by name), so the code that loads and drives the concept car can load and drive these. Differences are stated in each entry: left-hand drive, upright seats, shared palette strips, a second paint colour, and on the tow truck a beacon material, twin rear wheels and no brake calipers. For a wrapped model, sha256 and bytes describe the model inside the PNG, and file_png_bytes the PNG itself.",
@@ -4604,6 +4604,208 @@
     "sha256": "9b6b7d87367166d5173a18d82ed46564995e3bd259778dfbc89e6c02c26b9214"
    },
    "second_uv": "present: ao.webp is baked shading for the SECOND UV set (aoMap, channel 1)"
+  }
+ ],
+ "plant_pieces_note": "Version 7 added the list 'plant_pieces': what stands on a car plant's floor before there is a body. The stages of a build can now be shown as: (1) steel blanks on a pallet (blank_pallet) in front of the press; (2) pressed panels on a rack cart (panel_cart) between the press and body welding; (3) the welded body shell on a skid (a shell from 'build_stages' on body_skid), bare metal, then primed, then painted; (4) the trimmed body and (5) the finished car, as described in build_stages_note. Every file that was in version 6 is unchanged, byte for byte.",
+ "plant_pieces": [
+  {
+   "id": "blank_pallet",
+   "kind": "plant_piece",
+   "name": "Steel blanks on a pallet",
+   "what": "flat steel blanks, stacked and strapped on a steel pallet with four corner posts: what waits in front of the press. One pallet stands for one car's worth of steel. Pallets stack on each other's corner posts",
+   "where_on_the_line": "before the press (raw material)",
+   "source": "made in this repository by tools/plant.py (Blender used as a Python library); a generic design, no maker's shapes or badges copied",
+   "licence": "CC0-1.0",
+   "credit": "none needed",
+   "units": "metres, Y up, length along Z; the origin is on the floor at the centre of the piece",
+   "size_m": {
+    "length": 1.82,
+    "width": 1.27,
+    "height": 0.375
+   },
+   "lods": [
+    {
+     "level": 0,
+     "use": "near (within about 15 m)",
+     "file_png": "vehicles/plant_pieces/blank_pallet/blank_pallet_lod0.glb.png",
+     "file_png_bytes": 32719,
+     "bytes": 83800,
+     "sha256": "0436f95817a8c266ba7b45508d24b8eb3eba8a8958bf64387769af455d478c05",
+     "triangles": 2392,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "palette"
+     ],
+     "bounds": {
+      "min": [
+       -0.635,
+       0.0,
+       -0.91
+      ],
+      "max": [
+       0.635,
+       0.375,
+       0.91
+      ]
+     }
+    }
+   ],
+   "materials": {
+    "palette": "the one material: the shared colour strip of this branch (palette_files), as on the vehicles"
+   },
+   "ao": {
+    "path": "vehicles/plant_pieces/blank_pallet/ao.webp",
+    "bytes": 86122,
+    "sha256": "f35951ba17b6a90aa12054cf0b502e735d5b81da76f1477fb86ea34838f6ad4c"
+   },
+   "second_uv": "present: ao.webp is baked shading for the SECOND UV set (aoMap, channel 1)",
+   "stack_pitch_m": 0.375,
+   "what_it_holds": "one car's worth of steel blanks"
+  },
+  {
+   "id": "panel_cart",
+   "kind": "plant_piece",
+   "name": "Rack cart of pressed panels",
+   "what": "a rolling rack cart with one car's pressed outer panels standing in it (two front door skins, bonnet, roof, boot lid), cut from the sedan's own body shell: what leaves the press and waits for body welding",
+   "where_on_the_line": "after the press, before body welding",
+   "source": "made in this repository by tools/plant.py (Blender used as a Python library); a generic design, no maker's shapes or badges copied",
+   "licence": "CC0-1.0",
+   "credit": "none needed",
+   "units": "metres, Y up, length along Z; the origin is on the floor at the centre of the piece",
+   "size_m": {
+    "length": 2.14,
+    "width": 1.437,
+    "height": 1.72
+   },
+   "lods": [
+    {
+     "level": 0,
+     "use": "near (within about 15 m)",
+     "file_png": "vehicles/plant_pieces/panel_cart/panel_cart_lod0.glb.png",
+     "file_png_bytes": 97291,
+     "bytes": 225020,
+     "sha256": "7e7e736e121b73f3e9965fe3abd36c820afd7c3615c26be4cdc2f1081d956cf0",
+     "triangles": 8195,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "palette"
+     ],
+     "bounds": {
+      "min": [
+       -0.7374,
+       0.0,
+       -1.14
+      ],
+      "max": [
+       0.7,
+       1.72,
+       1.0
+      ]
+     }
+    },
+    {
+     "level": 1,
+     "use": "further away; draw these as instances",
+     "file_png": "vehicles/plant_pieces/panel_cart/panel_cart_lod1.glb.png",
+     "file_png_bytes": 50955,
+     "bytes": 99204,
+     "sha256": "4b55d657270065b8977db5b50fd7040a2def60aad4f628ead26b6f930923438b",
+     "triangles": 2858,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "palette"
+     ],
+     "bounds": {
+      "min": [
+       -0.7374,
+       0.0,
+       -1.139
+      ],
+      "max": [
+       0.7,
+       1.72,
+       1.0
+      ]
+     }
+    }
+   ],
+   "materials": {
+    "palette": "the one material: the shared colour strip of this branch (palette_files), as on the vehicles"
+   },
+   "ao": {
+    "path": "vehicles/plant_pieces/panel_cart/ao.webp",
+    "bytes": 234874,
+    "sha256": "09c148b94f627af942cd83f190badf70e0f0c4c9653563a36b7b7333d2586fc8"
+   },
+   "second_uv": "present: ao.webp is baked shading for the SECOND UV set (aoMap, channel 1)",
+   "what_it_holds": "one car's pressed outer panels: two front door skins, bonnet, roof, boot lid",
+   "panels_material": "aluminium entry of the palette (bare pressed steel)"
+  },
+  {
+   "id": "body_skid",
+   "kind": "plant_piece",
+   "name": "Body skid",
+   "what": "the steel skid a body rides on from welding to the marriage with the chassis: two runners, cross members, four posts with pads",
+   "where_on_the_line": "under every body shell and trimmed body on the line",
+   "source": "made in this repository by tools/plant.py (Blender used as a Python library); a generic design, no maker's shapes or badges copied",
+   "licence": "CC0-1.0",
+   "credit": "none needed",
+   "units": "metres, Y up, length along Z; the origin is on the floor at the centre of the piece",
+   "size_m": {
+    "length": 4.1,
+    "width": 0.98,
+    "height": 0.3
+   },
+   "lods": [
+    {
+     "level": 0,
+     "use": "near (within about 15 m)",
+     "file_png": "vehicles/plant_pieces/body_skid/body_skid_lod0.glb.png",
+     "file_png_bytes": 18268,
+     "bytes": 45764,
+     "sha256": "45391a9cae10c85653822b5a988527226e04bcc45dce59a89aef07c9f8552bae",
+     "triangles": 1620,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "palette"
+     ],
+     "bounds": {
+      "min": [
+       -0.49,
+       0.0,
+       -2.05
+      ],
+      "max": [
+       0.49,
+       0.3,
+       2.05
+      ]
+     }
+    }
+   ],
+   "materials": {
+    "palette": "the one material: the shared colour strip of this branch (palette_files), as on the vehicles"
+   },
+   "ao": {
+    "path": "vehicles/plant_pieces/body_skid/ao.webp",
+    "bytes": 32652,
+    "sha256": "9c407c876c843cfa7e13362afe0f6e0c2f70d8da800ad8bd101326634443d11d"
+   },
+   "second_uv": "present: ao.webp is baked shading for the SECOND UV set (aoMap, channel 1)",
+   "body_rests_at_y": 0.3,
+   "note": "the body shells' lowest point is 0.2 m above their own origin, so draw a shell 0.10 m above the floor to sit it on the four pads"
   }
  ]
 }

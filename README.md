@@ -87,3 +87,20 @@ python3 tools/assemble.py && python3 tools/assemble_bikes.py && python3 tools/as
 ```
 
 The specification is `wagon()` in `tools/specs.py`, written as changes to the sedan's. `tools/core.py`'s `boolean` now runs a cut a second time with the solver's self-intersection handling when the first try loses the mesh; the wagon's door cuts need it, the other vehicles never reach it.
+
+## Plant-floor pieces (manifest version 7)
+
+`vehicles/plant_pieces/`: what stands on a car plant's floor before there is a body, for showing a car being built from the start.
+
+- `blank_pallet`: flat steel blanks, stacked and strapped on a steel pallet with four corner posts (pallets stack on each other; `stack_pitch_m` in the manifest). One pallet stands for one car's worth of steel in front of the press.
+- `panel_cart`: a rolling rack cart with one car's pressed outer panels standing in it (two front door skins, bonnet, roof, boot lid). The panels are cut from the sedan's own body shell, so they are the shapes the welded body is made of.
+- `body_skid`: the steel skid a body rides on from welding to the marriage with the chassis (`body_rests_at_y` in the manifest).
+
+One mesh and one material (the shared colour strip) each, with baked shading on the second UV set. Listed under `plant_pieces` in `manifest.json`. Every file that was in version 6 is unchanged, byte for byte.
+
+```
+python tools/plant.py look          # pictures in work/look/plant_*.jpg
+python tools/plant.py pack
+for f in blank_pallet:0 body_skid:0 panel_cart:0 panel_cart:1; do v=${f%%:*}; n=${f##*:}; node tools/veh_finish.mjs work/dist/$v/${v}_lod$n.raw.glb work/dist/$v/${v}_lod$n.glb > work/dist/$v/lod$n.report.txt; done
+python3 tools/assemble_plant.py && python3 tools/pack_png.py manifest.json
+```
