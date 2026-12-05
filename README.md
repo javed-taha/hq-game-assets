@@ -59,3 +59,16 @@ python tools/helmet.py package
 for l in 0 1; do node tools/veh_finish.mjs work/dist/helmet_race/helmet_race_lod$l.raw.glb work/dist/helmet_race/helmet_race_lod$l.glb > work/dist/helmet_race/lod$l.report.txt; done
 python3 tools/assemble_helmet.py && python3 tools/pack_png.py manifest.json
 ```
+
+## Build stages (manifest version 5)
+
+`vehicles/build_stages/sedan_shell/` and `vehicles/build_stages/suv_shell/`: the welded body shell of each car with its doors hung (no glass, lamps, trim, cabin or wheels), for showing a car being built. Made by `tools/car.py <id> shell` and listed by `tools/assemble_stages.py` under `build_stages` in `manifest.json`. One mesh, one material (`paint1`), two levels of detail; the list says how to tint it for each stage and how the later stages use the finished vehicle.
+
+```
+python tools/car.py sedan shell
+python tools/car.py suv shell
+for v in sedan_shell suv_shell; do for l in 0 1; do node tools/veh_finish.mjs work/dist/$v/${v}_lod$l.raw.glb work/dist/$v/${v}_lod$l.glb > work/dist/$v/lod$l.report.txt; done; done
+python3 tools/assemble_stages.py && python3 tools/pack_png.py manifest.json
+```
+
+To look at a stage before packing it: `python tools/car.py sedan stage biw front34` (or `painted`).

@@ -156,3 +156,32 @@ def package(vid, P, out_dir, previews=("front34", "rear34", "side")):
     facts["sw_centre"] = P["sw_centre"]; facts["sw_tilt"] = P["sw_tilt"]
     json.dump(facts, open(os.path.join(out_dir, "facts.json"), "w"), indent=1)
     return facts
+
+
+def package_shell(vid, body, out_dir):
+    """A build-stage model for the plant floor: the welded body with its doors hung, as ONE static mesh with ONE
+    material (paint1), baked shading and two levels of detail. The game tints paint1: bare metal for the body in
+    white, the car's colour after the paint shop."""
+    os.makedirs(out_dir, exist_ok=True)
+    body.name = "_src_shell"; body.data.name = body.name
+    add_uv_sets([body])
+    img = bpy.data.images.new("ao", AO_SIZE, AO_SIZE, alpha=False, float_buffer=False)
+    img.generated_color = (1, 1, 1, 1)
+    bake_ao([body], img, samples=20)
+    img.filepath_raw = os.path.join(out_dir, "ao.png"); img.file_format = "PNG"; img.save()
+    facts = {"id": vid, "lods": []}
+    for level, ratio, use in ((0, 1.0, "a body on the line seen from a few metres"),
+                              (1, 0.22, "bodies on the line seen from across the hall (beyond about 12 metres)")):
+        b = copy(body, "b")
+        if ratio < 1:
+            decimate(b, ratio); sharpen(b, 40)
+        to_palette(b)
+        nb = node("body"); hang(b, nb, "body")
+        raw = os.path.join(out_dir, f"{vid}_lod{level}.raw.glb")
+        export_glb(raw, [nb])
+        lo, hi = _facts([b])
+        facts["lods"].append({"level": level, "use": use, "raw": raw, "triangles_blender": tri_count(b),
+                              "bounds": {"min": [round(v, 4) for v in lo], "max": [round(v, 4) for v in hi]}})
+        bpy.data.objects.remove(b, do_unlink=True); bpy.data.objects.remove(nb, do_unlink=True)
+    json.dump(facts, open(os.path.join(out_dir, "facts.json"), "w"), indent=1)
+    return facts

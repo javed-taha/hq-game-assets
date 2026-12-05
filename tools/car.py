@@ -13,7 +13,7 @@ from wheel import build_wheel
 from mathutils import Matrix
 
 
-def build_car(S, log=True):
+def build_car(S, log=True, stage=None):
     T0 = time.time()
     def tick(msg, ob=None):
         if log:
@@ -81,6 +81,18 @@ def build_car(S, log=True):
     boolean(door_l, prism(door_f, "x", 0.45, 1.4, "pal_interior_dark"), "INTERSECT")
     boolean(shell, prism(grown(door_f, 0.004), "x", 0.45, 1.4, "pal_interior_dark"), "DIFFERENCE")
     boolean(shell, prism(grown(door_f, 0.004), "x", -1.4, -0.45, "pal_interior_dark"), "DIFFERENCE")
+
+    # build stages for the plant floor: the bare welded shell (body in white) and the painted body.
+    # Doors hung, no glass, no trim, no wheels; one material.
+    if stage in ("biw", "painted"):
+        door_r = mirror_x(door_l, "door_r")
+        for g in [g_ws, g_back, g_fl] + side_l + side_r:
+            bpy.data.objects.remove(g, do_unlink=True)
+        body = join([shell, door_l, door_r], "body")
+        set_material(body, "pal_aluminium" if stage == "biw" else "paint1")
+        sharpen(body, 32)
+        tick("stage " + stage, body)
+        return dict(body=body, meta=dict(stage=stage)), skin
 
     # cladding that follows the skin
     extras = []
@@ -162,6 +174,20 @@ if __name__ == "__main__":
     import specs
     vid = sys.argv[1]; mode = sys.argv[2] if len(sys.argv) > 2 else "look"
     S = specs.SPECS[vid]()
+    if mode == "stage":
+        st = sys.argv[3]
+        PK, skin = build_car(S, stage=st)
+        views = sys.argv[4].split(",") if len(sys.argv) > 4 else ["front34", "rear34"]
+        for v in views:
+            render(f"work/look/{vid}_{st}_{v}.jpg", v, size=(960, 600), samples=20, target=S.get("look_at", (0, 0.8, -0.05)), dist=S.get("look_dist", 9.0))
+        sys.exit(0)
+    if mode == "shell":
+        from package import package_shell
+        PK, skin = build_car(S, stage="painted")
+        bpy.data.objects.remove(skin, do_unlink=True)
+        f = package_shell(vid + "_shell", PK["body"], f"work/dist/{vid}_shell")
+        print("packaged", vid + "_shell", [(l["level"], l["triangles_blender"]) for l in f["lods"]])
+        sys.exit(0)
     PK, skin = build_car(S)
     if mode == "look":
         from package import _place_wheels

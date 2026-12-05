@@ -16,3 +16,5 @@ Software used to make them (not included here): Blender (GPL) as a Python librar
 The two motorcycles (`vehicles/superbike_1000`, `vehicles/superbike_600`) were made in this repository by `tools/bike.py`: generic designs of their class, CC0-1.0, no credit needed. They copy no maker's shapes, names or badges.
 
 The rider's helmet (`vehicles/helmet_race`) was made in this repository by `tools/helmet.py`: an original design, CC0-1.0, no credit needed. It copies no maker's shapes, names, logos or graphics.
+
+The body shells (`vehicles/build_stages/`) were made in this repository by `tools/car.py`: the same generic designs as the sedan and the SUV here, CC0-1.0, no credit needed.

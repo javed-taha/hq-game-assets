@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "branch": "vehicles",
  "units": "metres",
  "notes": "Everyday vehicles for the game, made by the scripts in tools/. A separate branch of the same repository as the characters, clips, engine and concept car (branch main); pin it by its own commit. Each entry has the same shape as the concept car's entry on main (levels of detail as PNG-wrapped glTF files using KHR_mesh_quantization, the same node names, a people block, physics hints, materials by name), so the code that loads and drives the concept car can load and drive these. Differences are stated in each entry: left-hand drive, upright seats, shared palette strips, a second paint colour, and on the tow truck a beacon material, twin rear wheels and no brake calipers. For a wrapped model, sha256 and bytes describe the model inside the PNG, and file_png_bytes the PNG itself.",
@@ -3701,6 +3701,237 @@
    },
    "ao": null,
    "second_uv": "present (each face has its own place) but no baked shading picture is supplied"
+  }
+ ],
+ "build_stages_note": "Version 5 added the list 'build_stages': the body shell of the sedan and of the SUV, for showing a car being built on a plant floor. One mesh, one material (paint1), one draw call, two levels of detail. How the stages of a build can be shown with what is here: (1) pressed panels: flat sheets, not supplied; (2) welded body = this shell tinted bare metal; (3) painted body = this shell in the car's colour; (4) trimmed body = the finished vehicle from the list 'vehicles' with its four wheel nodes hidden (glass, lamps, cabin and doors are there), held at the shell's height; (5) marriage and final assembly = the finished vehicle with its wheels shown, lowered to y = 0. Vehicles, motorcycles and helmets are unchanged, byte for byte.",
+ "build_stages": [
+  {
+   "id": "sedan_shell",
+   "kind": "build_stage",
+   "of_vehicle": "sedan",
+   "name": "Body shell of the mid-size four-door sedan",
+   "what": "the welded body with its four doors hung: no glass, no lamps, no trim, no cabin, no wheels. The same shape and the same space as the finished vehicle's body, so it can stand exactly where the finished car will stand",
+   "source": "made in this repository by tools/car.py (Blender used as a Python library); a generic design, no maker's shapes or badges copied",
+   "licence": "CC0-1.0",
+   "credit": "none needed",
+   "units": "metres, Y up, the body faces +Z; the origin is on the ground midway between the axles, as for the finished vehicle (the shell's lowest point is above y = 0: it has no wheels)",
+   "size_m": {
+    "length": 4.846,
+    "width": 1.85,
+    "lowest_y": 0.2,
+    "highest_y": 1.432
+   },
+   "lods": [
+    {
+     "level": 0,
+     "use": "one body seen from a few metres (within about 8 m)",
+     "file_png": "vehicles/build_stages/sedan_shell/sedan_shell_lod0.glb.png",
+     "file_png_bytes": 214914,
+     "bytes": 453740,
+     "sha256": "814ef5b9c739b397a89440a1a926111b666a933f12ada08861d1476deeea974c",
+     "triangles": 17844,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "paint1"
+     ],
+     "bounds": {
+      "min": [
+       -0.925,
+       0.2,
+       -2.5083
+      ],
+      "max": [
+       0.925,
+       1.4321,
+       2.3375
+      ]
+     }
+    },
+    {
+     "level": 1,
+     "use": "every other body on the line; draw these as instances",
+     "file_png": "vehicles/build_stages/sedan_shell/sedan_shell_lod1.glb.png",
+     "file_png_bytes": 66525,
+     "bytes": 115144,
+     "sha256": "36c063b29549037f88d8013043e4b2d35cd8fcb863bdb915c8a81ed7c3cfa4f3",
+     "triangles": 3924,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "paint1"
+     ],
+     "bounds": {
+      "min": [
+       -0.9251,
+       0.2,
+       -2.5083
+      ],
+      "max": [
+       0.925,
+       1.4321,
+       2.3375
+      ]
+     }
+    }
+   ],
+   "materials": {
+    "paint1": {
+     "what": "the only material; tint it by stage",
+     "metalness": 0.6,
+     "roughness": 0.28,
+     "clearcoat": 1.0,
+     "clearcoat_roughness": 0.06,
+     "ao_map": "vehicles/build_stages/sedan_shell/ao.webp",
+     "stage_colours_linear": {
+      "body_in_white (after welding, bare metal)": {
+       "color": [
+        0.42,
+        0.44,
+        0.46
+       ],
+       "metalness": 0.9,
+       "roughness": 0.45,
+       "clearcoat": 0.0
+      },
+      "primed (first coat, in the paint shop)": {
+       "color": [
+        0.3,
+        0.31,
+        0.32
+       ],
+       "metalness": 0.0,
+       "roughness": 0.7,
+       "clearcoat": 0.0
+      },
+      "painted": "the car's own paint1 colour with the numbers above"
+     }
+    }
+   },
+   "ao": {
+    "path": "vehicles/build_stages/sedan_shell/ao.webp",
+    "bytes": 161048,
+    "sha256": "d6eb9f6c50dfe441d64863957c237b4bbced796f96bf851fd6c61aa226b04470"
+   },
+   "second_uv": "present: ao.webp is baked shading for the SECOND UV set (aoMap, channel 1)"
+  },
+  {
+   "id": "suv_shell",
+   "kind": "build_stage",
+   "of_vehicle": "suv",
+   "name": "Body shell of the mid-size sport utility vehicle",
+   "what": "the welded body with its four doors hung: no glass, no lamps, no trim, no cabin, no wheels. The same shape and the same space as the finished vehicle's body, so it can stand exactly where the finished car will stand",
+   "source": "made in this repository by tools/car.py (Blender used as a Python library); a generic design, no maker's shapes or badges copied",
+   "licence": "CC0-1.0",
+   "credit": "none needed",
+   "units": "metres, Y up, the body faces +Z; the origin is on the ground midway between the axles, as for the finished vehicle (the shell's lowest point is above y = 0: it has no wheels)",
+   "size_m": {
+    "length": 4.746,
+    "width": 1.91,
+    "lowest_y": 0.26,
+    "highest_y": 1.692
+   },
+   "lods": [
+    {
+     "level": 0,
+     "use": "one body seen from a few metres (within about 8 m)",
+     "file_png": "vehicles/build_stages/suv_shell/suv_shell_lod0.glb.png",
+     "file_png_bytes": 224064,
+     "bytes": 480812,
+     "sha256": "f466f3b99feb07adc972f89604e8ec402c285510221cd2ed011caa205fa69968",
+     "triangles": 18828,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "paint1"
+     ],
+     "bounds": {
+      "min": [
+       -0.955,
+       0.26,
+       -2.4183
+      ],
+      "max": [
+       0.955,
+       1.6925,
+       2.3275
+      ]
+     }
+    },
+    {
+     "level": 1,
+     "use": "every other body on the line; draw these as instances",
+     "file_png": "vehicles/build_stages/suv_shell/suv_shell_lod1.glb.png",
+     "file_png_bytes": 70598,
+     "bytes": 124072,
+     "sha256": "c20085b333e79318b3fd50899783c76ed34328387604f70318779408c0039fce",
+     "triangles": 4140,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "paint1"
+     ],
+     "bounds": {
+      "min": [
+       -0.9553,
+       0.26,
+       -2.4183
+      ],
+      "max": [
+       0.9554,
+       1.6925,
+       2.3275
+      ]
+     }
+    }
+   ],
+   "materials": {
+    "paint1": {
+     "what": "the only material; tint it by stage",
+     "metalness": 0.6,
+     "roughness": 0.28,
+     "clearcoat": 1.0,
+     "clearcoat_roughness": 0.06,
+     "ao_map": "vehicles/build_stages/suv_shell/ao.webp",
+     "stage_colours_linear": {
+      "body_in_white (after welding, bare metal)": {
+       "color": [
+        0.42,
+        0.44,
+        0.46
+       ],
+       "metalness": 0.9,
+       "roughness": 0.45,
+       "clearcoat": 0.0
+      },
+      "primed (first coat, in the paint shop)": {
+       "color": [
+        0.3,
+        0.31,
+        0.32
+       ],
+       "metalness": 0.0,
+       "roughness": 0.7,
+       "clearcoat": 0.0
+      },
+      "painted": "the car's own paint1 colour with the numbers above"
+     }
+    }
+   },
+   "ao": {
+    "path": "vehicles/build_stages/suv_shell/ao.webp",
+    "bytes": 187350,
+    "sha256": "42714ef3c65f0e93703b45fa0c62a22154ff00e0e80aea990a006d3338d19dda"
+   },
+   "second_uv": "present: ao.webp is baked shading for the SECOND UV set (aoMap, channel 1)"
   }
  ]
 }
