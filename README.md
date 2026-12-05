@@ -1,6 +1,6 @@
 # hq-game-assets, branch `vehicles`
 
-Everyday vehicles for a browser game, made by the scripts in `tools/`: a crew-cab pickup truck, a sport utility vehicle, a four-door sedan and a flatbed tow truck. Generic designs: no maker's shapes, names or badges.
+Everyday vehicles for a browser game, made by the scripts in `tools/`: a crew-cab pickup truck, a sport utility vehicle, a four-door sedan, a station wagon and a flatbed tow truck. Generic designs: no maker's shapes, names or badges.
 
 This branch is separate from `main` (characters, motion clips, the 3D and physics engines, the concept car), from `world` and from the `people` branches, so that each stays small enough for the jsDelivr content network, which refuses anything over 50 MB. A game pins each branch by its own commit.
 
@@ -72,3 +72,18 @@ python3 tools/assemble_stages.py && python3 tools/pack_png.py manifest.json
 ```
 
 To look at a stage before packing it: `python tools/car.py sedan stage biw front34` (or `painted`).
+
+
+## Station wagon (manifest version 6)
+
+`vehicles/wagon/`: a mid-size station wagon on the sedan's floor, front and wheels: the roof carries on to the tail and ends in a raked tailgate, with a third side window, roof rails and a flat load floor. A generic design like the others: no maker's shapes, names or badges. It is the last entry of `vehicles` in `manifest.json` and has the same shape as the sedan's entry (three levels of detail, the same node names, people block, physics hints, paint presets), plus a `load_space` block. `vehicles/build_stages/wagon_shell/` is its welded body shell, listed with the other two under `build_stages`. Every file that was in version 5 is unchanged, byte for byte.
+
+```
+python tools/car.py wagon pack
+python tools/car.py wagon shell
+for l in 0 1 2; do node tools/veh_finish.mjs work/dist/wagon/wagon_lod$l.raw.glb work/dist/wagon/wagon_lod$l.glb > work/dist/wagon/lod$l.report.txt; done
+for l in 0 1; do node tools/veh_finish.mjs work/dist/wagon_shell/wagon_shell_lod$l.raw.glb work/dist/wagon_shell/wagon_shell_lod$l.glb > work/dist/wagon_shell/lod$l.report.txt; done
+python3 tools/assemble.py && python3 tools/assemble_bikes.py && python3 tools/assemble_helmet.py && python3 tools/assemble_stages.py && python3 tools/pack_png.py manifest.json
+```
+
+The specification is `wagon()` in `tools/specs.py`, written as changes to the sedan's. `tools/core.py`'s `boolean` now runs a cut a second time with the solver's self-intersection handling when the first try loses the mesh; the wagon's door cuts need it, the other vehicles never reach it.

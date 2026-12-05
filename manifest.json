@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "branch": "vehicles",
  "units": "metres",
  "notes": "Everyday vehicles for the game, made by the scripts in tools/. A separate branch of the same repository as the characters, clips, engine and concept car (branch main); pin it by its own commit. Each entry has the same shape as the concept car's entry on main (levels of detail as PNG-wrapped glTF files using KHR_mesh_quantization, the same node names, a people block, physics hints, materials by name), so the code that loads and drives the concept car can load and drive these. Differences are stated in each entry: left-hand drive, upright seats, shared palette strips, a second paint colour, and on the tow truck a beacon material, twin rear wheels and no brake calipers. For a wrapped model, sha256 and bytes describe the model inside the PNG, and file_png_bytes the PNG itself.",
@@ -2695,6 +2695,564 @@
     "bytes": 231284,
     "sha256": "0e102995729a3e06f1396ed0e6ed289bba489b1d90d1ea06390fbb1665ab9879"
    }
+  },
+  {
+   "id": "wagon",
+   "kind": "car",
+   "name": "Mid-size station wagon, four doors and a tailgate, on the sedan's floor and front",
+   "source": "made in this repository by tools/ (Blender used as a Python library); a generic design, no maker's shapes or badges copied",
+   "licence": "CC0-1.0",
+   "credit": "none needed",
+   "units": "metres, Y up, the vehicle faces +Z, tyres rest on y = 0, the origin is on the ground midway between the axles",
+   "drive_side": "left",
+   "size_m": {
+    "length": 4.867,
+    "width_with_mirrors": 2.16,
+    "height": 1.444,
+    "front_z": 2.347,
+    "rear_z": -2.519
+   },
+   "wheelbase_m": 2.82,
+   "wheel_radius_m": 0.33,
+   "tyre_width_m": 0.22,
+   "wheel_centres": {
+    "wheel_fl": [
+     0.795,
+     0.33,
+     1.41
+    ],
+    "wheel_fr": [
+     -0.795,
+     0.33,
+     1.41
+    ],
+    "wheel_rl": [
+     0.795,
+     0.33,
+     -1.41
+    ],
+    "wheel_rr": [
+     -0.795,
+     0.33,
+     -1.41
+    ]
+   },
+   "lods": [
+    {
+     "level": 0,
+     "use": "the vehicle being driven, or seen from a few metres",
+     "file_png": "vehicles/wagon/wagon_lod0.glb.png",
+     "file_png_bytes": 516923,
+     "bytes": 1104224,
+     "sha256": "9657237b18a39db3f34b23263372d74452f34dd740c872e829e6dee71d296389",
+     "triangles": 48873,
+     "draw_calls": 19,
+     "nodes": [
+      "body",
+      "door_l",
+      "door_r",
+      "steering_spin",
+      "steering",
+      "wheel_fl_caliper",
+      "wheel_fl_spin",
+      "wheel_fl",
+      "wheel_fr_caliper",
+      "wheel_fr_spin",
+      "wheel_fr",
+      "wheel_rl_caliper",
+      "wheel_rl_spin",
+      "wheel_rl",
+      "wheel_rr_caliper",
+      "wheel_rr_spin",
+      "wheel_rr"
+     ],
+     "materials": [
+      "paint1",
+      "palette",
+      "glass",
+      "brakelight",
+      "headlight",
+      "signallight"
+     ]
+    },
+    {
+     "level": 1,
+     "use": "parked and passing vehicles at middle distance (about 12 to 40 metres)",
+     "file_png": "vehicles/wagon/wagon_lod1.glb.png",
+     "file_png_bytes": 215597,
+     "bytes": 391776,
+     "sha256": "93b9bf8e3f19d721d01b7365b48f2854a6c47aaf227f628430db97722f1851ff",
+     "triangles": 15195,
+     "draw_calls": 5,
+     "nodes": [
+      "body",
+      "wheel_fl",
+      "wheel_fr",
+      "wheel_rl",
+      "wheel_rr"
+     ],
+     "materials": [
+      "paint1",
+      "palette"
+     ]
+    },
+    {
+     "level": 2,
+     "use": "far vehicles (beyond about 40 metres)",
+     "file_png": "vehicles/wagon/wagon_lod2.glb.png",
+     "file_png_bytes": 102643,
+     "bytes": 218680,
+     "sha256": "f4179658ad8bfdab8907dca57e18ea3ba6f812efe307e6a4ba69b721aa7f028d",
+     "triangles": 5286,
+     "draw_calls": 2,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "paint1",
+      "palette"
+     ]
+    }
+   ],
+   "nodes": {
+    "body": "does not move",
+    "door_l": {
+     "pivot": [
+      0.905,
+      0.62,
+      0.78
+     ],
+     "moves": "hinged at its front edge: set rotation.y; NEGATIVE angles swing it open (outwards, towards +X); about -1.1 rad is wide open",
+     "level": "0 only"
+    },
+    "door_r": {
+     "pivot": [
+      -0.905,
+      0.62,
+      0.78
+     ],
+     "moves": "hinged at its front edge: set rotation.y; POSITIVE angles swing it open (towards -X); about +1.1 rad is wide open",
+     "level": "0 only"
+    },
+    "steering": {
+     "pivot": [
+      0.36,
+      0.86,
+      0.3
+     ],
+     "moves": "leave this node alone: it only tilts the wheel onto its column",
+     "level": "0 only"
+    },
+    "steering_spin": {
+     "moves": "set rotation.z; positive turns the wheel anticlockwise as the driver sees it (steering left)",
+     "level": "0 only"
+    },
+    "wheel_fl / wheel_fr / wheel_rl / wheel_rr": {
+     "moves": "a pivot at the wheel's centre. Steer the two front ones with rotation.y (positive = left). Move the node up and down for suspension travel.",
+     "level": "0 and 1"
+    },
+    "wheel_*_spin": {
+     "moves": "rolls: add distance / wheel_radius_m to rotation.x when the vehicle moves forward (+Z)",
+     "level": "0 only; at level 1 the wheel is one mesh under wheel_*, and rolling it is not needed at that distance"
+    },
+    "*_mesh": "every named node above carries its mesh on a child called <name>_mesh, which holds the storage scaling. Never move the _mesh nodes.",
+    "wheel_*_caliper": {
+     "moves": "brake caliper: steers with the wheel but must not roll",
+     "level": "0 only"
+    }
+   },
+   "people": {
+    "note": "Positions in the vehicle's own space. Left-hand drive: the driver sits on the left (+X), the front passenger on the right. These are ordinary upright seats (not the low seat of the concept car): the cushion is a chair's height above the cabin floor, so the legs hang down and the knees bend about a right angle.",
+    "cabin_floor_y": 0.3,
+    "driver": {
+     "seat_surface": [
+      0.36,
+      0.52,
+      -0.12
+     ],
+     "backrest_touches": [
+      0.36,
+      0.97,
+      -0.36
+     ],
+     "faces": "+Z",
+     "head_about": [
+      0.36,
+      1.3,
+      -0.34
+     ]
+    },
+    "passenger_r": {
+     "seat_surface": [
+      -0.36,
+      0.52,
+      -0.12
+     ],
+     "faces": "+Z"
+    },
+    "steering_wheel": {
+     "centre": [
+      0.36,
+      0.86,
+      0.3
+     ],
+     "axis_towards_driver": [
+      0.0,
+      0.4067,
+      -0.9135
+     ],
+     "rim_radius": 0.185,
+     "hands": "left hand at 9 o'clock, right hand at 3 o'clock on the rim"
+    },
+    "pedals": {
+     "accelerator": [
+      0.26,
+      0.4,
+      0.66
+     ],
+     "brake": [
+      0.41,
+      0.42,
+      0.67
+     ]
+    },
+    "door_handles": {
+     "l": [
+      0.915,
+      0.92,
+      -0.185
+     ],
+     "r": [
+      -0.915,
+      0.92,
+      -0.185
+     ],
+     "rear_l": [
+      0.915,
+      0.95,
+      -1.055
+     ],
+     "rear_r": [
+      -0.915,
+      0.95,
+      -1.055
+     ]
+    },
+    "stand_to_get_in": {
+     "l": [
+      1.685,
+      0.0,
+      0.23
+     ],
+     "r": [
+      -1.685,
+      0.0,
+      0.23
+     ]
+    },
+    "rear_seats": {
+     "l": {
+      "seat_surface": [
+       0.42,
+       0.52,
+       -0.98
+      ],
+      "faces": "+Z"
+     },
+     "r": {
+      "seat_surface": [
+       -0.42,
+       0.52,
+       -0.98
+      ],
+      "faces": "+Z"
+     },
+     "note": "the rear doors are drawn but do not open; seat rear passengers without a door animation"
+    }
+   },
+   "physics_hints": {
+    "note": "Starting values for a raycast-vehicle model; tune by feel.",
+    "mass_kg": 1620,
+    "chassis_box_half_extents": [
+     0.92,
+     0.38,
+     2.41
+    ],
+    "chassis_box_centre": [
+     0.0,
+     0.6,
+     -0.085
+    ],
+    "collision_boxes_when_parked": [
+     {
+      "half_extents": [
+       0.93,
+       0.4,
+       2.42
+      ],
+      "centre": [
+       0.0,
+       0.6,
+       -0.085
+      ]
+     },
+     {
+      "half_extents": [
+       0.8,
+       0.22,
+       1.6
+      ],
+      "centre": [
+       0.0,
+       1.2,
+       -0.78
+      ]
+     }
+    ],
+    "suspension_rest_length": 0.16,
+    "suspension_travel": 0.11
+   },
+   "materials": {
+    "note": "Models carry no pictures. Build each material by name, exactly as for the concept car on main, with two differences: the palette strips are shared by all the vehicles here (vehicles/common/), and each vehicle has its own ao.webp. ao.webp is baked shading for the SECOND UV set (aoMap, channel 1) and suits every material of that vehicle. Do not flip pictures vertically (flipY = false). Faces of the palette material point at the middle of their colour's square with the FIRST UV set; load both strips with nearest filtering and no mipmaps. Colours below are linear RGB. At levels 1 and 2 the glass and the lamps are palette colours (far_glass, far_headlight and so on), so those levels need only palette, paint1 and paint2.",
+    "palette": {
+     "map": "vehicles/common/palette_color.png",
+     "roughness_metalness_map": "vehicles/common/palette_orm.png",
+     "roughness": 1,
+     "metalness": 1,
+     "ao_map": "vehicles/wagon/ao.webp"
+    },
+    "paint1": {
+     "what": "main body colour",
+     "color": [
+      0.33,
+      0.43,
+      0.52
+     ],
+     "metalness": 0.6,
+     "roughness": 0.28,
+     "clearcoat": 1.0,
+     "clearcoat_roughness": 0.06,
+     "ao_map": "vehicles/wagon/ao.webp",
+     "note": "clearcoat needs MeshPhysicalMaterial; use it on the higher quality levels and plain MeshStandardMaterial with roughness 0.2 otherwise"
+    },
+    "paint2": {
+     "what": "second colour (deck rails and rack on the tow truck; unused on the cars)",
+     "color": [
+      0.03,
+      0.03,
+      0.033
+     ],
+     "metalness": 0.5,
+     "roughness": 0.35,
+     "clearcoat": 0.6,
+     "clearcoat_roughness": 0.1,
+     "ao_map": "vehicles/wagon/ao.webp"
+    },
+    "glass": {
+     "color": [
+      0.05,
+      0.07,
+      0.08
+     ],
+     "opacity": 0.4,
+     "transparent": true,
+     "roughness": 0.05,
+     "metalness": 0.0,
+     "note": "draw after the opaque parts; depthWrite false"
+    },
+    "headlight": {
+     "color": [
+      0.72,
+      0.76,
+      0.8
+     ],
+     "roughness": 0.12,
+     "metalness": 0.3,
+     "emissive": [
+      0.54,
+      0.74,
+      1.0
+     ],
+     "emissive_intensity_on": 8,
+     "emissive_intensity_off": 0.05,
+     "note": "a pale lens by day; also used for the fog lamps"
+    },
+    "brakelight": {
+     "color": [
+      0.35,
+      0.0,
+      0.0
+     ],
+     "roughness": 0.2,
+     "emissive": [
+      0.7,
+      0.0,
+      0.0
+     ],
+     "emissive_intensity_on": 4,
+     "emissive_intensity_off": 0.4,
+     "note": "off = tail lamps at night level; on = braking"
+    },
+    "signallight": {
+     "color": [
+      0.55,
+      0.24,
+      0.0
+     ],
+     "roughness": 0.2,
+     "emissive": [
+      0.8,
+      0.35,
+      0.0
+     ],
+     "emissive_intensity_on": 3,
+     "emissive_intensity_off": 0.0
+    }
+   },
+   "paint_presets": [
+    {
+     "id": "white",
+     "paint1": [
+      0.82,
+      0.82,
+      0.8
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    },
+    {
+     "id": "silver",
+     "paint1": [
+      0.42,
+      0.44,
+      0.47
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    },
+    {
+     "id": "graphite",
+     "paint1": [
+      0.06,
+      0.06,
+      0.065
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    },
+    {
+     "id": "black",
+     "paint1": [
+      0.012,
+      0.012,
+      0.014
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    },
+    {
+     "id": "red",
+     "paint1": [
+      0.45,
+      0.02,
+      0.02
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    },
+    {
+     "id": "blue",
+     "paint1": [
+      0.02,
+      0.07,
+      0.25
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    },
+    {
+     "id": "forest",
+     "paint1": [
+      0.02,
+      0.09,
+      0.05
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    },
+    {
+     "id": "sand",
+     "paint1": [
+      0.42,
+      0.36,
+      0.26
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    },
+    {
+     "id": "burgundy",
+     "paint1": [
+      0.16,
+      0.01,
+      0.02
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    },
+    {
+     "id": "ice_blue",
+     "paint1": [
+      0.33,
+      0.43,
+      0.52
+     ],
+     "paint2": [
+      0.03,
+      0.03,
+      0.033
+     ]
+    }
+   ],
+   "load_space": {
+    "floor_y": 0.56,
+    "front_z": -1.22,
+    "rear_z": -2.32,
+    "half_width": 0.83,
+    "note": "flat load floor behind the rear seat, under the tailgate"
+   },
+   "ao": {
+    "path": "vehicles/wagon/ao.webp",
+    "bytes": 200724,
+    "sha256": "1f7ecdb38835bedb3890903a014d19ef7c58db67fa0ddd38c96eebb2a96bd379"
+   }
   }
  ],
  "motorcycles_note": "Version 2 added and version 3 rebuilt the list 'motorcycles': two supersport motorcycles of generic design (second pass: layered angular fairings, winglets, engine and exhaust detail, two-colour paints). Their entries differ from the four-wheeled ones: two wheels (wheel_f, wheel_r), a fork that tilts and turns, a swingarm, a side stand and a rider block instead of a people block. The four-wheeled entries are unchanged, byte for byte.",
@@ -3703,7 +4261,7 @@
    "second_uv": "present (each face has its own place) but no baked shading picture is supplied"
   }
  ],
- "build_stages_note": "Version 5 added the list 'build_stages': the body shell of the sedan and of the SUV, for showing a car being built on a plant floor. One mesh, one material (paint1), one draw call, two levels of detail. How the stages of a build can be shown with what is here: (1) pressed panels: flat sheets, not supplied; (2) welded body = this shell tinted bare metal; (3) painted body = this shell in the car's colour; (4) trimmed body = the finished vehicle from the list 'vehicles' with its four wheel nodes hidden (glass, lamps, cabin and doors are there), held at the shell's height; (5) marriage and final assembly = the finished vehicle with its wheels shown, lowered to y = 0. Vehicles, motorcycles and helmets are unchanged, byte for byte.",
+ "build_stages_note": "Version 5 added the list 'build_stages': the body shell of the sedan and of the SUV, for showing a car being built on a plant floor. One mesh, one material (paint1), one draw call, two levels of detail. How the stages of a build can be shown with what is here: (1) pressed panels: flat sheets, not supplied; (2) welded body = this shell tinted bare metal; (3) painted body = this shell in the car's colour; (4) trimmed body = the finished vehicle from the list 'vehicles' with its four wheel nodes hidden (glass, lamps, cabin and doors are there), held at the shell's height; (5) marriage and final assembly = the finished vehicle with its wheels shown, lowered to y = 0. Version 6 added the station wagon: 'wagon' at the end of the list 'vehicles' (same shape as the sedan's entry; it shares the sedan's floor, front and wheels) and 'wagon_shell' here. Every file that was in version 5 is unchanged, byte for byte.",
  "build_stages": [
   {
    "id": "sedan_shell",
@@ -3930,6 +4488,120 @@
     "path": "vehicles/build_stages/suv_shell/ao.webp",
     "bytes": 187350,
     "sha256": "42714ef3c65f0e93703b45fa0c62a22154ff00e0e80aea990a006d3338d19dda"
+   },
+   "second_uv": "present: ao.webp is baked shading for the SECOND UV set (aoMap, channel 1)"
+  },
+  {
+   "id": "wagon_shell",
+   "kind": "build_stage",
+   "of_vehicle": "wagon",
+   "name": "Body shell of the mid-size station wagon",
+   "what": "the welded body with its four doors hung: no glass, no lamps, no trim, no cabin, no wheels. The same shape and the same space as the finished vehicle's body, so it can stand exactly where the finished car will stand",
+   "source": "made in this repository by tools/car.py (Blender used as a Python library); a generic design, no maker's shapes or badges copied",
+   "licence": "CC0-1.0",
+   "credit": "none needed",
+   "units": "metres, Y up, the body faces +Z; the origin is on the ground midway between the axles, as for the finished vehicle (the shell's lowest point is above y = 0: it has no wheels)",
+   "size_m": {
+    "length": 4.846,
+    "width": 1.85,
+    "lowest_y": 0.2,
+    "highest_y": 1.433
+   },
+   "lods": [
+    {
+     "level": 0,
+     "use": "one body seen from a few metres (within about 8 m)",
+     "file_png": "vehicles/build_stages/wagon_shell/wagon_shell_lod0.glb.png",
+     "file_png_bytes": 237010,
+     "bytes": 499360,
+     "sha256": "2ab0e7374d8b291fe112fed159f51ef607bbae59d2868edf270c590f9fe71279",
+     "triangles": 19679,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "paint1"
+     ],
+     "bounds": {
+      "min": [
+       -0.925,
+       0.2,
+       -2.5083
+      ],
+      "max": [
+       0.925,
+       1.4331,
+       2.3375
+      ]
+     }
+    },
+    {
+     "level": 1,
+     "use": "every other body on the line; draw these as instances",
+     "file_png": "vehicles/build_stages/wagon_shell/wagon_shell_lod1.glb.png",
+     "file_png_bytes": 74948,
+     "bytes": 129212,
+     "sha256": "8c6cab92e01ed61c8e392602cffbd363ac4e807591cb16d3d86e068abf97d287",
+     "triangles": 4312,
+     "draw_calls": 1,
+     "nodes": [
+      "body"
+     ],
+     "materials": [
+      "paint1"
+     ],
+     "bounds": {
+      "min": [
+       -0.9251,
+       0.2,
+       -2.5083
+      ],
+      "max": [
+       0.925,
+       1.4329,
+       2.3375
+      ]
+     }
+    }
+   ],
+   "materials": {
+    "paint1": {
+     "what": "the only material; tint it by stage",
+     "metalness": 0.6,
+     "roughness": 0.28,
+     "clearcoat": 1.0,
+     "clearcoat_roughness": 0.06,
+     "ao_map": "vehicles/build_stages/wagon_shell/ao.webp",
+     "stage_colours_linear": {
+      "body_in_white (after welding, bare metal)": {
+       "color": [
+        0.42,
+        0.44,
+        0.46
+       ],
+       "metalness": 0.9,
+       "roughness": 0.45,
+       "clearcoat": 0.0
+      },
+      "primed (first coat, in the paint shop)": {
+       "color": [
+        0.3,
+        0.31,
+        0.32
+       ],
+       "metalness": 0.0,
+       "roughness": 0.7,
+       "clearcoat": 0.0
+      },
+      "painted": "the car's own paint1 colour with the numbers above"
+     }
+    }
+   },
+   "ao": {
+    "path": "vehicles/build_stages/wagon_shell/ao.webp",
+    "bytes": 179686,
+    "sha256": "9b6b7d87367166d5173a18d82ed46564995e3bd259778dfbc89e6c02c26b9214"
    },
    "second_uv": "present: ao.webp is baked shading for the SECOND UV set (aoMap, channel 1)"
   }

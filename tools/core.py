@@ -158,16 +158,32 @@ def set_material(ob, material):
 
 
 def boolean(a, b, op, solver="EXACT", keep_b=False):
-    """a = a (op) b, in place.  op: 'DIFFERENCE' | 'UNION' | 'INTERSECT'.  Faces cut from b keep b's material."""
-    md = a.modifiers.new("b", "BOOLEAN")
-    md.operation = op; md.object = b; md.solver = solver
-    try:
-        md.material_mode = "TRANSFER"
-    except Exception:
-        pass
-    dg = bpy.context.evaluated_depsgraph_get(); dg.update()
-    me = bpy.data.meshes.new_from_object(a.evaluated_get(dg))
-    a.modifiers.remove(md)
+    """a = a (op) b, in place.  op: 'DIFFERENCE' | 'UNION' | 'INTERSECT'.  Faces cut from b keep b's material.
+    If the exact solver hands back next to nothing from a full mesh (it can on a shell it reads as touching itself),
+    the cut is run once more with the solver's self-intersection handling on, and that result is kept if it is larger."""
+    def run(use_self):
+        md = a.modifiers.new("b", "BOOLEAN")
+        md.operation = op; md.object = b; md.solver = solver
+        try:
+            md.material_mode = "TRANSFER"
+        except Exception:
+            pass
+        if use_self:
+            md.use_self = True
+        dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+        me = bpy.data.meshes.new_from_object(a.evaluated_get(dg))
+        a.modifiers.remove(md)
+        return me
+    n0 = len(a.data.polygons)
+    me = run(False)
+    lost = len(me.polygons) < 8 if op == "INTERSECT" else len(me.polygons) < 0.5 * n0
+    if solver == "EXACT" and n0 > 100 and lost:
+        me2 = run(True)
+        if len(me2.polygons) > len(me.polygons):
+            bpy.data.meshes.remove(me); me = me2
+            print(f"[boolean] {op} on {a.name}: plain result had lost the mesh, kept the self-intersection-aware result ({len(me.polygons)} faces)", flush=True)
+        else:
+            bpy.data.meshes.remove(me2)
     old = a.data; a.data = me; bpy.data.meshes.remove(old)
     if not keep_b:
         bpy.data.objects.remove(b, do_unlink=True)

@@ -174,4 +174,39 @@ def sedan():
     )
 
 
-SPECS = {"suv": suv, "sedan": sedan}
+def wagon():
+    """A station wagon on the sedan's floor and front: the roof carries on to the tail and ends in a raked tailgate."""
+    S = sedan()
+    ZR, AXR, BELT, ROOF, FLOOR = S["ZR"], S["AXR"], S["BELT"], S["ROOF"], S["FLOOR"]
+    WS0, WS1 = (0.85, 0.97), (0.12, 1.345)
+    TOP = ROOF - 0.065
+    WG = [(-2.47, 0.845), (-2.0, 0.885), (-1.2, 0.895), (0.87, 0.895)]
+    WR = [(-2.47, 0.585), (-1.9, 0.612), (-1.0, 0.62), (0.87, 0.62)]
+    win_r = rounded([(-0.31, 1.012), (-0.31, TOP), (-1.08, TOP - 0.005), (-1.20, 1.04)], 0.03)
+    win_q = rounded([(-1.31, 1.045), (-1.20, TOP - 0.01), (-1.80, 1.285), (-2.10, 1.13), (-2.08, 1.06)], 0.035)
+    S.update(id="wagon", name="Mid-size station wagon", kind="car")
+    S["GREEN"] = dict(y0=BELT - 0.07, ybelt=BELT, yroof=ROOF, rr=0.08, z_rear=-2.47, z_front=0.87, wg=WG, wr=WR,
+                      yr=[(-2.47, 0.90), (-2.43, 0.99), (-2.05, 1.315), (-1.86, 1.36), (-1.0, 1.395), (-0.35, 1.40), (0.0, 1.385), WS1, WS0, (0.87, 0.95)],
+                      crown=[(-2.47, 0.02), (-1.9, 0.03), (0.0, 0.035), (0.12, 0.07), (0.78, 0.08), (0.87, 0.03)])
+    S["side_windows"] = [S["side_windows"][0], win_r, win_q]
+    S["backlight"] = rounded([(-0.64, 1.07), (0.64, 1.07), (0.54, 1.275), (-0.54, 1.275)], 0.05)
+    S["back_cut"] = (-2.75, -1.92)
+    S["cavity"] = dict(green=dict(y0=BELT - 0.25, wg=[(z, w - 0.07) for (z, w) in WG], wr=[(z, w - 0.06) for (z, w) in WR], rr=0.055,
+                                  z_rear=-2.35, z_front=0.79,
+                                  yr=[(-2.35, 0.99), (-2.02, 1.27), (-1.86, 1.315), (-1.0, 1.35), (-0.35, 1.355), (0.0, 1.34), (0.12, 1.30), (0.79, 0.97)],
+                                  crown=[(-2.35, 0.02), (0.0, 0.03), (0.12, 0.06), (0.79, 0.05)]),
+                       low=((-0.84, FLOOR, -2.33), (0.84, BELT + 0.02, 0.775)), guards=[(AXR - 0.46, AXR + 0.46, 0.78, 0.50)])
+    S["grooves"] = [S["grooves"][0],
+                    ([(-0.585, 1.335), (-0.74, 1.00), (-0.76, 0.60), (0.76, 0.60), (0.74, 1.00), (0.585, 1.335)], "z", -1)]
+    S["side_grooves"] = [[(-0.294, 1.38), (-1.14, 1.38), (-1.27, 1.02), (-1.28, 0.98), (-1.20, 0.74), (-1.02, 0.52), (-0.98, 0.26), (-0.294, 0.26)]]
+    S["side_pockets"] = S["side_pockets"] + [(grown([(-1.20, 1.04), (-1.08, TOP - 0.005), (-1.20, TOP - 0.01), (-1.31, 1.045)], 0.010), 0.004, FRIT)]
+    S["clads"] = S["clads"] + [(0.006, ("box", (-0.30, 1.292, -3.0), (0.30, 1.318, -2.0)), "brakelight")]
+    S["raised_both"] = [([(0.50, -1.80), (0.545, -1.80), (0.545, -0.10), (0.50, -0.10)], "y", +1, 0.035, BLACK, 0.0)]
+    I = dict(S["interior"])
+    I["boxes"] = [((-0.83, FLOOR, -2.32), (0.83, 0.56, -1.22), "pal_floor_mat"), ((-0.10, 1.27, 0.16), (0.10, 1.315, 0.19), BLACK)]
+    S["interior"] = I
+    S["meta"] = dict(S["meta"], seats=5)
+    return S
+
+
+SPECS = {"suv": suv, "sedan": sedan, "wagon": wagon}

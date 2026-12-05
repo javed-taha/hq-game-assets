@@ -37,6 +37,11 @@ DESCR = {
                   mass=1550, chassis=([0.92, 0.38, 2.41], [0.0, 0.60, -0.085]),
                   parked=[([0.93, 0.40, 2.42], [0.0, 0.60, -0.085]), ([0.80, 0.22, 1.25], [0.0, 1.20, -0.42])], susp=(0.16, 0.11),
                   paint=COMMON_PAINTS, default_paint=(GRAPHITE, TRIM), rows=2, extra={}),
+    "wagon": dict(kind="car", name="Mid-size station wagon, four doors and a tailgate, on the sedan's floor and front",
+                  mass=1620, chassis=([0.92, 0.38, 2.41], [0.0, 0.60, -0.085]),
+                  parked=[([0.93, 0.40, 2.42], [0.0, 0.60, -0.085]), ([0.80, 0.22, 1.60], [0.0, 1.20, -0.78])], susp=(0.16, 0.11),
+                  paint=COMMON_PAINTS, default_paint=([0.33, 0.43, 0.52], TRIM), rows=2,
+                  extra={"load_space": {"floor_y": 0.56, "front_z": -1.22, "rear_z": -2.32, "half_width": 0.83, "note": "flat load floor behind the rear seat, under the tailgate"}}),
     "tow_flatbed": dict(kind="tow_truck", name="Flatbed tow truck for roadside recovery: two-seat cab, sliding-deck style flat bed, winch, amber beacon bar, twin rear wheels",
                         mass=6500, chassis=([1.22, 0.50, 3.95], [0.0, 0.95, -0.60]),
                         parked=[([1.05, 0.84, 1.32], [0.0, 1.45, 2.0]), ([1.24, 0.10, 2.45], [0.0, 1.06, -1.88]), ([1.16, 0.66, 0.07], [0.0, 1.76, 0.55]), ([0.6, 0.30, 3.3], [0.0, 0.62, -0.6])],
@@ -46,7 +51,7 @@ DESCR = {
                                {"id": "black", "paint1": BLACK, "paint2": GRAPHITE}],
                         default_paint=(WHITE, [0.02, 0.05, 0.2]), rows=1, extra={}),
 }
-ORDER = ["pickup", "suv", "sedan", "tow_flatbed"]
+ORDER = ["pickup", "suv", "sedan", "tow_flatbed", "wagon"]
 
 
 def sha(path):

@@ -3,16 +3,18 @@ and to manifest.json (list "build_stages").
 
 Run from the top of the repository after tools/car.py <id> shell and tools/veh_finish.mjs for each file:
     python3 tools/assemble_stages.py && python3 tools/pack_png.py manifest.json
-Vehicles, motorcycles and helmets in the list are left exactly as they are."""
+Vehicles, motorcycles and helmets in the list are left exactly as they are.
+Version 6: the station wagon's shell joins the sedan's and the SUV's."""
 import os, sys, json, hashlib, shutil, subprocess
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DIST = "work/dist"
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 USE = {0: "one body seen from a few metres (within about 8 m)", 1: "every other body on the line; draw these as instances"}
-NAMES = {"sedan": "Body shell of the mid-size four-door sedan", "suv": "Body shell of the mid-size sport utility vehicle"}
+NAMES = {"sedan": "Body shell of the mid-size four-door sedan", "suv": "Body shell of the mid-size sport utility vehicle",
+         "wagon": "Body shell of the mid-size station wagon"}
 entries = []
-for car in ("sedan", "suv"):
+for car in ("sedan", "suv", "wagon"):
     vid = car + "_shell"; src = f"{DIST}/{vid}"; out = f"vehicles/build_stages/{vid}"; os.makedirs(out, exist_ok=True)
     f = json.load(open(f"{src}/facts.json"))
     Image.open(f"{src}/ao.png").convert("L").convert("RGB").save(f"{out}/ao.webp", "WEBP", quality=84, method=6)
@@ -42,14 +44,15 @@ for car in ("sedan", "suv"):
         "second_uv": "present: ao.webp is baked shading for the SECOND UV set (aoMap, channel 1)",
     })
 m = json.load(open("manifest.json"))
-m["version"] = 5
+m["version"] = 6
 m["build_stages_note"] = (
     "Version 5 added the list 'build_stages': the body shell of the sedan and of the SUV, for showing a car being built on a plant floor. "
     "One mesh, one material (paint1), one draw call, two levels of detail. How the stages of a build can be shown with what is here: "
     "(1) pressed panels: flat sheets, not supplied; (2) welded body = this shell tinted bare metal; (3) painted body = this shell in the car's colour; "
     "(4) trimmed body = the finished vehicle from the list 'vehicles' with its four wheel nodes hidden (glass, lamps, cabin and doors are there), held at the shell's height; "
     "(5) marriage and final assembly = the finished vehicle with its wheels shown, lowered to y = 0. "
-    "Vehicles, motorcycles and helmets are unchanged, byte for byte.")
+    "Version 6 added the station wagon: 'wagon' at the end of the list 'vehicles' (same shape as the sedan's entry; it shares the sedan's floor, front and wheels) and 'wagon_shell' here. "
+    "Every file that was in version 5 is unchanged, byte for byte.")
 m["build_stages"] = entries
 json.dump(m, open("manifest.json", "w"), indent=1)
 print(json.dumps([{"id": e["id"], "size": e["size_m"], "lods": [(l["level"], l["triangles"], l["file_png_bytes"], l["sha256"][:12]) for l in e["lods"]], "ao": e["ao"]["bytes"]} for e in entries], indent=0))
